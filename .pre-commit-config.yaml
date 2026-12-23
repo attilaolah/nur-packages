@@ -4,6 +4,15 @@ repos:
   # These tools come from the locked nixpkgs in the development shell.
   - repo: local
     hooks:
+      - id: tests-python-only
+        name: tests contain only Python files
+        entry: Files under tests/ must have a .py extension.
+        language: fail
+        files: ^tests/
+        exclude: \.py$
+        types: []
+        stages: [pre-commit]
+
       - id: statix
         name: statix
         entry: bash -c 'status=0; for file do statix check -- "$file" || status=1; done; exit "$status"' --

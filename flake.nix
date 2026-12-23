@@ -24,6 +24,7 @@
         ciTools = with pkgs; [
           alejandra
           bash
+          committed
           coreutils
           deadnix
           git
@@ -31,6 +32,7 @@
           markdownlint-cli2
           prek
           prettier
+          python3Packages.pytest
           statix
           taplo
           yamllint
@@ -48,7 +50,6 @@
             buildInputs =
               ciTools
               ++ (with pkgs; [
-                committed
                 gh
                 gh-actions-lock
                 nvfetcher

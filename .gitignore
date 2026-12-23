@@ -1,2 +1,4 @@
 .direnv/
+.pytest_cache/
 _sources/.shake/
+__pycache__/
