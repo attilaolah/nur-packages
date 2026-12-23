@@ -1,8 +1,8 @@
 {
   pkgs ? import <nixpkgs> {},
 }: let
-  # Keep the new modules and the MCP v1 compatibility override in one Python
-  # interpreter, so all transitive Python dependencies use the same scope.
+  # Keep the new modules and the MCP v1 compatibility override in one
+  # Python interpreter, so all transitive Python dependencies use the same scope.
   python = pkgs.python3.override {
     packageOverrides = final: prev: {
       dukpy = final.callPackage ./pkgs/dukpy {};
