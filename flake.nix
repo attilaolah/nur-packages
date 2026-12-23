@@ -22,31 +22,36 @@
 
       perSystem = {pkgs, ...}: let
         ciTools = with pkgs; [
+          # keep-sorted start
           alejandra
           bash
           committed
           coreutils
-          deadnix
           git
+          deadnix
           gnugrep
           keep-sorted
           markdownlint-cli2
-          prek
           prettier
+          prek
           pyright
           ruff
-          (python316.withPackages (ps:
-            with ps; [
-              pexpect
-              pytest
-            ]))
-          pyupgrade
           shellcheck
+          pyupgrade
           statix
           taplo
           ty
           yamllint
           zizmor
+          # keep-sorted end
+
+          (python316.withPackages (ps:
+            with ps; [
+              # keep-sorted start
+              pytest
+              pexpect
+              # keep-sorted end
+            ]))
         ];
       in {
         formatter = pkgs.alejandra;
