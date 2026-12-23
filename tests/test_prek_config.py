@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tomllib
 
 
@@ -90,3 +91,35 @@ def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
 
     source.write_text("value: int = 1\n")
     run(tmp_path, "prek", "run", "ty", "--files", source.name)
+
+
+def test_pyright_hook_checks_python_files(tmp_path: Path, monkeypatch) -> None:
+    interpreter = run(tmp_path, sys.executable, "-c", "import pytest; print(pytest.__file__)")
+    assert interpreter.stdout.strip()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "python").symlink_to(sys.executable)
+    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+    make_repo(tmp_path)
+    source = tmp_path / "type error.py"
+    source.write_text('import pytest\n\nvalue: int = "not an integer"\n')
+    other = tmp_path / "not_python.txt"
+    other.write_text('value: int = "not an integer"\n')
+    run(tmp_path, "git", "add", source.name, other.name)
+
+    result = run(tmp_path, "prek", "run", "pyright", "--files", other.name)
+    assert "Skipped" in result.stdout + result.stderr
+
+    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert "reportAssignmentType" in result.stdout + result.stderr
+    assert "reportMissingImports" not in result.stdout + result.stderr
+
+    source.write_text("import pytest\n\nvalue: int = 1\n")
+    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    source.write_text("import definitely_missing_pyright_test_module\n")
+    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert "reportMissingImports" in result.stdout + result.stderr

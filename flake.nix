@@ -33,6 +33,7 @@
           markdownlint-cli2
           prek
           prettier
+          pyright
           (python315.withPackages (ps:
             with ps; [
               pexpect
@@ -60,7 +61,6 @@
                 gh
                 gh-actions-lock
                 nvfetcher
-                pyright
                 ruff
               ]);
           };
