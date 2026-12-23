@@ -11,6 +11,7 @@ repos:
         files: \.nix$
         exclude: ^_sources/generated\.nix$
         stages: [pre-commit]
+
       - id: deadnix
         name: deadnix
         entry: deadnix --fail --
@@ -27,12 +28,14 @@ repos:
         # nvfetcher regenerates this file without Alejandra formatting.
         exclude: ^_sources/generated\.nix$
         stages: [pre-commit]
+
       - id: taplo-format
         name: taplo-format
         entry: taplo format --
         language: system
         types: [toml]
         stages: [pre-commit]
+
       - id: zizmor
         name: zizmor
         entry: zizmor --no-progress
@@ -41,6 +44,7 @@ repos:
         files: (^|/)(\.github/(workflows/[^/]+|dependabot)\.ya?ml|action\.ya?ml|\.pre-commit-(config|hooks)\.ya?ml)$
         require_serial: true
         stages: [pre-commit]
+
       - id: yamllint
         name: yamllint
         entry: yamllint
@@ -48,6 +52,7 @@ repos:
         types: [file, yaml]
         args: [--strict, -c, yaml_lint.yaml]
         stages: [pre-commit]
+
       - id: prettier
         name: prettier
         # The upstream wrapper discovers Node plugins, none of which are used here.
@@ -56,6 +61,7 @@ repos:
         types: [text]
         files: \.md$
         stages: [pre-commit]
+
       - id: markdownlint-cli2
         name: markdownlint-cli2
         entry: markdownlint-cli2 --
