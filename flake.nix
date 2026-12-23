@@ -28,6 +28,7 @@
           deadnix
           git
           gnugrep
+          markdownlint-cli2
           prek
           prettier
           statix
