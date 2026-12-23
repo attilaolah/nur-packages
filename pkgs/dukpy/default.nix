@@ -1,3 +1,4 @@
+# https://github.com/NixOS/nixpkgs/pull/567590
 {
   buildPythonPackage,
   fetchFromGitHub,
