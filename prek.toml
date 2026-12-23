@@ -5,6 +5,17 @@ default_install_hook_types = [
   "commit-msg",
 ]
 
+[[repos]]
+repo = "builtin"
+
+[[repos.hooks]]
+id = "deny-filename-pattern"
+name = "filenames contain no dashes outside pkgs/"
+args = ["--", "-"]
+exclude = '^pkgs/'
+types = []
+stages = ["pre-commit"]
+
 # These tools come from the locked nixpkgs in the development shell.
 [[repos]]
 repo = "local"
@@ -22,7 +33,7 @@ stages = ["pre-commit"]
 [[repos.hooks]]
 id = "pyupgrade"
 name = "pyupgrade check"
-entry = "bash scripts/pyupgrade-check.sh"
+entry = "bash scripts/pyupgrade_check.sh"
 language = "system"
 types = ["python"]
 stages = ["pre-commit"]

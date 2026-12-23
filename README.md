@@ -68,4 +68,5 @@ The commit-message hook uses `committed` with the repository's staged configurat
 Unlike the previous hook, it does not automatically exempt merge messages or autosquash messages whose underlying subject is not conventional.
 It checks only the current message; it does not inspect commit history.
 The generated `_sources/generated.nix` is excluded because nvfetcher rewrites it.
+File basenames outside `pkgs/` must use underscores instead of dashes.
 Files under `tests/` must have a `.py` extension, and all tests must use pytest.
