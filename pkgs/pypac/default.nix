@@ -2,27 +2,21 @@
 {
   buildPythonPackage,
   dukpy,
-  fetchFromGitHub,
   lib,
   pyobjc-framework-SystemConfiguration,
   publicsuffixlist,
   pytestCheckHook,
   requests,
   setuptools,
+  source,
   stdenv,
   wheel,
 }:
-buildPythonPackage (finalAttrs: {
+buildPythonPackage {
   pname = "pypac";
-  version = "0.19.0";
+  version = lib.removePrefix "v" source.version;
+  inherit (source) src;
   pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "carsonyl";
-    repo = "pypac";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
-  };
 
   build-system = [setuptools wheel];
 
@@ -57,4 +51,4 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [attila];
   };
-})
+}

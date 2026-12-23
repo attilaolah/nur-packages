@@ -1,0 +1,19 @@
+[dukpy]
+src.github_tag = "amol-/dukpy"
+src.include_regex = '[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "amol-/dukpy"
+
+[pypac]
+src.github_tag = "carsonyl/pypac"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "carsonyl/pypac"
+
+[markdown-to-confluence]
+src.github_tag = "hunyadi/md2conf"
+src.include_regex = '[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "hunyadi/md2conf"
+
+[mcp-atlassian]
+src.github_tag = "sooperset/mcp-atlassian"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "sooperset/mcp-atlassian"

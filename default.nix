@@ -1,16 +1,17 @@
 {
   pkgs ? import <nixpkgs> {},
 }: let
+  sources = pkgs.callPackage ./_sources/generated.nix {};
   # Keep the new modules and the MCP v1 compatibility override in one
   # Python interpreter, so all transitive Python dependencies use the same scope.
   python = pkgs.python3.override {
-    packageOverrides = final: prev: {
-      dukpy = final.callPackage ./pkgs/dukpy {};
+    packageOverrides = final: _prev: {
+      dukpy = final.callPackage ./pkgs/dukpy {source = sources.dukpy;};
       pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/pyobjc-framework-SystemConfiguration {
         nixpkgsPath = pkgs.path;
       };
-      pypac = final.callPackage ./pkgs/pypac {};
-      markdown-to-confluence = final.callPackage ./pkgs/markdown-to-confluence {};
+      pypac = final.callPackage ./pkgs/pypac {source = sources.pypac;};
+      markdown-to-confluence = final.callPackage ./pkgs/markdown-to-confluence {source = sources.markdown-to-confluence;};
       mcp = final.mcp_1;
     };
   };
@@ -20,7 +21,10 @@ in
     inherit (pythonPackages) pypac;
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     markdown-to-confluence = pythonPackages.toPythonApplication pythonPackages.markdown-to-confluence;
-    mcp-atlassian = pkgs.callPackage ./pkgs/mcp-atlassian {python3Packages = pythonPackages;};
+    mcp-atlassian = pkgs.callPackage ./pkgs/mcp-atlassian {
+      python3Packages = pythonPackages;
+      source = sources.mcp-atlassian;
+    };
 
     # Expose the modules without putting the entire customised set into NUR.
     python3Packages =

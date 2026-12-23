@@ -1,1 +1,6 @@
 .direnv/
+.pytest_cache/
+_sources/.shake/
+__pycache__/
+/result
+/result-*

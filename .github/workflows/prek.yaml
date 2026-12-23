@@ -18,5 +18,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31.11.5
+
       - name: Run prek
-        uses: j178/prek-action@v3.1.2
+        run: nix develop path:.#ci --command prek run --all-files
+
+      - name: Run tests
+        run: nix develop path:.#ci --command pytest

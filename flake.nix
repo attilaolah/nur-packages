@@ -20,16 +20,58 @@
         "aarch64-darwin"
       ];
 
-      perSystem = {pkgs, ...}: {
+      perSystem = {pkgs, ...}: let
+        ciTools = with pkgs; [
+          # Place the Python environment before tools which propagate another Python.
+          (pkgs.python316.withPackages (ps:
+            with ps; [
+              # keep-sorted start
+              pexpect
+              pytest
+              pyupgrade
+              # keep-sorted end
+            ]))
+          # keep-sorted start
+          alejandra
+          bash
+          committed
+          coreutils
+          deadnix
+          git
+          gnugrep
+          keep-sorted
+          markdownlint-cli2
+          prek
+          prettier
+          pyright
+          ruff
+          shellcheck
+          statix
+          taplo
+          ty
+          yamllint
+          zizmor
+          # keep-sorted end
+        ];
+      in {
         formatter = pkgs.alejandra;
 
-        devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            gh
-            gh-actions-lock
-            prek
-            zizmor
-          ];
+        devShells = {
+          ci = pkgs.mkShell {
+            buildInputs = ciTools;
+          };
+
+          default = pkgs.mkShell {
+            buildInputs =
+              ciTools
+              ++ (with pkgs; [
+                # keep-sorted start
+                gh
+                gh-actions-lock
+                nvfetcher
+                # keep-sorted end
+              ]);
+          };
         };
 
         packages =
