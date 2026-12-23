@@ -25,10 +25,12 @@
 
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            deadnix
             gh
             gh-actions-lock
             nvfetcher
             prek
+            statix
             zizmor
           ];
         };

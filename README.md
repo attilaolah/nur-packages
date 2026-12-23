@@ -61,3 +61,22 @@ same `nix-instantiate` command as `.github/workflows/build.yml`. Add the
 generated files and any required package changes to the pull request; use a
 conventional commit message, for example `chore: update package sources`.
 Updates are intentionally manual rather than granting a workflow write access.
+
+## Development checks
+
+Run the hooks in the development shell, which provides statix and deadnix from
+the locked nixpkgs input (CI uses the same shell):
+
+```sh
+nix develop path:. --command prek run --all-files
+```
+
+If installing the Git hooks with `prek install`, run Git commits from within
+`nix develop path:.` so the local lint hooks can find their tools. The generated
+`_sources/generated.nix` is excluded because nvfetcher rewrites it.
+
+To exercise lint failures, staged changes and the generated-file exclusion:
+
+```sh
+nix develop path:. --command bash tests/lint-hooks.sh
+```

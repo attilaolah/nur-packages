@@ -5,7 +5,7 @@
   # Keep the new modules and the MCP v1 compatibility override in one
   # Python interpreter, so all transitive Python dependencies use the same scope.
   python = pkgs.python3.override {
-    packageOverrides = final: prev: {
+    packageOverrides = final: _prev: {
       dukpy = final.callPackage ./pkgs/dukpy {source = sources.dukpy;};
       pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/pyobjc-framework-SystemConfiguration {
         nixpkgsPath = pkgs.path;

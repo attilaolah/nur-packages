@@ -1,6 +1,24 @@
 default_install_hook_types: [pre-commit, commit-msg]
 
 repos:
+  # These tools come from the locked nixpkgs in the development shell.
+  - repo: local
+    hooks:
+      - id: statix
+        name: statix
+        entry: bash -c 'status=0; for file do statix check -- "$file" || status=1; done; exit "$status"' --
+        language: system
+        files: \.nix$
+        exclude: ^_sources/generated\.nix$
+        stages: [pre-commit]
+      - id: deadnix
+        name: deadnix
+        entry: deadnix --fail --
+        language: system
+        files: \.nix$
+        exclude: ^_sources/generated\.nix$
+        stages: [pre-commit]
+
   - repo: https://github.com/kamadorueda/alejandra
     rev: 5.0.0
     hooks:
