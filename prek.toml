@@ -20,6 +20,14 @@ types = []
 stages = ["pre-commit"]
 
 [[repos.hooks]]
+id = "ruff"
+name = "ruff check"
+entry = "ruff check --"
+language = "system"
+types = ["python"]
+stages = ["pre-commit"]
+
+[[repos.hooks]]
 id = "ty"
 name = "ty"
 entry = "ty check"

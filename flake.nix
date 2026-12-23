@@ -34,6 +34,7 @@
           prek
           prettier
           pyright
+          ruff
           (python315.withPackages (ps:
             with ps; [
               pexpect
@@ -61,7 +62,6 @@
                 gh
                 gh-actions-lock
                 nvfetcher
-                ruff
               ]);
           };
         };

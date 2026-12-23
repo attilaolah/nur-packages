@@ -1,20 +1,38 @@
+"""
+Integration tests for the installed and individual hooks.
+
+SPDX-FileCopyrightText: 2026 Attila Oláh
+SPDX-License-Identifier: MIT
+"""
+
 import os
-from pathlib import Path
 import shutil
-import subprocess
 import sys
 import tomllib
+from pathlib import Path
+from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    import pytest
+
+from tests.process import Result, clean_git_env
+from tests.process import run as run_command
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    return subprocess.run(args, cwd=repo, env=env, check=check, capture_output=True, text=True)
+def run(repo: Path, *args: str, check: bool = True) -> Result:
+    """
+    Run a command without inheriting Git-specific environment variables.
+
+    Returns:
+        The exit status and combined output.
+    """
+    return run_command(repo, *args, check=check, env=clean_git_env())
 
 
 def make_repo(repo: Path) -> None:
+    """Initialise an isolated repository with the actual hook configuration."""
     run(repo, "git", "init", "-q")
     for key, value in (
         ("user.name", "Hook Test"),
@@ -31,35 +49,38 @@ def make_repo(repo: Path) -> None:
 
 
 def test_installed_hooks_enforce_stages(tmp_path: Path) -> None:
+    """Installed hooks reject invalid staged files and commit messages."""
     make_repo(tmp_path)
     (tmp_path / "tests").mkdir()
     (tmp_path / "tests/bad.txt").write_text("not a Python test\n")
     run(tmp_path, "git", "add", "tests/bad.txt")
     result = run(tmp_path, "git", "commit", "-m", "test: reject non-Python tests", check=False)
     assert result.returncode != 0
-    assert "Files under tests/ must have a .py extension." in result.stdout + result.stderr
+    assert "Files under tests/ must have a .py extension." in result.output
 
     run(tmp_path, "git", "rm", "--cached", "tests/bad.txt")
     (tmp_path / "test.txt").write_text("valid file\n")
     run(tmp_path, "git", "add", "test.txt")
     result = run(tmp_path, "git", "commit", "-m", "not a conventional message", check=False)
     assert result.returncode != 0
-    assert "committed" in result.stdout + result.stderr
+    assert "committed" in result.output
     run(tmp_path, "git", "commit", "-m", "test: accept conventional message")
 
 
 def test_taplo_formats_prek_config(tmp_path: Path) -> None:
+    """The TOML hook rewrites incorrectly formatted configuration."""
     make_repo(tmp_path)
     config = tmp_path / "prek.toml"
     tomllib.loads(config.read_text())
     config.write_text(config.read_text().replace('repo = "local"', 'repo="local"'))
     result = run(tmp_path, "prek", "run", "taplo-format", "--files", "prek.toml", check=False)
-    assert result.returncode != 0, result.stdout + result.stderr
+    assert result.returncode != 0, result.output
     assert 'repo = "local"' in config.read_text()
     run(tmp_path, "taplo", "format", "--check", "prek.toml")
 
 
 def test_keep_sorted_hook_checks_without_rewriting(tmp_path: Path) -> None:
+    """The sorting hook reports unsorted sections without rewriting them."""
     make_repo(tmp_path)
     config = tmp_path / "pyproject.toml"
     original = (ROOT / "pyproject.toml").read_text()
@@ -71,8 +92,8 @@ def test_keep_sorted_hook_checks_without_rewriting(tmp_path: Path) -> None:
     config.write_text(unsorted)
     run(tmp_path, "git", "add", "pyproject.toml")
     result = run(tmp_path, "prek", "run", "keep-sorted", "--files", "pyproject.toml", check=False)
-    assert result.returncode != 0, result.stdout + result.stderr
-    assert "These lines are out of order" in result.stdout + result.stderr
+    assert result.returncode != 0, result.output
+    assert "These lines are out of order" in result.output
     assert config.read_text() == unsorted
 
     config.write_text(original)
@@ -81,21 +102,23 @@ def test_keep_sorted_hook_checks_without_rewriting(tmp_path: Path) -> None:
 
 
 def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
+    """The ty hook detects and accepts corrected type assignments."""
     make_repo(tmp_path)
     source = tmp_path / "type_error.py"
     source.write_text('value: int = "not an integer"\n')
     run(tmp_path, "git", "add", source.name)
     result = run(tmp_path, "prek", "run", "ty", "--files", source.name, check=False)
-    assert result.returncode != 0, result.stdout + result.stderr
-    assert "invalid-assignment" in result.stdout + result.stderr
+    assert result.returncode != 0, result.output
+    assert "invalid-assignment" in result.output
 
     source.write_text("value: int = 1\n")
     run(tmp_path, "prek", "run", "ty", "--files", source.name)
 
 
-def test_pyright_hook_checks_python_files(tmp_path: Path, monkeypatch) -> None:
+def test_pyright_hook_checks_python_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The pyright hook uses the shell interpreter and checks only Python files."""
     interpreter = run(tmp_path, sys.executable, "-c", "import pytest; print(pytest.__file__)")
-    assert interpreter.stdout.strip()
+    assert interpreter.output.strip()
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     (bin_dir / "python").symlink_to(sys.executable)
@@ -108,18 +131,42 @@ def test_pyright_hook_checks_python_files(tmp_path: Path, monkeypatch) -> None:
     run(tmp_path, "git", "add", source.name, other.name)
 
     result = run(tmp_path, "prek", "run", "pyright", "--files", other.name)
-    assert "Skipped" in result.stdout + result.stderr
+    assert "Skipped" in result.output
 
     result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
-    assert result.returncode != 0, result.stdout + result.stderr
-    assert "reportAssignmentType" in result.stdout + result.stderr
-    assert "reportMissingImports" not in result.stdout + result.stderr
+    assert result.returncode != 0, result.output
+    assert "reportAssignmentType" in result.output
+    assert "reportMissingImports" not in result.output
 
     source.write_text("import pytest\n\nvalue: int = 1\n")
     result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.returncode == 0, result.output
 
     source.write_text("import definitely_missing_pyright_test_module\n")
     result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
-    assert result.returncode != 0, result.stdout + result.stderr
-    assert "reportMissingImports" in result.stdout + result.stderr
+    assert result.returncode != 0, result.output
+    assert "reportMissingImports" in result.output
+
+
+def test_ruff_hook_checks_python_files(tmp_path: Path) -> None:
+    """The Ruff hook honours project rules and skips non-Python files."""
+    make_repo(tmp_path)
+    shutil.copy(ROOT / "pyproject.toml", tmp_path / "pyproject.toml")
+    source = tmp_path / "bad_file.py"
+    other = tmp_path / "not_python.txt"
+    source.write_text("import os\n", encoding="utf-8")
+    other.write_text("import os\n", encoding="utf-8")
+    run(tmp_path, "git", "add", source.name, other.name, "pyproject.toml")
+
+    result = run(tmp_path, "prek", "run", "ruff", "--files", other.name)
+    assert "Skipped" in result.output
+    result = run(tmp_path, "prek", "run", "ruff", "--files", source.name, check=False)
+    assert result.returncode != 0, result.output
+    assert "missing-copyright-notice" in result.output
+
+    source.write_text(
+        '"""\nValid module.\n\nSPDX-FileCopyrightText: 2026 Attila Oláh\nSPDX-License-Identifier: MIT\n"""\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "__init__.py").write_text("", encoding="utf-8")
+    run(tmp_path, "prek", "run", "ruff", "--files", source.name)
