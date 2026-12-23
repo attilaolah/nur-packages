@@ -29,6 +29,7 @@
           deadnix
           git
           gnugrep
+          keep-sorted
           markdownlint-cli2
           prek
           prettier

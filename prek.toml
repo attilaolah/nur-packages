@@ -56,6 +56,14 @@ types = ["toml"]
 stages = ["pre-commit"]
 
 [[repos.hooks]]
+id = "keep-sorted"
+name = "keep-sorted"
+entry = "keep-sorted --mode lint --"
+language = "system"
+types = ["toml"]
+stages = ["pre-commit"]
+
+[[repos.hooks]]
 id = "zizmor"
 name = "zizmor"
 entry = "zizmor --no-progress"

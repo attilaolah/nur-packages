@@ -56,3 +56,24 @@ def test_taplo_formats_prek_config(tmp_path):
     assert result.returncode != 0, result.stdout + result.stderr
     assert 'repo = "local"' in config.read_text()
     run(tmp_path, "taplo", "format", "--check", "prek.toml")
+
+
+def test_keep_sorted_hook_checks_without_rewriting(tmp_path):
+    make_repo(tmp_path)
+    config = tmp_path / "pyproject.toml"
+    original = (ROOT / "pyproject.toml").read_text()
+    unsorted = original.replace(
+        '  "pytest-cov>=7.1.0",\n  "pytest>=9.1.1",',
+        '  "pytest>=9.1.1",\n  "pytest-cov>=7.1.0",',
+    )
+    assert unsorted != original
+    config.write_text(unsorted)
+    run(tmp_path, "git", "add", "pyproject.toml")
+    result = run(tmp_path, "prek", "run", "keep-sorted", "--files", "pyproject.toml", check=False)
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert "These lines are out of order" in result.stdout + result.stderr
+    assert config.read_text() == unsorted
+
+    config.write_text(original)
+    run(tmp_path, "prek", "run", "keep-sorted", "--files", "pyproject.toml")
+    run(tmp_path, "taplo", "format", "--check", "pyproject.toml")

@@ -5,9 +5,11 @@ version = "0"
 
 [dependency-groups]
 dev = [
+  # keep-sorted start
   "pexpect>=4.9.0",
-  "pytest>=9.1.1",
   "pytest-cov>=7.1.0",
+  "pytest>=9.1.1",
+  # keep-sorted end
 ]
 
 [tool.ruff]
