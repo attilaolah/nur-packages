@@ -48,6 +48,7 @@
             buildInputs =
               ciTools
               ++ (with pkgs; [
+                committed
                 gh
                 gh-actions-lock
                 nvfetcher
