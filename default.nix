@@ -6,7 +6,9 @@
   python = pkgs.python3.override {
     packageOverrides = final: prev: {
       dukpy = final.callPackage ./pkgs/dukpy {};
-      pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/pyobjc-framework-SystemConfiguration {};
+      pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/pyobjc-framework-SystemConfiguration {
+        nixpkgsPath = pkgs.path;
+      };
       pypac = final.callPackage ./pkgs/pypac {};
       markdown-to-confluence = final.callPackage ./pkgs/markdown-to-confluence {};
       mcp = final.mcp_1;

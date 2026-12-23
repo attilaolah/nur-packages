@@ -2,6 +2,7 @@
   buildPythonPackage,
   darwin,
   lib,
+  nixpkgsPath,
   pyobjc-core,
   pyobjc-framework-Cocoa,
   setuptools,
@@ -23,7 +24,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [unittestCheckHook];
 
-  patches = [./use-PATH-for-macOS-tools.patch];
+  patches = [(nixpkgsPath + "/pkgs/development/python-modules/pyobjc-core/use-PATH-for-macOS-tools.patch")];
 
   preCheck = ''
     rm PyObjCTest/test_scdynamicstorecopydhcpinfo.py
