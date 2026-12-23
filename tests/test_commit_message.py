@@ -1,15 +1,31 @@
 import os
 from pathlib import Path
+import shutil
 import subprocess
 
 import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HOOK = ROOT / "scripts" / "check-commit-message.sh"
-GIT_DIR = subprocess.check_output(
-    ["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, text=True
-).strip()
+CONFIG = ROOT / ".committed.toml"
+
+
+def run_hook(message_file, env=None):
+    return subprocess.run(
+        [
+            "prek",
+            "run",
+            "committed",
+            "--stage",
+            "commit-msg",
+            "--commit-msg-filename",
+            str(message_file),
+        ],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
 
 
 @pytest.mark.parametrize(
@@ -27,29 +43,42 @@ GIT_DIR = subprocess.check_output(
 def test_commit_message(message, expected, tmp_path):
     message_file = tmp_path / "commit message with spaces"
     message_file.write_text(message + "\n")
+    result = run_hook(message_file)
+    assert (result.returncode == 0) == (expected == 0), result.stdout + result.stderr
+
+
+def test_hook_uses_staged_configuration(tmp_path):
+    index = tmp_path / "index"
+    git_index = subprocess.check_output(
+        ["git", "rev-parse", "--git-path", "index"], cwd=ROOT, text=True
+    ).strip()
+    shutil.copyfile(ROOT / git_index, index)
     env = os.environ.copy()
-    env.update(GIT_DIR=GIT_DIR, GIT_WORK_TREE=str(ROOT), TMPDIR=str(tmp_path))
-    result = subprocess.run(
-        ["bash", str(HOOK), str(message_file)], cwd=ROOT, env=env, capture_output=True, text=True
+    env["GIT_INDEX_FILE"] = str(index)
+    original = CONFIG.read_text()
+    staged = original.replace('  "feat",\n', "")
+    assert staged != original
+    blob = subprocess.check_output(
+        ["git", "hash-object", "-w", "--stdin"], cwd=ROOT, input=staged, text=True
+    ).strip()
+    subprocess.run(
+        ["git", "update-index", "--cacheinfo", "100644", blob, ".committed.toml"],
+        cwd=ROOT,
+        env=env,
+        check=True,
     )
-    assert result.returncode == expected, result.stdout + result.stderr
-
-
-def test_temporary_directory_inside_repository_is_rejected(tmp_path):
     message_file = tmp_path / "message"
     message_file.write_text("feat: add a feature\n")
-    env = os.environ.copy()
-    env["TMPDIR"] = str(ROOT)
-    result = subprocess.run(
-        ["bash", str(HOOK), str(message_file)], cwd=ROOT, env=env, capture_output=True, text=True
-    )
-    assert result.returncode != 0
-    assert "Temporary directory is inside a Git repository" in result.stderr
+    result = run_hook(message_file, env)
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert "Disallowed type `feat`" in result.stdout + result.stderr
+    assert CONFIG.read_text() == original
+    message_file.write_text("fix: repair a feature\n")
+    result = run_hook(message_file, env)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert CONFIG.read_text() == original
 
 
 def test_missing_message_fails(tmp_path):
-    result = subprocess.run(
-        ["bash", str(HOOK), str(tmp_path / "missing")], cwd=ROOT, capture_output=True, text=True
-    )
+    result = run_hook(tmp_path / "missing")
     assert result.returncode != 0
-    assert "Missing commit message file" in result.stderr

@@ -63,9 +63,9 @@ nix develop path:. --command prek run --all-files
 ```
 
 If installing the Git hooks with `prek install`, run Git commits from within `nix develop path:.` so the local hooks can find their tools.
-The commit-message hook uses `committed` with the repository's staged configuration.
+The commit-message hook uses `committed` with the repository's staged configuration when run by `prek` during a commit.
 Unlike the previous hook, it does not automatically exempt merge messages or autosquash messages whose underlying subject is not conventional.
-Because `committed` cannot open this SHA-256 repository, the hook checks messages from a temporary directory outside any Git repository.
+It checks only the current message; it does not inspect commit history.
 The generated `_sources/generated.nix` is excluded because nvfetcher rewrites it.
 
 To exercise lint failures, staged changes and the generated-file exclusion:

@@ -71,6 +71,7 @@ repos:
 
       - id: committed
         name: committed
-        entry: bash scripts/check-commit-message.sh
+        entry: committed --config .committed.toml --commit-file
         language: system
+        always_run: true
         stages: [commit-msg]
