@@ -2,7 +2,6 @@
 {
   buildPythonPackage,
   cattrs,
-  fetchFromGitHub,
   lib,
   lxml,
   markdown,
@@ -13,20 +12,14 @@
   pyyaml,
   requests,
   setuptools,
+  source,
   truststore,
   versionCheckHook,
 }:
-buildPythonPackage (finalAttrs: {
+buildPythonPackage {
   pname = "markdown-to-confluence";
-  version = "0.6.5";
+  inherit (source) version src;
   pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "hunyadi";
-    repo = "md2conf";
-    tag = finalAttrs.version;
-    hash = "sha256-uDO72KcjG/O89qD0204t0SVkeF8uZsUa3bu9dLeqLCM=";
-  };
 
   build-system = [setuptools];
 
@@ -63,4 +56,4 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [attila];
     mainProgram = "md2conf";
   };
-})
+}

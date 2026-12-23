@@ -12,7 +12,7 @@ with their Python dependencies in a private Python package scope. Build the
 server with [rom](https://github.com/manic-systems/rom):
 
 ```sh
-rom build "path:$PWD#mcp-atlassian" -- --no-link
+rom build path:.#mcp-atlassian -- --no-link
 ```
 
 The explicit `path:` flake reference also includes untracked local files. A
@@ -24,3 +24,40 @@ reference above if Git flake evaluation fails.
 The `dukpy` and `markdown-to-confluence` commands are also available as
 flake packages. The Python modules are exposed under `python3Packages` in
 the NUR expression; the PyObjC framework is available only on Darwin.
+
+## Updating sources
+
+`default.nix` remains the NUR entry point; the flake provides a development
+shell with `nvfetcher`. The `nvfetcher.toml` configuration filters GitHub tags
+containing three-component numeric versions for dukpy, pypac,
+markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for
+pypac and mcp-atlassian. Prerelease tags can also match these filters. The
+generated `_sources/generated.nix` and `_sources/generated.json` must both be
+checked in. PyObjC deliberately uses the version and source of nixpkgs'
+`pyobjc-core` instead. The initial generated sources retain the previously
+packaged versions; newer tags may need packaging changes before they can be
+adopted.
+
+Update manually from the repository root:
+
+```sh
+nix develop path:. --command nvfetcher
+git diff -- _sources
+```
+
+Review the resulting versions, hashes and upstream changes; an updated source
+may also need dependency, patch or test changes. GitHub API rate limits can
+affect unauthenticated runs. Run the checks and builds below, including on
+Linux and Darwin where available, before opening a pull request:
+
+```sh
+nix flake check path:. --show-trace
+nix build path:.#dukpy path:.#pypac path:.#markdown-to-confluence path:.#mcp-atlassian --no-link
+```
+
+The package builds run their configured tests. On Darwin, also build
+`path:.#pyobjc-framework-SystemConfiguration`. Check NUR evaluation with the
+same `nix-instantiate` command as `.github/workflows/build.yml`. Add the
+generated files and any required package changes to the pull request; use a
+conventional commit message, for example `chore: update package sources`.
+Updates are intentionally manual rather than granting a workflow write access.

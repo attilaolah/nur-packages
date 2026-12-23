@@ -27,6 +27,7 @@
           buildInputs = with pkgs; [
             gh
             gh-actions-lock
+            nvfetcher
             prek
             zizmor
           ];

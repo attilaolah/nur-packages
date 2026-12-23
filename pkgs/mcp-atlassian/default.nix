@@ -1,25 +1,19 @@
 # https://github.com/NixOS/nixpkgs/pull/567590
 {
-  fetchFromGitHub,
   lib,
   python3Packages,
+  source,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }: let
   # The NUR interpreter already overrides mcp for the entire Python scope.
   pythonPackages = python3Packages;
 in
-  pythonPackages.buildPythonApplication (finalAttrs: {
+  pythonPackages.buildPythonApplication {
     pname = "mcp-atlassian";
-    version = "0.24.8";
+    version = lib.removePrefix "v" source.version;
+    inherit (source) src;
     pyproject = true;
-
-    src = fetchFromGitHub {
-      owner = "sooperset";
-      repo = "mcp-atlassian";
-      tag = "v${finalAttrs.version}";
-      hash = "sha256-Ys4suJh9mZ+ezLp2n8tWwb9zFKqb/FKxey5sH9xFPbI=";
-    };
 
     build-system = with pythonPackages; [hatchling uv-dynamic-versioning];
 
@@ -100,4 +94,4 @@ in
       maintainers = with lib.maintainers; [attila];
       mainProgram = "mcp-atlassian";
     };
-  })
+  }

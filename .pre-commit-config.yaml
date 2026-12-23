@@ -5,6 +5,8 @@ repos:
     rev: 5.0.0
     hooks:
       - id: alejandra
+        # nvfetcher regenerates this file without Alejandra formatting.
+        exclude: ^_sources/generated\.nix$
         stages: [pre-commit]
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit

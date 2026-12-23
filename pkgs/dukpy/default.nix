@@ -1,24 +1,17 @@
 # https://github.com/NixOS/nixpkgs/pull/567590
 {
   buildPythonPackage,
-  fetchFromGitHub,
   lib,
   mock,
   pytestCheckHook,
   setuptools,
+  source,
   webassets,
 }:
-buildPythonPackage (finalAttrs: {
+buildPythonPackage {
   pname = "dukpy";
-  version = "0.6.0";
+  inherit (source) version src;
   pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "amol-";
-    repo = "dukpy";
-    tag = finalAttrs.version;
-    hash = "sha256-BSgKu5sjWMGJt2zH2vHnWXGTRLxlX/+Dz2/lBTDJuWM=";
-  };
 
   build-system = [setuptools];
 
@@ -41,4 +34,4 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [attila];
     mainProgram = "dukpy";
   };
-})
+}
