@@ -21,7 +21,20 @@
       ];
 
       perSystem = {pkgs, ...}: let
+        pythonEnv = pkgs.python316.withPackages (ps:
+          with ps; [
+            # keep-sorted start
+            pexpect
+            pytest
+            # keep-sorted end
+          ]);
+        # Python-based tools can prepend their own interpreter to PATH in subprocesses.
+        shellHook = ''
+          export NUR_PYTHON=${pythonEnv}/bin/python
+        '';
         ciTools = with pkgs; [
+          # Place the Python environment before tools which propagate another Python.
+          pythonEnv
           # keep-sorted start
           alejandra
           bash
@@ -35,7 +48,7 @@
           prek
           prettier
           pyright
-          pyupgrade
+          python316Packages.pyupgrade
           ruff
           shellcheck
           statix
@@ -44,13 +57,6 @@
           yamllint
           zizmor
           # keep-sorted end
-          (python316.withPackages (ps:
-            with ps; [
-              # keep-sorted start
-              pexpect
-              pytest
-              # keep-sorted end
-            ]))
         ];
       in {
         formatter = pkgs.alejandra;
@@ -58,9 +64,11 @@
         devShells = {
           ci = pkgs.mkShell {
             buildInputs = ciTools;
+            inherit shellHook;
           };
 
           default = pkgs.mkShell {
+            inherit shellHook;
             buildInputs =
               ciTools
               ++ (with pkgs; [

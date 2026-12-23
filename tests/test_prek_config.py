@@ -6,7 +6,6 @@ SPDX-License-Identifier: MIT
 
 import os
 import shutil
-import sys
 import tomllib
 from pathlib import Path
 
@@ -183,9 +182,6 @@ def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
     _make_repo(tmp_path)
     shutil.copy(ROOT / "pyproject.toml", tmp_path / "pyproject.toml")
     env = clean_git_env()
-    # The Nix pytest wrapper can prepend its unwrapped Python to PATH.
-    # Restore the environment interpreter without creating an invalid Python prefix.
-    env["PATH"] = f"{Path(sys.executable).parent}{os.pathsep}{env['PATH']}"
     # Ensure the third-party import is found in the chosen environment itself.
     env.pop("PYTHONPATH", None)
     source = tmp_path / "type_error.py"
@@ -311,13 +307,8 @@ def test_shellcheck_hook_checks_shell_files(tmp_path: Path) -> None:
 
 def test_pyright_hook_checks_python_files(tmp_path: Path) -> None:
     """The pyright hook uses the shell interpreter and checks only Python files."""
-    interpreter = _run(tmp_path, sys.executable, "-c", "import pytest; print(pytest.__file__)")
-    assert interpreter.output.strip()
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    (bin_dir / "python").symlink_to(sys.executable)
     env = clean_git_env()
-    env["PATH"] = f"{bin_dir}{os.pathsep}{env['PATH']}"
+    env.pop("PYTHONPATH", None)
     _make_repo(tmp_path)
     source = tmp_path / "type error.py"
     source.write_text('import pytest\n\nvalue: int = "not an integer"\n')
