@@ -27,29 +27,28 @@
           bash
           committed
           coreutils
-          git
           deadnix
+          git
           gnugrep
           keep-sorted
           markdownlint-cli2
-          prettier
           prek
+          prettier
           pyright
+          pyupgrade
           ruff
           shellcheck
-          pyupgrade
           statix
           taplo
           ty
           yamllint
           zizmor
           # keep-sorted end
-
           (python316.withPackages (ps:
             with ps; [
               # keep-sorted start
-              pytest
               pexpect
+              pytest
               # keep-sorted end
             ]))
         ];
@@ -65,9 +64,11 @@
             buildInputs =
               ciTools
               ++ (with pkgs; [
+                # keep-sorted start
                 gh
                 gh-actions-lock
                 nvfetcher
+                # keep-sorted end
               ]);
           };
         };

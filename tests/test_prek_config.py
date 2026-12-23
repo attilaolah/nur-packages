@@ -136,6 +136,48 @@ def test_keep_sorted_hook_checks_without_rewriting(tmp_path: Path) -> None:
     _run(tmp_path, "taplo", "format", "--check", "pyproject.toml")
 
 
+def test_keep_sorted_hook_checks_staged_nix_and_toml(tmp_path: Path) -> None:
+    """Check staged marked sections, but ignore other file types and unmarked lines."""
+    _make_repo(tmp_path)
+    other = tmp_path / "other.txt"
+    other.write_text("# keep-sorted start\nz\na\n# keep-sorted end\n")
+    _run(tmp_path, "git", "add", other.name)
+    result = _run(tmp_path, "prek", "run", "keep-sorted")
+    assert "Skipped" in result.output
+
+    for name, unsorted, sorted_content in (
+        (
+            "example.nix",
+            (
+                '{\n  values = [\n    # keep-sorted start\n    "z"\n    "a"\n    # keep-sorted end\n  ];\n'
+                '  unmarked = [ "z" "a" ];\n}\n'
+            ),
+            (
+                '{\n  values = [\n    # keep-sorted start\n    "a"\n    "z"\n    # keep-sorted end\n  ];\n'
+                '  unmarked = [ "z" "a" ];\n}\n'
+            ),
+        ),
+        (
+            "example.toml",
+            'values = [\n  # keep-sorted start\n  "z",\n  "a",\n  # keep-sorted end\n]\nunmarked = ["z", "a"]\n',
+            'values = [\n  # keep-sorted start\n  "a",\n  "z",\n  # keep-sorted end\n]\nunmarked = ["z", "a"]\n',
+        ),
+    ):
+        source = tmp_path / name
+        source.write_text(unsorted)
+        _run(tmp_path, "git", "add", name)
+        result = _run(tmp_path, "prek", "run", "keep-sorted", check=False)
+        assert result.returncode != 0, result.output
+        assert "These lines are out of order" in result.output
+        assert source.read_text() == unsorted
+
+        source.write_text(sorted_content)
+        _run(tmp_path, "git", "add", name)
+        result = _run(tmp_path, "prek", "run", "keep-sorted")
+        assert "Passed" in result.output
+        assert source.read_text() == sorted_content
+
+
 def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
     """The ty hook checks assignments and resolves imports using the shell interpreter."""
     _make_repo(tmp_path)

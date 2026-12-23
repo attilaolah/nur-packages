@@ -111,7 +111,7 @@ id = "keep-sorted"
 name = "keep-sorted"
 entry = "keep-sorted --mode lint --"
 language = "system"
-types = ["toml"]
+types_or = ["toml", "nix"]
 stages = ["pre-commit"]
 
 [[repos.hooks]]
