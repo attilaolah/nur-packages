@@ -1,0 +1,58 @@
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tomllib
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(repo, *args, check=True):
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    return subprocess.run(args, cwd=repo, env=env, check=check, capture_output=True, text=True)
+
+
+def make_repo(repo):
+    run(repo, "git", "init", "-q")
+    for key, value in (
+        ("user.name", "Hook Test"),
+        ("user.email", "hook-test@example.invalid"),
+        ("commit.gpgsign", "false"),
+        ("core.hooksPath", ".git/hooks"),
+    ):
+        run(repo, "git", "config", key, value)
+    for name in ("prek.toml", ".committed.toml", ".taplo.toml"):
+        shutil.copy(ROOT / name, repo / name)
+    run(repo, "git", "add", "prek.toml", ".committed.toml", ".taplo.toml")
+    run(repo, "prek", "install")
+    run(repo, "git", "commit", "-m", "chore: initialise hook test")
+
+
+def test_installed_hooks_enforce_stages(tmp_path):
+    make_repo(tmp_path)
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests/bad.txt").write_text("not a Python test\n")
+    run(tmp_path, "git", "add", "tests/bad.txt")
+    result = run(tmp_path, "git", "commit", "-m", "test: reject non-Python tests", check=False)
+    assert result.returncode != 0
+    assert "Files under tests/ must have a .py extension." in result.stdout + result.stderr
+
+    run(tmp_path, "git", "rm", "--cached", "tests/bad.txt")
+    (tmp_path / "test.txt").write_text("valid file\n")
+    run(tmp_path, "git", "add", "test.txt")
+    result = run(tmp_path, "git", "commit", "-m", "not a conventional message", check=False)
+    assert result.returncode != 0
+    assert "committed" in result.stdout + result.stderr
+    run(tmp_path, "git", "commit", "-m", "test: accept conventional message")
+
+
+def test_taplo_formats_prek_config(tmp_path):
+    make_repo(tmp_path)
+    config = tmp_path / "prek.toml"
+    tomllib.loads(config.read_text())
+    config.write_text(config.read_text().replace('repo = "local"', 'repo="local"'))
+    result = run(tmp_path, "prek", "run", "taplo-format", "--files", "prek.toml", check=False)
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert 'repo = "local"' in config.read_text()
+    run(tmp_path, "taplo", "format", "--check", "prek.toml")
