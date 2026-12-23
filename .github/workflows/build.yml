@@ -37,3 +37,6 @@ jobs:
             --drv-path --show-trace \
             -I "nixpkgs=$(nix-instantiate --find-file nixpkgs)" \
             -I "$PWD"
+      - name: Check flake
+        # Revert the path-reference workaround once mainline Nix supports SHA-256 Git repositories.
+        run: nix flake check path:. --show-trace
