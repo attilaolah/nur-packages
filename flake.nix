@@ -21,6 +21,15 @@
       ];
 
       perSystem = {pkgs, ...}: {
+        devShells.default = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            gh
+            gh-actions-lock
+            prek
+            zizmor
+          ];
+        };
+
         packages =
           nixpkgs.lib.filterAttrs
           (_: nixpkgs.lib.isDerivation)
