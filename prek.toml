@@ -31,6 +31,15 @@ types = []
 stages = ["pre-commit"]
 
 [[repos.hooks]]
+id = "nvfetcher-coverage"
+name = "nvfetcher coverage"
+entry = "pytest -q tests/test_nvfetcher_coverage.py"
+language = "system"
+always_run = true
+pass_filenames = false
+stages = ["pre-commit"]
+
+[[repos.hooks]]
 id = "pyupgrade"
 name = "pyupgrade check"
 entry = "bash scripts/pyupgrade_check.sh"
