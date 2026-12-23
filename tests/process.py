@@ -5,13 +5,11 @@ SPDX-License-Identifier: MIT
 """
 
 import os
-from typing import TYPE_CHECKING, NamedTuple
+from typing import NamedTuple
+lazy from pathlib import Path
 
 import pexpect
 from pexpect.popen_spawn import PopenSpawn
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 class Result(NamedTuple):

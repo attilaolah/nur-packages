@@ -41,6 +41,7 @@
               pytest
               pytest-cov
             ]))
+          pyupgrade
           statix
           taplo
           ty

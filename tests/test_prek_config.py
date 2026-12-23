@@ -9,11 +9,17 @@ import shutil
 import sys
 import tomllib
 from pathlib import Path
+from typing import get_type_hints
 
 from tests.process import Result, clean_git_env
 from tests.process import run as run_command
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_run_command_annotation_resolves() -> None:
+    """Resolve the lazy import when runtime annotation introspection needs it."""
+    assert get_type_hints(run_command)["repo"] is Path
 
 
 def run(repo: Path, *args: str, check: bool = True, env: dict[str, str] | None = None) -> Result:
@@ -107,6 +113,64 @@ def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
 
     source.write_text("value: int = 1\n")
     run(tmp_path, "prek", "run", "ty", "--files", source.name)
+
+
+def test_pyupgrade_hook_checks_without_rewriting(tmp_path: Path) -> None:
+    """Check Python 3.15 upgrades without changing the originals."""
+    make_repo(tmp_path)
+    clean = tmp_path / "clean file.py"
+    upgrade = tmp_path / "upgrade file.py"
+    other = tmp_path / "other.txt"
+    clean.write_text("value = 1\n", encoding="utf-8")
+    original = "value = set((1, 2))\n"
+    upgrade.write_text(original, encoding="utf-8")
+    other.write_text(original, encoding="utf-8")
+    run(tmp_path, "git", "add", clean.name, upgrade.name, other.name)
+
+    run(tmp_path, "prek", "run", "pyupgrade", "--files", clean.name)
+    result = run(tmp_path, "prek", "run", "pyupgrade", "--files", other.name)
+    assert "Skipped" in result.output
+    result = run(tmp_path, "prek", "run", "pyupgrade", "--files", clean.name, upgrade.name, check=False)
+    assert result.returncode != 0, result.output
+    assert upgrade.name in result.output
+    assert upgrade.read_text(encoding="utf-8") == original
+    assert clean.read_text(encoding="utf-8") == "value = 1\n"
+
+    original = 'with open("data.txt", encoding="utf-8") as file:\n    data = file.read()\n'
+    upgrade.write_text(original, encoding="utf-8")
+    result = run(tmp_path, "prek", "run", "pyupgrade", "--files", upgrade.name, check=False)
+    assert result.returncode != 0, result.output
+    assert upgrade.read_text(encoding="utf-8") == original
+
+    original = "from typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    pass\n"
+    clean.write_text(original, encoding="utf-8")
+    run(tmp_path, "prek", "run", "pyupgrade", "--files", clean.name)
+    assert clean.read_text(encoding="utf-8") == original
+
+
+def test_pyupgrade_rewrites_type_checking_import_for_python_315(tmp_path: Path) -> None:
+    """Test the actual upgrade of a guard around an annotation-only import."""
+    source = tmp_path / "guard.py"
+    original = (
+        "from typing import TYPE_CHECKING\n\n"
+        "if TYPE_CHECKING:\n"
+        "    from pathlib import Path\n\n"
+        "def use(path: Path) -> None:\n"
+        "    pass\n"
+    )
+    source.write_text(original, encoding="utf-8")
+    result = run(tmp_path, "pyupgrade", "--py315-plus", source.name, check=False)
+    assert result.returncode != 0, result.output
+    upgraded = source.read_text(encoding="utf-8")
+    assert "lazy from pathlib import Path" in upgraded
+    assert "if TYPE_CHECKING:" not in upgraded
+
+    make_repo(tmp_path)
+    source.write_text(original, encoding="utf-8")
+    run(tmp_path, "git", "add", source.name)
+    result = run(tmp_path, "prek", "run", "pyupgrade", "--files", source.name, check=False)
+    assert result.returncode != 0, result.output
+    assert source.read_text(encoding="utf-8") == original
 
 
 def test_pyright_hook_checks_python_files(tmp_path: Path) -> None:
