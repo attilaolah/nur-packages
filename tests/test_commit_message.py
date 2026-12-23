@@ -49,18 +49,14 @@ def test_commit_message(message, expected, tmp_path):
 
 def test_hook_uses_staged_configuration(tmp_path):
     index = tmp_path / "index"
-    git_index = subprocess.check_output(
-        ["git", "rev-parse", "--git-path", "index"], cwd=ROOT, text=True
-    ).strip()
+    git_index = subprocess.check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT, text=True).strip()
     shutil.copyfile(ROOT / git_index, index)
     env = os.environ.copy()
     env["GIT_INDEX_FILE"] = str(index)
     original = CONFIG.read_text()
     staged = original.replace('  "feat",\n', "")
     assert staged != original
-    blob = subprocess.check_output(
-        ["git", "hash-object", "-w", "--stdin"], cwd=ROOT, input=staged, text=True
-    ).strip()
+    blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], cwd=ROOT, input=staged, text=True).strip()
     subprocess.run(
         ["git", "update-index", "--cacheinfo", "100644", blob, ".committed.toml"],
         cwd=ROOT,

@@ -32,7 +32,12 @@
           markdownlint-cli2
           prek
           prettier
-          python3Packages.pytest
+          (python315.withPackages (ps:
+            with ps; [
+              pexpect
+              pytest
+              pytest-cov
+            ]))
           statix
           taplo
           yamllint
@@ -53,6 +58,9 @@
                 gh
                 gh-actions-lock
                 nvfetcher
+                pyright
+                ruff
+                ty
               ]);
           };
         };
