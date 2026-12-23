@@ -35,11 +35,10 @@
           prettier
           pyright
           ruff
-          (python315.withPackages (ps:
+          (python316.withPackages (ps:
             with ps; [
               pexpect
               pytest
-              pytest-cov
             ]))
           pyupgrade
           shellcheck

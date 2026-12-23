@@ -120,8 +120,8 @@ def test_keep_sorted_hook_checks_without_rewriting(tmp_path: Path) -> None:
     config = tmp_path / "pyproject.toml"
     original = (ROOT / "pyproject.toml").read_text()
     unsorted = original.replace(
-        '  "pytest-cov>=7.1.0",\n  "pytest>=9.1.1",',
-        '  "pytest>=9.1.1",\n  "pytest-cov>=7.1.0",',
+        '  "pexpect>=4.9.0",\n  "pytest>=9.1.1",',
+        '  "pytest>=9.1.1",\n  "pexpect>=4.9.0",',
     )
     assert unsorted != original
     config.write_text(unsorted)
@@ -137,17 +137,30 @@ def test_keep_sorted_hook_checks_without_rewriting(tmp_path: Path) -> None:
 
 
 def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
-    """The ty hook detects and accepts corrected type assignments."""
+    """The ty hook checks assignments and resolves imports using the shell interpreter."""
     _make_repo(tmp_path)
+    shutil.copy(ROOT / "pyproject.toml", tmp_path / "pyproject.toml")
+    env = clean_git_env()
+    # The Nix pytest wrapper can prepend its unwrapped Python to PATH.
+    # Restore the environment interpreter without creating an invalid Python prefix.
+    env["PATH"] = f"{Path(sys.executable).parent}{os.pathsep}{env['PATH']}"
+    # Ensure the third-party import is found in the chosen environment itself.
+    env.pop("PYTHONPATH", None)
     source = tmp_path / "type_error.py"
-    source.write_text('value: int = "not an integer"\n')
+    source.write_text('import pexpect\n\nvalue: int = "not an integer"\n')
     _run(tmp_path, "git", "add", source.name)
-    result = _run(tmp_path, "prek", "run", "ty", "--files", source.name, check=False)
+    result = _run(tmp_path, "prek", "run", "ty", "--files", source.name, check=False, env=env)
     assert result.returncode != 0, result.output
     assert "invalid-assignment" in result.output
+    assert "import-not-found" not in result.output, result.output
 
-    source.write_text("value: int = 1\n")
-    _run(tmp_path, "prek", "run", "ty", "--files", source.name)
+    source.write_text("import pexpect\n\nvalue: int = 1\n")
+    _run(tmp_path, "prek", "run", "ty", "--files", source.name, env=env)
+
+    source.write_text("import definitely_missing_ty_test_module\n")
+    result = _run(tmp_path, "prek", "run", "ty", "--files", source.name, check=False, env=env)
+    assert result.returncode != 0, result.output
+    assert "import-not-found" in result.output
 
 
 def test_pyupgrade_hook_checks_without_rewriting(tmp_path: Path) -> None:

@@ -57,7 +57,7 @@ stages = ["pre-commit"]
 [[repos.hooks]]
 id = "ty"
 name = "ty"
-entry = "ty check"
+entry = '''bash -c 'exec ty check --python "$(command -v python)" "$@"' --'''
 language = "system"
 types = ["python"]
 stages = ["pre-commit"]
