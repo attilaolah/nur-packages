@@ -4,6 +4,11 @@
 
 [attilaolah]: https://github.com/attilaolah
 
+## GNfinder
+
+The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
+Build it with `nix build path:.#gnfinder` or run it with `nix run path:.#gnfinder -- --help`.
+
 ## Atlassian MCP server
 
 The repository carries the package definitions from [nixpkgs PR 567590](https://github.com/NixOS/nixpkgs/pull/567590), together with their Python dependencies in a private Python package scope.

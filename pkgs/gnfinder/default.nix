@@ -10,14 +10,14 @@ buildGoModule (finalAttrs: {
 
   inherit (source) src;
 
-  vendorHash = "sha256-28+KOS5qeSvhkC5QgzwzOKyqqFlbtnUHTsBgZj8vBa0=";
+  vendorHash = "sha256-gZ5s77TczCIa3gtemGsbGLAZ/ppp/IX2lhfbpuCVae4=";
 
   subPackages = ["."];
 
   ldflags = [
     "-s"
     "-w"
-    "-X github.com/gnames/gnfinder/ent/version.Version=${finalAttrs.version}"
+    "-X github.com/gnames/gnfinder/pkg.Version=v${finalAttrs.version}"
   ];
 
   meta = {

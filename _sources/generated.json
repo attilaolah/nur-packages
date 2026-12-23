@@ -34,12 +34,12 @@
             "name": null,
             "owner": "gnames",
             "repo": "gnfinder",
-            "rev": "v1.1.6",
-            "sha256": "sha256-huv9NnFQAZwzjZ7EYF0XNDXWBHA3F9yOjLRqxEvLzd0=",
+            "rev": "v1.5.0",
+            "sha256": "sha256-x/WrjaRLoDW9zW9Hm1+5DE4+UTp5iwHpvsAeK2uBf/w=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.1.6"
+        "version": "v1.5.0"
     },
     "markdown-to-confluence": {
         "cargoLock": null,

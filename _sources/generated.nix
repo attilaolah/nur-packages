@@ -19,13 +19,13 @@
   };
   gnfinder = {
     pname = "gnfinder";
-    version = "v1.1.6";
+    version = "v1.5.0";
     src = fetchFromGitHub {
       owner = "gnames";
       repo = "gnfinder";
-      rev = "v1.1.6";
+      rev = "v1.5.0";
       fetchSubmodules = false;
-      sha256 = "sha256-huv9NnFQAZwzjZ7EYF0XNDXWBHA3F9yOjLRqxEvLzd0=";
+      sha256 = "sha256-x/WrjaRLoDW9zW9Hm1+5DE4+UTp5iwHpvsAeK2uBf/w=";
     };
   };
   markdown-to-confluence = {
