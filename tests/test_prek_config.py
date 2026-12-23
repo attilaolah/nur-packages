@@ -43,7 +43,9 @@ def make_repo(repo: Path) -> None:
         run(repo, "git", "config", key, value)
     for name in ("prek.toml", ".committed.toml", ".taplo.toml"):
         shutil.copy(ROOT / name, repo / name)
-    run(repo, "git", "add", "prek.toml", ".committed.toml", ".taplo.toml")
+    (repo / "scripts").mkdir()
+    shutil.copy(ROOT / "scripts/pyupgrade-check.sh", repo / "scripts/pyupgrade-check.sh")
+    run(repo, "git", "add", "prek.toml", ".committed.toml", ".taplo.toml", "scripts/pyupgrade-check.sh")
     run(repo, "prek", "install")
     run(repo, "git", "commit", "-m", "chore: initialise hook test")
 
@@ -171,6 +173,52 @@ def test_pyupgrade_rewrites_type_checking_import_for_python_315(tmp_path: Path) 
     result = run(tmp_path, "prek", "run", "pyupgrade", "--files", source.name, check=False)
     assert result.returncode != 0, result.output
     assert source.read_text(encoding="utf-8") == original
+
+
+def test_pyupgrade_runner_handles_errors_and_cleans_up(tmp_path: Path) -> None:
+    """Report original paths, preserve files, and remove temporary copies on errors."""
+    make_repo(tmp_path)
+    source = tmp_path / "-leading space.py"
+    source.write_text("value = 1\n", encoding="utf-8")
+    temp = tmp_path / "temporary files"
+    temp.mkdir()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fake = bin_dir / "pyupgrade"
+    fake.write_text("#!/bin/sh\nexit 42\n", encoding="utf-8")
+    fake.chmod(0o755)
+    env = clean_git_env()
+    env["PATH"] = f"{bin_dir}{os.pathsep}{env['PATH']}"
+    env["TMPDIR"] = str(temp)
+
+    result = run(tmp_path, "bash", "scripts/pyupgrade-check.sh", source.name, "missing file.py", check=False, env=env)
+    assert result.returncode != 0, result.output
+    assert f"pyupgrade failed or would change: {source.name}" in result.output
+    assert "Could not copy: missing file.py" in result.output
+    assert source.read_text(encoding="utf-8") == "value = 1\n"
+    assert not list(temp.iterdir())
+
+
+def test_shellcheck_hook_checks_shell_files(tmp_path: Path) -> None:
+    """Check shell scripts by extension and shebang, but skip other files."""
+    make_repo(tmp_path)
+    script = tmp_path / "bad script.sh"
+    shebang = tmp_path / "bad-script"
+    other = tmp_path / "other.txt"
+    script.write_text("echo $variable\n", encoding="utf-8")
+    shebang.write_text("#!/bin/sh\necho $variable\n", encoding="utf-8")
+    shebang.chmod(0o755)
+    other.write_text("echo $variable\n", encoding="utf-8")
+    run(tmp_path, "git", "add", script.name, shebang.name, other.name)
+
+    for source in (script, shebang):
+        result = run(tmp_path, "prek", "run", "shellcheck", "--files", source.name, check=False)
+        assert result.returncode != 0, result.output
+        assert source.name in result.output
+        assert "SC" in result.output
+    result = run(tmp_path, "prek", "run", "shellcheck", "--files", other.name)
+    assert "Skipped" in result.output
+    run(tmp_path, "prek", "run", "shellcheck", "--files", "scripts/pyupgrade-check.sh")
 
 
 def test_pyright_hook_checks_python_files(tmp_path: Path) -> None:

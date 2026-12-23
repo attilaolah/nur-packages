@@ -22,10 +22,17 @@ stages = ["pre-commit"]
 [[repos.hooks]]
 id = "pyupgrade"
 name = "pyupgrade check"
-# Work on a copy: pyupgrade has no non-mutating check mode.
-entry = '''bash -c 'status=0; dir=$(mktemp -d) || exit 1; trap '\''rm -rf -- "$dir"'\'' EXIT; for file do cp -- "$file" "$dir/source.py" || { status=1; continue; }; if ! pyupgrade --py315-plus "$dir/source.py"; then printf "pyupgrade failed or would change: %s\n" "$file" >&2; status=1; fi; done; exit "$status"' --'''
+entry = "bash scripts/pyupgrade-check.sh"
 language = "system"
 types = ["python"]
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "shellcheck"
+name = "shellcheck"
+entry = "shellcheck --shell=bash --"
+language = "system"
+types_or = ["shell"]
 stages = ["pre-commit"]
 
 [[repos.hooks]]

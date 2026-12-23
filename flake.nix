@@ -42,6 +42,7 @@
               pytest-cov
             ]))
           pyupgrade
+          shellcheck
           statix
           taplo
           ty
