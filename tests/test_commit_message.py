@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / ".committed.toml"
 
 
-def run_hook(message_file, env=None):
+def run_hook(message_file: Path, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [
             "prek",
@@ -40,14 +40,14 @@ def run_hook(message_file, env=None):
         ("Merge branch main", 1),
     ],
 )
-def test_commit_message(message, expected, tmp_path):
+def test_commit_message(message: str, expected: int, tmp_path: Path) -> None:
     message_file = tmp_path / "commit message with spaces"
     message_file.write_text(message + "\n")
     result = run_hook(message_file)
     assert (result.returncode == 0) == (expected == 0), result.stdout + result.stderr
 
 
-def test_hook_uses_staged_configuration(tmp_path):
+def test_hook_uses_staged_configuration(tmp_path: Path) -> None:
     index = tmp_path / "index"
     git_index = subprocess.check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT, text=True).strip()
     shutil.copyfile(ROOT / git_index, index)
@@ -75,6 +75,6 @@ def test_hook_uses_staged_configuration(tmp_path):
     assert CONFIG.read_text() == original
 
 
-def test_missing_message_fails(tmp_path):
+def test_missing_message_fails(tmp_path: Path) -> None:
     result = run_hook(tmp_path / "missing")
     assert result.returncode != 0

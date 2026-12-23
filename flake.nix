@@ -41,6 +41,7 @@
             ]))
           statix
           taplo
+          ty
           yamllint
           zizmor
         ];
@@ -61,7 +62,6 @@
                 nvfetcher
                 pyright
                 ruff
-                ty
               ]);
           };
         };

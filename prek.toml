@@ -20,6 +20,14 @@ types = []
 stages = ["pre-commit"]
 
 [[repos.hooks]]
+id = "ty"
+name = "ty"
+entry = "ty check"
+language = "system"
+types = ["python"]
+stages = ["pre-commit"]
+
+[[repos.hooks]]
 id = "statix"
 name = "statix"
 entry = '''bash -c 'status=0; for file do statix check -- "$file" || status=1; done; exit "$status"' --'''
