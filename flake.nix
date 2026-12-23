@@ -20,19 +20,38 @@
         "aarch64-darwin"
       ];
 
-      perSystem = {pkgs, ...}: {
+      perSystem = {pkgs, ...}: let
+        ciTools = with pkgs; [
+          alejandra
+          bash
+          coreutils
+          deadnix
+          git
+          gnugrep
+          prek
+          prettier
+          statix
+          taplo
+          yamllint
+          zizmor
+        ];
+      in {
         formatter = pkgs.alejandra;
 
-        devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            deadnix
-            gh
-            gh-actions-lock
-            nvfetcher
-            prek
-            statix
-            zizmor
-          ];
+        devShells = {
+          ci = pkgs.mkShell {
+            buildInputs = ciTools;
+          };
+
+          default = pkgs.mkShell {
+            buildInputs =
+              ciTools
+              ++ (with pkgs; [
+                gh
+                gh-actions-lock
+                nvfetcher
+              ]);
+          };
         };
 
         packages =

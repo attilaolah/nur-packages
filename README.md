@@ -64,15 +64,18 @@ Updates are intentionally manual rather than granting a workflow write access.
 
 ## Development checks
 
-Run the hooks in the development shell, which provides statix and deadnix from
-the locked nixpkgs input (CI uses the same shell):
+Run the hooks in the development shell, which provides the pre-commit tools
+from the locked nixpkgs input. CI uses the smaller `ci` shell, which contains
+the same tools. Taplo is 0.10.0 (previously 0.9.3) and Prettier is 3.10.1
+(previously 3.10.3). Prettier runs directly, without the upstream wrapper's
+automatic Node plugin discovery; this repository does not use Prettier plugins:
 
 ```sh
 nix develop path:. --command prek run --all-files
 ```
 
 If installing the Git hooks with `prek install`, run Git commits from within
-`nix develop path:.` so the local lint hooks can find their tools. The generated
+`nix develop path:.` so the local hooks can find their tools. The generated
 `_sources/generated.nix` is excluded because nvfetcher rewrites it.
 
 To exercise lint failures, staged changes and the generated-file exclusion:
