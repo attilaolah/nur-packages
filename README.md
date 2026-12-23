@@ -9,6 +9,11 @@
 The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
 Build it with `nix build path:.#gnfinder` or run it with `nix run path:.#gnfinder -- --help`.
 
+## Scientific name parser
+
+The `gnparser` package is based on [nixpkgs PR 506869](https://github.com/NixOS/nixpkgs/pull/506869) and is available through NUR and the flake.
+Build it with `nix build path:.#gnparser`, then run `./result/bin/gnparser --help`.
+
 ## Atlassian MCP server
 
 The repository carries the package definitions from [nixpkgs PR 567590](https://github.com/NixOS/nixpkgs/pull/567590), together with their Python dependencies in a private Python package scope.
@@ -55,7 +60,7 @@ Run the checks and builds below, including on Linux and Darwin where available, 
 
 ```sh
 nix flake check path:. --show-trace
-nix build path:.#dukpy path:.#gnfinder path:.#pypac path:.#markdown-to-confluence path:.#mcp-atlassian --no-link
+nix build path:.#dukpy path:.#gnfinder path:.#gnparser path:.#pypac path:.#markdown-to-confluence path:.#mcp-atlassian --no-link
 ```
 
 The package builds run their configured tests.

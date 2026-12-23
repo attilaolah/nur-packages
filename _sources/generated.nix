@@ -30,13 +30,13 @@
   };
   gnparser = {
     pname = "gnparser";
-    version = "v1.14.2";
+    version = "v1.15.3";
     src = fetchFromGitHub {
       owner = "gnames";
       repo = "gnparser";
-      rev = "v1.14.2";
+      rev = "v1.15.3";
       fetchSubmodules = false;
-      sha256 = "sha256-QqBg0BUbP8p1sqVRVSny0oqBIc4wY0jX8VlivOPn2bg=";
+      sha256 = "sha256-XT3iWwIxzuzr0BcgaUFy4NiNKrGJd4VdxGSUmBEwS6A=";
     };
   };
   markdown-to-confluence = {

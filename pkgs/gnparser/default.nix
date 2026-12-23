@@ -10,7 +10,7 @@ buildGoModule (finalAttrs: {
 
   inherit (source) src;
 
-  vendorHash = "sha256-Oitse5Te35Cs8Ub7ueDw60JM5p8FOsyMsZif8OQQ+uE=";
+  vendorHash = "sha256-v5nq8k8Q0yKSrc755yck3KGaoWGBnWJ4hOubvmboPH4=";
 
   subPackages = ["gnparser"];
 
