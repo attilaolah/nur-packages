@@ -1,10 +1,9 @@
-"""Run commands used by hook integration tests.
+"""Run commands used by tests.
 
 SPDX-FileCopyrightText: 2026 Attila Oláh
 SPDX-License-Identifier: MIT
 """
 
-import os
 from typing import NamedTuple
 lazy from pathlib import Path
 
@@ -52,12 +51,3 @@ def run(
         message = f"Command {args!r} failed with status {returncode}:\n{output}"
         raise AssertionError(message)
     return result
-
-
-def clean_git_env() -> dict[str, str]:
-    """Keep test repositories independent of the caller's Git environment.
-
-    Returns:
-        A copy of the environment without Git-specific variables.
-    """
-    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}

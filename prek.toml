@@ -57,7 +57,7 @@ stages = ["pre-commit"]
 [[repos.hooks]]
 id = "ty"
 name = "ty"
-entry = '''bash -c 'exec ty check --python "${NUR_PYTHON:-$(command -v python)}" "$@"' --'''
+entry = "ty check"
 language = "system"
 types = ["python"]
 stages = ["pre-commit"]
@@ -65,7 +65,7 @@ stages = ["pre-commit"]
 [[repos.hooks]]
 id = "pyright"
 name = "pyright"
-entry = '''bash -c 'exec pyright --pythonpath "${NUR_PYTHON:-$(command -v python)}" "$@"' --'''
+entry = "pyright"
 language = "system"
 types = ["python"]
 stages = ["pre-commit"]

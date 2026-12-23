@@ -5,6 +5,7 @@ SPDX-License-Identifier: MIT
 """
 
 import sys
+from contextlib import suppress
 
 import pytest
 
@@ -17,8 +18,6 @@ def test_sys_exit_constants_are_unavailable() -> None:
 
 def test_none_coalescing_is_unavailable() -> None:
     """Prompt a source review when Python gains None-coalescing syntax."""
-    try:
+    with suppress(SyntaxError):
         compile("None ?? 1", "<none-coalescing probe>", "eval")
-    except SyntaxError:
-        return
-    pytest.fail("Python supports ??: remove this test and review the source for coalescing opportunities")
+        pytest.fail("Python supports ??: remove this test and review the source for coalescing opportunities")
