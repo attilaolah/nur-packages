@@ -1,5 +1,4 @@
-"""
-Integration tests for the commit-message hook.
+"""Integration tests for the commit-message hook.
 
 SPDX-FileCopyrightText: 2026 Attila Oláh
 SPDX-License-Identifier: MIT
@@ -18,8 +17,7 @@ CONFIG = ROOT / ".committed.toml"
 
 
 def run_hook(message_file: Path, env: dict[str, str] | None = None) -> Result:
-    """
-    Run the actual commit-message hook on the supplied file.
+    """Run the actual commit-message hook on the supplied file.
 
     Returns:
         The exit status and combined output.

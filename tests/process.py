@@ -1,5 +1,4 @@
-"""
-Run commands used by hook integration tests.
+"""Run commands used by hook integration tests.
 
 SPDX-FileCopyrightText: 2026 Attila Oláh
 SPDX-License-Identifier: MIT
@@ -28,8 +27,7 @@ def run(
     check: bool = True,
     env: dict[str, str] | None = None,
 ) -> Result:
-    """
-    Run an argument vector with a bounded wait and capture its output.
+    """Run an argument vector with a bounded wait and capture its output.
 
     Returns:
         The exit status and combined output.
@@ -59,8 +57,7 @@ def run(
 
 
 def clean_git_env() -> dict[str, str]:
-    """
-    Keep test repositories independent of the caller's Git environment.
+    """Keep test repositories independent of the caller's Git environment.
 
     Returns:
         A copy of the environment without Git-specific variables.

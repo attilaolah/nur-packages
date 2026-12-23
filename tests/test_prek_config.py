@@ -1,5 +1,4 @@
-"""
-Integration tests for the installed and individual hooks.
+"""Integration tests for the installed and individual hooks.
 
 SPDX-FileCopyrightText: 2026 Attila Oláh
 SPDX-License-Identifier: MIT
@@ -10,10 +9,6 @@ import shutil
 import sys
 import tomllib
 from pathlib import Path
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    import pytest
 
 from tests.process import Result, clean_git_env
 from tests.process import run as run_command
@@ -21,14 +16,13 @@ from tests.process import run as run_command
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(repo: Path, *args: str, check: bool = True) -> Result:
-    """
-    Run a command without inheriting Git-specific environment variables.
+def run(repo: Path, *args: str, check: bool = True, env: dict[str, str] | None = None) -> Result:
+    """Run a command without inheriting Git-specific environment variables.
 
     Returns:
         The exit status and combined output.
     """
-    return run_command(repo, *args, check=check, env=clean_git_env())
+    return run_command(repo, *args, check=check, env=clean_git_env() if env is None else env)
 
 
 def make_repo(repo: Path) -> None:
@@ -115,14 +109,15 @@ def test_ty_hook_checks_python_files(tmp_path: Path) -> None:
     run(tmp_path, "prek", "run", "ty", "--files", source.name)
 
 
-def test_pyright_hook_checks_python_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_pyright_hook_checks_python_files(tmp_path: Path) -> None:
     """The pyright hook uses the shell interpreter and checks only Python files."""
     interpreter = run(tmp_path, sys.executable, "-c", "import pytest; print(pytest.__file__)")
     assert interpreter.output.strip()
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     (bin_dir / "python").symlink_to(sys.executable)
-    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+    env = clean_git_env()
+    env["PATH"] = f"{bin_dir}{os.pathsep}{env['PATH']}"
     make_repo(tmp_path)
     source = tmp_path / "type error.py"
     source.write_text('import pytest\n\nvalue: int = "not an integer"\n')
@@ -130,20 +125,20 @@ def test_pyright_hook_checks_python_files(tmp_path: Path, monkeypatch: pytest.Mo
     other.write_text('value: int = "not an integer"\n')
     run(tmp_path, "git", "add", source.name, other.name)
 
-    result = run(tmp_path, "prek", "run", "pyright", "--files", other.name)
+    result = run(tmp_path, "prek", "run", "pyright", "--files", other.name, env=env)
     assert "Skipped" in result.output
 
-    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
+    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False, env=env)
     assert result.returncode != 0, result.output
     assert "reportAssignmentType" in result.output
-    assert "reportMissingImports" not in result.output
+    assert "reportMissingImports" not in result.output, result.output
 
     source.write_text("import pytest\n\nvalue: int = 1\n")
-    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
+    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False, env=env)
     assert result.returncode == 0, result.output
 
     source.write_text("import definitely_missing_pyright_test_module\n")
-    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False)
+    result = run(tmp_path, "prek", "run", "pyright", "--files", source.name, check=False, env=env)
     assert result.returncode != 0, result.output
     assert "reportMissingImports" in result.output
 
@@ -164,9 +159,17 @@ def test_ruff_hook_checks_python_files(tmp_path: Path) -> None:
     assert result.returncode != 0, result.output
     assert "missing-copyright-notice" in result.output
 
+    (tmp_path / "__init__.py").write_text("", encoding="utf-8")
     source.write_text(
         '"""\nValid module.\n\nSPDX-FileCopyrightText: 2026 Attila Oláh\nSPDX-License-Identifier: MIT\n"""\n',
         encoding="utf-8",
     )
-    (tmp_path / "__init__.py").write_text("", encoding="utf-8")
+    result = run(tmp_path, "prek", "run", "ruff", "--files", source.name, check=False)
+    assert result.returncode != 0, result.output
+    assert "multi-line-summary-first-line" in result.output
+
+    source.write_text(
+        '"""Valid module.\n\nSPDX-FileCopyrightText: 2026 Attila Oláh\nSPDX-License-Identifier: MIT\n"""\n',
+        encoding="utf-8",
+    )
     run(tmp_path, "prek", "run", "ruff", "--files", source.name)

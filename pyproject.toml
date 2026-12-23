@@ -19,9 +19,9 @@ line-length = 119
 [tool.ruff.lint]
 select = [
   "ALL",
-  "multi-line-summary-second-line",
+  "multi-line-summary-first-line",
 ]
-ignore = ["multi-line-summary-first-line"]
+ignore = ["multi-line-summary-second-line"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/test_*.py" = ["assert"] # asserts allowed in tests
