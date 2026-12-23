@@ -1,6 +1,12 @@
 default_install_hook_types: [pre-commit, commit-msg]
 
 repos:
+  - repo: https://github.com/kamadorueda/alejandra
+    rev: 5.0.0
+    hooks:
+      - id: alejandra
+        stages: [pre-commit]
+
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1
     hooks:

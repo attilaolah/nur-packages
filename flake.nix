@@ -21,6 +21,8 @@
       ];
 
       perSystem = {pkgs, ...}: {
+        formatter = pkgs.alejandra;
+
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             gh
