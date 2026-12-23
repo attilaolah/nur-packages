@@ -28,6 +28,17 @@
       sha256 = "sha256-x/WrjaRLoDW9zW9Hm1+5DE4+UTp5iwHpvsAeK2uBf/w=";
     };
   };
+  gnparser = {
+    pname = "gnparser";
+    version = "v1.14.2";
+    src = fetchFromGitHub {
+      owner = "gnames";
+      repo = "gnparser";
+      rev = "v1.14.2";
+      fetchSubmodules = false;
+      sha256 = "sha256-QqBg0BUbP8p1sqVRVSny0oqBIc4wY0jX8VlivOPn2bg=";
+    };
+  };
   markdown-to-confluence = {
     pname = "markdown-to-confluence";
     version = "0.6.5";

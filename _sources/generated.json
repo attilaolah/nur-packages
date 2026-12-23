@@ -41,6 +41,27 @@
         },
         "version": "v1.5.0"
     },
+    "gnparser": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gnparser",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "gnames",
+            "repo": "gnparser",
+            "rev": "v1.14.2",
+            "sha256": "sha256-QqBg0BUbP8p1sqVRVSny0oqBIc4wY0jX8VlivOPn2bg=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v1.14.2"
+    },
     "markdown-to-confluence": {
         "cargoLock": null,
         "date": null,
