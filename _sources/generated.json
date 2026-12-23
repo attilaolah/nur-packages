@@ -20,6 +20,27 @@
         },
         "version": "0.6.0"
     },
+    "gnfinder": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gnfinder",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "gnames",
+            "repo": "gnfinder",
+            "rev": "v1.1.6",
+            "sha256": "sha256-huv9NnFQAZwzjZ7EYF0XNDXWBHA3F9yOjLRqxEvLzd0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v1.1.6"
+    },
     "markdown-to-confluence": {
         "cargoLock": null,
         "date": null,
