@@ -29,6 +29,8 @@ in
         x86_64-linux = sources.coderabbit-x86_64-linux;
       };
     };
+
+    catppuccin-fzf = pkgs.callPackage ./pkgs/catppuccin-fzf {source = sources.catppuccin-fzf;};
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
     gnparser = pkgs.callPackage ./pkgs/gnparser {source = sources.gnparser;};
