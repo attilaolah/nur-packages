@@ -1,4 +1,25 @@
 {
+    "bosun": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "bosun",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "yetidevworks",
+            "repo": "bosun",
+            "rev": "v2.2.13",
+            "sha256": "sha256-TKCnNsVWPDrjoOmgDilZk/feov6FpGCLLdPoTSs0qp0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v2.2.13"
+    },
     "dukpy": {
         "cargoLock": null,
         "date": null,

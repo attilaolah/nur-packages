@@ -19,6 +19,7 @@
 in
   {
     inherit (pythonPackages) pypac;
+    bosun = pkgs.callPackage ./pkgs/bosun {source = sources.bosun;};
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
     gnparser = pkgs.callPackage ./pkgs/gnparser {source = sources.gnparser;};
