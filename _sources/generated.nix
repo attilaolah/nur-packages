@@ -138,6 +138,14 @@
       sha256 = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
     };
   };
+  sonarqube-mcp-server = {
+    pname = "sonarqube-mcp-server";
+    version = "1.18.1.2664";
+    src = fetchurl {
+      url = "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-1.18.1.2664.jar";
+      sha256 = "sha256-IfNnxJWjumoyzQfOnemKK7S49nZZwNlH3qkoZkEMHbM=";
+    };
+  };
   teamcity-mcp = {
     pname = "teamcity-mcp";
     version = "teamcity-mcp-v2.16.1";

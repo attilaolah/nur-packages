@@ -25,6 +25,12 @@ Build the tmux-native agent orchestrator with `nix build path:.#bosun`.
 After updating its source, check whether its Cargo dependency hash also needs updating.
 The nvfetcher configuration tracks Bosun's three-component `v`-prefixed GitHub tags.
 
+## SonarQube MCP server
+
+Build the unfree binary with `NIXPKGS_ALLOW_UNFREE=1 nix build --impure path:.#sonarqube-mcp-server`.
+The wrapper uses `STORAGE_PATH`, defaulting to `sonarqube-mcp-server` under `XDG_STATE_HOME` or `~/.local/state`.
+The nvfetcher configuration tracks four-component GitHub tags and downloads the corresponding published JAR.
+
 ## GNfinder
 
 The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.

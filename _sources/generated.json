@@ -251,6 +251,21 @@
         },
         "version": "v0.19.0"
     },
+    "sonarqube-mcp-server": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "sonarqube-mcp-server",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-IfNnxJWjumoyzQfOnemKK7S49nZZwNlH3qkoZkEMHbM=",
+            "type": "url",
+            "url": "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-1.18.1.2664.jar"
+        },
+        "version": "1.18.1.2664"
+    },
     "teamcity-mcp": {
         "cargoLock": null,
         "date": null,
