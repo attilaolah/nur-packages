@@ -6,6 +6,17 @@
   dockerTools,
 }:
 {
+  bosun = {
+    pname = "bosun";
+    version = "v2.2.13";
+    src = fetchFromGitHub {
+      owner = "yetidevworks";
+      repo = "bosun";
+      rev = "v2.2.13";
+      fetchSubmodules = false;
+      sha256 = "sha256-TKCnNsVWPDrjoOmgDilZk/feov6FpGCLLdPoTSs0qp0=";
+    };
+  };
   dukpy = {
     pname = "dukpy";
     version = "0.6.0";

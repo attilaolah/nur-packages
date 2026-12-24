@@ -4,6 +4,12 @@
 
 [attilaolah]: https://github.com/attilaolah
 
+## Bosun
+
+Build the tmux-native agent orchestrator with `nix build path:.#bosun`.
+After updating its source, check whether its Cargo dependency hash also needs updating.
+The nvfetcher configuration tracks Bosun's three-component `v`-prefixed GitHub tags.
+
 ## GNfinder
 
 The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
