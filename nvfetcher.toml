@@ -88,3 +88,9 @@ src.git = "https://github.com/catppuccin/fzf"
 fetch.github = "catppuccin/fzf"
 git.date_format = "%Y-%m-%d"
 git.date_tz = "UTC"
+
+[catppuccin-foot]
+src.git = "https://github.com/catppuccin/foot"
+fetch.github = "catppuccin/foot"
+git.date_format = "%Y-%m-%d"
+git.date_tz = "UTC"

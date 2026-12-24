@@ -51,6 +51,18 @@
     };
     date = "2025-04-22";
   };
+  catppuccin-foot = {
+    pname = "catppuccin-foot";
+    version = "8d263e0e6b58a6b9ea507f71e4dbf6870aaf8507";
+    src = fetchFromGitHub {
+      owner = "catppuccin";
+      repo = "foot";
+      rev = "8d263e0e6b58a6b9ea507f71e4dbf6870aaf8507";
+      fetchSubmodules = false;
+      sha256 = "sha256-bpGVDESE6Pr7kaFgfAWJ/5KC9mRPlv2ciYwRr6jcIKs=";
+    };
+    date = "2025-07-20";
+  };
   catppuccin-fzf = {
     pname = "catppuccin-fzf";
     version = "7c2e05606f2e75840b1ba367b1f997cd919809b3";
