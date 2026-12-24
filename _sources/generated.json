@@ -209,6 +209,27 @@
         },
         "version": "v0.24.8"
     },
+    "opencode-model-router": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "opencode-model-router",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "marco-jardim",
+            "repo": "opencode-model-router",
+            "rev": "v2.18.0",
+            "sha256": "sha256-fYjH7GLuNjDFUgDYoSS9AU4+KmzF89alrmytL+ZVo4w=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v2.18.0"
+    },
     "pypac": {
         "cargoLock": null,
         "date": null,

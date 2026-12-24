@@ -33,6 +33,7 @@ in
       source = sources.mcp-atlassian;
     };
     teamcity-mcp = pkgs.callPackage ./pkgs/teamcity-mcp {source = sources.teamcity-mcp;};
+    opencode-model-router = pkgs.callPackage ./pkgs/opencode-model-router {source = sources.opencode-model-router;};
 
     # Expose the modules without putting the entire customised set into NUR.
     python3Packages =
