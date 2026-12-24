@@ -1,4 +1,25 @@
 {
+    "agent-deck": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "agent-deck",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "asheshgoplani",
+            "repo": "agent-deck",
+            "rev": "v1.16.46",
+            "sha256": "sha256-OjxunyXi7+yIzf4NehdImgqJiT+PjV6tBXbx7DbltKk=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v1.16.46"
+    },
     "bitbucket-mcp": {
         "cargoLock": null,
         "date": null,

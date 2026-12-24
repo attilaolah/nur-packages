@@ -4,6 +4,11 @@
 
 [attilaolah]: https://github.com/attilaolah
 
+## Agent Deck
+
+Build with `nix build path:.#agent-deck`.
+Its tagged sources are tracked by nvfetcher alongside the other packages.
+
 ## Kubernetes MCP server
 
 Build with `nix build path:.#kubernetes-mcp-server`.

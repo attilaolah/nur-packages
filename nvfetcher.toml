@@ -53,3 +53,8 @@ fetch.github = "blackwell-systems/gcf-proxy"
 src.github_tag = "Daghis/teamcity-mcp"
 src.include_regex = 'teamcity-mcp-v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "Daghis/teamcity-mcp"
+
+[agent-deck]
+src.github_tag = "asheshgoplani/agent-deck"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "asheshgoplani/agent-deck"
