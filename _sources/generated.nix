@@ -39,6 +39,18 @@
       sha256 = "sha256-TKCnNsVWPDrjoOmgDilZk/feov6FpGCLLdPoTSs0qp0=";
     };
   };
+  catppuccin-atuin = {
+    pname = "catppuccin-atuin";
+    version = "abfab12de743aa73cf20ac3fa61e450c4d96380c";
+    src = fetchFromGitHub {
+      owner = "catppuccin";
+      repo = "atuin";
+      rev = "abfab12de743aa73cf20ac3fa61e450c4d96380c";
+      fetchSubmodules = false;
+      sha256 = "sha256-t/Pq+hlCcdSigtk5uzw3n7p5ey0oH/D5S8GO/0wlpKA=";
+    };
+    date = "2025-04-22";
+  };
   catppuccin-fzf = {
     pname = "catppuccin-fzf";
     version = "7c2e05606f2e75840b1ba367b1f997cd919809b3";
