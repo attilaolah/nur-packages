@@ -9,6 +9,11 @@
 Build with `nix build path:.#kubernetes-mcp-server`.
 Its tagged sources are tracked by nvfetcher alongside the other packages.
 
+## GCF proxy
+
+Build with `nix build path:.#gcf-proxy`.
+Its tagged sources are tracked by nvfetcher alongside the other packages.
+
 ## Bosun
 
 Build the tmux-native agent orchestrator with `nix build path:.#bosun`.

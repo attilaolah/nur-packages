@@ -20,6 +20,7 @@ in
   {
     inherit (pythonPackages) pypac;
     bitbucket-mcp = pkgs.callPackage ./pkgs/bitbucket-mcp {source = sources.bitbucket-mcp;};
+    gcf-proxy = pkgs.callPackage ./pkgs/gcf-proxy {source = sources.gcf-proxy;};
     bosun = pkgs.callPackage ./pkgs/bosun {source = sources.bosun;};
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};

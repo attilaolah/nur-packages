@@ -17,6 +17,17 @@
       sha256 = "sha256-vzMVxAX+5Pn/CdgRVgCHAsB7b63Rv+BXctEyXV9UX8c=";
     };
   };
+  gcf-proxy = {
+    pname = "gcf-proxy";
+    version = "v0.11.5";
+    src = fetchFromGitHub {
+      owner = "blackwell-systems";
+      repo = "gcf-proxy";
+      rev = "v0.11.5";
+      fetchSubmodules = false;
+      sha256 = "sha256-BLBl4GtQVBcM7JOy0MKMn2ukFHWBORgpCAgrxD/Igxo=";
+    };
+  };
   bosun = {
     pname = "bosun";
     version = "v2.2.13";
