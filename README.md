@@ -29,7 +29,7 @@ The generated `_sources/generated.nix` and `_sources/generated.json` must both b
 PyObjC deliberately uses the version and source of nixpkgs' `pyobjc-core` instead.
 The initial generated sources retain the previously packaged versions; newer tags may need packaging changes before they can be adopted.
 
-The `nvfetcher-coverage` pytest check and prek hook treat every `.nix` file under `pkgs/` as a package definition.
+The nvfetcher coverage pytest check treats every `.nix` file under `pkgs/` as a package definition.
 By default, each `default.nix` uses its parent directory name as its source key; other files use their basename with underscores replaced by hyphens.
 For packages that share a source or require multiple sources, add an `nvfetcher_sources.toml` next to their Nix files, with a `[packages]` table mapping each filename to a non-empty array of source keys.
 Every source key must occur in both `nvfetcher.toml` and `_sources/generated.json`, and their inventories must match.
