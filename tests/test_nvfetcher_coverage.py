@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = {
+    "host-tls/default.nix": "Locally maintained shell application, with no external source.",
     "pyobjc-framework-SystemConfiguration/default.nix": "Shares nixpkgs pyobjc-core's version and source.",
 }
 
@@ -106,6 +107,9 @@ def test_coverage_failures_and_local_mappings(tmp_path: Path) -> None:
     exception = packages / "pyobjc-framework-SystemConfiguration/default.nix"
     exception.parent.mkdir()
     exception.touch()
+    local = packages / "host-tls/default.nix"
+    local.parent.mkdir()
+    local.touch()
     group = packages / "group"
     group.mkdir()
     (group / "first.nix").touch()

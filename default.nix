@@ -19,6 +19,7 @@
 in
   {
     inherit (pythonPackages) pypac;
+    host-tls = pkgs.callPackage ./pkgs/host-tls {};
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
     gnparser = pkgs.callPackage ./pkgs/gnparser {source = sources.gnparser;};

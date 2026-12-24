@@ -4,6 +4,11 @@
 
 [attilaolah]: https://github.com/attilaolah
 
+## Host TLS
+
+Build the local certificate management utility with `nix build path:.#host-tls`.
+Run `host-tls TLS_DIRECTORY GROUP` as root to create or renew a self-signed localhost certificate and assign its files to the given group.
+
 ## GNfinder
 
 The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
@@ -43,7 +48,7 @@ The nvfetcher coverage pytest check treats every `.nix` file under `pkgs/` as a 
 By default, each `default.nix` uses its parent directory name as its source key; other files use their basename with underscores replaced by hyphens.
 For packages that share a source or require multiple sources, add an `nvfetcher_sources.toml` next to their Nix files, with a `[packages]` table mapping each filename to a non-empty array of source keys.
 Every source key must occur in both `nvfetcher.toml` and `_sources/generated.json`, and their inventories must match.
-The PyObjC package is the only checked exception; its rationale is recorded in the test and above.
+The locally maintained host-tls shell application and the PyObjC package are checked exceptions; their rationales are recorded in the test and above.
 The check also requires `_sources/generated.nix` to exist, but does not evaluate Nix, establish that packages actually use their recorded sources, or verify that generated Nix and JSON contents agree.
 Review source wiring, generated files and any non-package Nix files under `pkgs/` separately.
 
