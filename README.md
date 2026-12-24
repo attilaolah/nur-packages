@@ -36,10 +36,14 @@ Older Nix versions may not recognise this repository's SHA-256 Git object format
 The `dukpy` and `markdown-to-confluence` commands are also available as flake packages.
 The Python modules are exposed under `python3Packages` in the NUR expression; the PyObjC framework is available only on Darwin.
 
+## Bitbucket MCP server
+
+Build with `nix build path:.#bitbucket-mcp` or run with `nix run path:.#bitbucket-mcp -- --help`.
+
 ## Updating sources
 
 `default.nix` remains the NUR entry point; the flake provides a development shell with `nvfetcher`.
-The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for dukpy, gnfinder, gnparser, pypac, markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for gnfinder, gnparser, pypac and mcp-atlassian.
+The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for bitbucket-mcp, dukpy, gnfinder, gnparser, pypac, markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for bitbucket-mcp, gnfinder, gnparser, pypac and mcp-atlassian.
 Prerelease tags can also match these filters.
 The generated `_sources/generated.nix` and `_sources/generated.json` must both be checked in.
 PyObjC deliberately uses the version and source of nixpkgs' `pyobjc-core` instead.
