@@ -50,11 +50,16 @@ The Python modules are exposed under `python3Packages` in the NUR expression; th
 
 Build with `nix build path:.#bitbucket-mcp` or run with `nix run path:.#bitbucket-mcp -- --help`.
 
+## TeamCity MCP server
+
+Build with `nix build path:.#teamcity-mcp` or run with `nix run path:.#teamcity-mcp -- --help`.
+
 ## Updating sources
 
 `default.nix` remains the NUR entry point; the flake provides a development shell with `nvfetcher`.
 The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for bitbucket-mcp, dukpy, gnfinder, gnparser, pypac, markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for bitbucket-mcp, gnfinder, gnparser, pypac and mcp-atlassian.
 Prerelease tags can also match these filters.
+TeamCity MCP uses tags prefixed with `teamcity-mcp-v`.
 The generated `_sources/generated.nix` and `_sources/generated.json` must both be checked in.
 PyObjC deliberately uses the version and source of nixpkgs' `pyobjc-core` instead.
 The initial generated sources retain the previously packaged versions; newer tags may need packaging changes before they can be adopted.

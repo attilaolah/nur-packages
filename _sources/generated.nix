@@ -116,4 +116,15 @@
       sha256 = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
     };
   };
+  teamcity-mcp = {
+    pname = "teamcity-mcp";
+    version = "teamcity-mcp-v2.16.1";
+    src = fetchFromGitHub {
+      owner = "Daghis";
+      repo = "teamcity-mcp";
+      rev = "teamcity-mcp-v2.16.1";
+      fetchSubmodules = false;
+      sha256 = "sha256-gJb2FYr4YjaVf0gOg9K5BLQk4CehMxRBuME/ZkGV81g=";
+    };
+  };
 }
