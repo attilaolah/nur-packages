@@ -4,6 +4,11 @@
 
 [attilaolah]: https://github.com/attilaolah
 
+## GNfinder
+
+The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
+Build it with `nix build path:.#gnfinder` or run it with `nix run path:.#gnfinder -- --help`.
+
 ## Atlassian MCP server
 
 The repository carries the package definitions from [nixpkgs PR 567590](https://github.com/NixOS/nixpkgs/pull/567590), together with their Python dependencies in a private Python package scope.
@@ -23,7 +28,7 @@ The Python modules are exposed under `python3Packages` in the NUR expression; th
 ## Updating sources
 
 `default.nix` remains the NUR entry point; the flake provides a development shell with `nvfetcher`.
-The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for dukpy, pypac, markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for pypac and mcp-atlassian.
+The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for dukpy, gnfinder, pypac, markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for gnfinder, pypac and mcp-atlassian.
 Prerelease tags can also match these filters.
 The generated `_sources/generated.nix` and `_sources/generated.json` must both be checked in.
 PyObjC deliberately uses the version and source of nixpkgs' `pyobjc-core` instead.
@@ -50,7 +55,7 @@ Run the checks and builds below, including on Linux and Darwin where available, 
 
 ```sh
 nix flake check path:. --show-trace
-nix build path:.#dukpy path:.#pypac path:.#markdown-to-confluence path:.#mcp-atlassian --no-link
+nix build path:.#dukpy path:.#gnfinder path:.#pypac path:.#markdown-to-confluence path:.#mcp-atlassian --no-link
 ```
 
 The package builds run their configured tests.
