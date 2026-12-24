@@ -24,6 +24,7 @@ in
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
     gnparser = pkgs.callPackage ./pkgs/gnparser {source = sources.gnparser;};
+    kubernetes-mcp-server = pkgs.callPackage ./pkgs/kubernetes-mcp-server {source = sources.kubernetes-mcp-server;};
     markdown-to-confluence = pythonPackages.toPythonApplication pythonPackages.markdown-to-confluence;
     mcp-atlassian = pkgs.callPackage ./pkgs/mcp-atlassian {
       python3Packages = pythonPackages;
