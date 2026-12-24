@@ -9,6 +9,14 @@ src.github_tag = "yetidevworks/bosun"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "yetidevworks/bosun"
 
+[coderabbit-aarch64-darwin]
+src.manual = "1.20261221.1"
+fetch.url = "https://cli.coderabbit.ai/releases/$ver/coderabbit-darwin-arm64.zip"
+
+[coderabbit-x86_64-linux]
+src.manual = "1.20261221.1"
+fetch.url = "https://cli.coderabbit.ai/releases/$ver/coderabbit-linux-x64.zip"
+
 [dukpy]
 src.github_tag = "amol-/dukpy"
 src.include_regex = '[0-9]+\.[0-9]+\.[0-9]+'

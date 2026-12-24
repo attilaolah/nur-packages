@@ -1,0 +1,2 @@
+[packages]
+"default.nix" = ["coderabbit-aarch64-darwin", "coderabbit-x86_64-linux"]
