@@ -35,6 +35,8 @@ in
     teamcity-mcp = pkgs.callPackage ./pkgs/teamcity-mcp {source = sources.teamcity-mcp;};
     opencode-model-router = pkgs.callPackage ./pkgs/opencode-model-router {source = sources.opencode-model-router;};
 
+    sonarqube-mcp-server = pkgs.callPackage ./pkgs/sonarqube-mcp-server {source = sources.sonarqube-mcp-server;};
+
     # Expose the modules without putting the entire customised set into NUR.
     python3Packages =
       {

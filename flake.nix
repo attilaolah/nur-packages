@@ -20,7 +20,16 @@
         "aarch64-darwin"
       ];
 
-      perSystem = {pkgs, ...}: let
+      perSystem = {
+        pkgs,
+        system,
+        ...
+      }: let
+        # Flake package outputs must opt in to unfree packages themselves.
+        unfreePkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
         ciTools = with pkgs; [
           # Place the Python environment before tools which propagate another Python.
           (pkgs.python316.withPackages (ps:
@@ -77,7 +86,7 @@
         packages =
           nixpkgs.lib.filterAttrs
           (_: nixpkgs.lib.isDerivation)
-          (import ./default.nix {inherit pkgs;});
+          (import ./default.nix {pkgs = unfreePkgs;});
       };
     };
 }
