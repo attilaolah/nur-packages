@@ -1,4 +1,25 @@
 {
+    "bitbucket-mcp": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "bitbucket-mcp",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "MatanYemini",
+            "repo": "bitbucket-mcp",
+            "rev": "v6.0.0",
+            "sha256": "sha256-vzMVxAX+5Pn/CdgRVgCHAsB7b63Rv+BXctEyXV9UX8c=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v6.0.0"
+    },
     "bosun": {
         "cargoLock": null,
         "date": null,

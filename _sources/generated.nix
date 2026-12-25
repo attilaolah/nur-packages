@@ -6,6 +6,17 @@
   dockerTools,
 }:
 {
+  bitbucket-mcp = {
+    pname = "bitbucket-mcp";
+    version = "v6.0.0";
+    src = fetchFromGitHub {
+      owner = "MatanYemini";
+      repo = "bitbucket-mcp";
+      rev = "v6.0.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-vzMVxAX+5Pn/CdgRVgCHAsB7b63Rv+BXctEyXV9UX8c=";
+    };
+  };
   bosun = {
     pname = "bosun";
     version = "v2.2.13";
