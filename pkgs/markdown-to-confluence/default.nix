@@ -55,5 +55,6 @@ buildPythonPackage {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [attila];
     mainProgram = "md2conf";
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

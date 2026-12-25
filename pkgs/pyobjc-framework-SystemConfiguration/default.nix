@@ -49,5 +49,6 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [attila];
     platforms = lib.platforms.darwin;
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 })

@@ -75,6 +75,7 @@
       homepage = "https://github.com/marco-jardim/opencode-model-router";
       license = lib.licenses.gpl3Only;
       maintainers = with lib.maintainers; [attila];
+      sourceProvenance = [lib.sourceTypes.fromSource];
     };
   };
 in

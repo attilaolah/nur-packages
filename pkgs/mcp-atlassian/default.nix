@@ -93,5 +93,6 @@ in
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [attila];
       mainProgram = "mcp-atlassian";
+      sourceProvenance = [lib.sourceTypes.fromSource];
     };
   }

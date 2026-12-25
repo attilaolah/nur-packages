@@ -106,5 +106,6 @@ buildGoLatestModule {
     license = lib.licenses.mit;
     mainProgram = "agent-deck";
     maintainers = with lib.maintainers; [attila];
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

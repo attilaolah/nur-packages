@@ -16,5 +16,6 @@ buildGoLatestModule {
     license = lib.licenses.asl20;
     mainProgram = "gcf-proxy";
     maintainers = with lib.maintainers; [attila];
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

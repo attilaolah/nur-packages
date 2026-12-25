@@ -26,5 +26,6 @@ buildNpmPackage {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [attila];
     mainProgram = "teamcity-mcp";
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

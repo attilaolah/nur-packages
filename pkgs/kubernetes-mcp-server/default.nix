@@ -34,5 +34,6 @@ buildGoLatestModule {
     license = lib.licenses.asl20;
     mainProgram = "kubernetes-mcp-server";
     maintainers = with lib.maintainers; [attila];
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

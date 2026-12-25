@@ -27,5 +27,6 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "gnfinder";
     maintainers = with lib.maintainers; [attila];
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 })
