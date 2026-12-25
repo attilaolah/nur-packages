@@ -8,6 +8,7 @@ dev = [
   # keep-sorted start
   "pexpect>=4.9.0",
   "pytest>=9.1.1",
+  "types-pexpect>=4.9.0",
   # keep-sorted end
 ]
 
@@ -44,3 +45,12 @@ testpaths = ["tests"]
 [tool.ty.environment]
 # The locked ty does not yet support targeting Python 3.16; 3.16-specific syntax and APIs are not checked.
 python-version = "3.15"
+
+[tool.pyright]
+exclude = [
+  "**/__pycache__",
+  "**/.*",
+  "result",
+  "result-*",
+]
+strict = ["."]

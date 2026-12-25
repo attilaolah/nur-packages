@@ -55,7 +55,7 @@ def run(
             if stderr_file is not None:
                 os.dup2(stderr_file.fileno(), 2)
 
-        child = PopenSpawn(
+        child: PopenSpawn[str] = PopenSpawn(
             list(args),
             cwd=str(repo),
             env=env,

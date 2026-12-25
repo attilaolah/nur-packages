@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 import json
 import tomllib
 from pathlib import Path
+from typing import TypeIs
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = {
@@ -14,25 +15,36 @@ EXCEPTIONS = {
 }
 
 
-def inventory_errors(config: dict, generated: dict) -> list[str]:
+def _is_object_dict(value: object) -> TypeIs[dict[object, object]]:
+    return isinstance(value, dict)
+
+
+def _is_str_dict(value: object) -> TypeIs[dict[str, object]]:
+    return _is_object_dict(value) and all(isinstance(key, str) for key in value)
+
+
+def _is_object_list(value: object) -> TypeIs[list[object]]:
+    return isinstance(value, list)
+
+
+def _is_nonempty_str_list(value: object) -> TypeIs[list[str]]:
+    return _is_object_list(value) and bool(value) and all(isinstance(item, str) and item for item in value)
+
+
+def inventory_errors(config: dict[str, object], generated: dict[str, object]) -> list[str]:
     """Return errors in configured and generated source keys and entry shape."""
-    errors = []
+    errors: list[str] = []
     configured = set(config)
     recorded = set(generated)
     errors.extend(f"{name}: missing from generated JSON" for name in sorted(configured - recorded))
     errors.extend(f"{name}: missing from nvfetcher configuration" for name in sorted(recorded - configured))
     for name in sorted(configured):
         entry = config[name]
-        if not isinstance(entry, dict) or not entry.get("src") or not entry.get("fetch"):
+        if not _is_str_dict(entry) or not entry.get("src") or not entry.get("fetch"):
             errors.append(f"{name}: configuration requires src and fetch")
     for name in sorted(recorded):
         entry = generated[name]
-        if (
-            not isinstance(entry, dict)
-            or entry.get("name") != name
-            or not entry.get("version")
-            or not entry.get("src")
-        ):
+        if not _is_str_dict(entry) or entry.get("name") != name or not entry.get("version") or not entry.get("src"):
             errors.append(f"{name}: invalid generated JSON entry")
 
     return errors
@@ -40,7 +52,7 @@ def inventory_errors(config: dict, generated: dict) -> list[str]:
 
 def source_mappings(packages: Path, package_files: dict[str, Path], errors: list[str]) -> dict[str, list[str]]:
     """Return optional local filename-to-source mappings, recording errors."""
-    mappings = {}
+    mappings: dict[str, list[str]] = {}
     for mapping_file in packages.rglob("nvfetcher_sources.toml"):
         mapping = tomllib.loads(mapping_file.read_text(encoding="utf-8"))
         for filename, sources in mapping.get("packages", {}).items():
@@ -50,14 +62,10 @@ def source_mappings(packages: Path, package_files: dict[str, Path], errors: list
             path = (mapping_file.parent / filename).relative_to(packages).as_posix()
             if path not in package_files:
                 errors.append(f"{path}: mapping does not name a package file")
-            if (
-                not isinstance(sources, list)
-                or not sources
-                or not all(isinstance(source, str) and source for source in sources)
-            ):
-                errors.append(f"{path}: mapping must be a non-empty list of source names")
-            else:
+            if _is_nonempty_str_list(sources):
                 mappings[path] = sources
+            else:
+                errors.append(f"{path}: mapping must be a non-empty list of source names")
     return mappings
 
 

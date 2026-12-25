@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 import json
 import shutil
 from pathlib import Path
+from typing import TypedDict
 
 from tests.process import run
 from tests.test_package_maintainers import package_names
@@ -14,13 +15,24 @@ from tests.test_package_maintainers import package_names
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def source_provenance_errors(names: dict[str, str], results: dict) -> list[str]:
+class SourceProvenanceExport(TypedDict):
+    """Evaluated source provenance for a single exported package attribute."""
+
+    attribute: str
+    isDerivation: bool
+    hasSourceProvenance: bool
+
+
+def source_provenance_errors(
+    names: dict[str, str],
+    results: dict[str, dict[str, list[SourceProvenanceExport]]],
+) -> list[str]:
     """Report unexported expressions and evaluated packages missing valid source provenance.
 
     Returns:
         Descriptions of any package source provenance or coverage errors.
     """
-    errors = []
+    errors: list[str] = []
     for name, path in names.items():
         exports = [(system, value) for system, packages in results.items() for value in packages.get(name, [])]
         if not exports:
@@ -87,7 +99,7 @@ def test_package_source_provenance() -> None:
 def test_source_provenance_errors() -> None:
     """Missing provenance, exports and non-packages are reported separately."""
     names = {"missing": "missing/default.nix", "absent": "absent/default.nix", "invalid": "invalid/default.nix"}
-    results = {
+    results: dict[str, dict[str, list[SourceProvenanceExport]]] = {
         "x86_64-linux": {
             "missing": [{"attribute": "missing", "isDerivation": True, "hasSourceProvenance": False}],
             "invalid": [{"attribute": "invalid", "isDerivation": False, "hasSourceProvenance": False}],

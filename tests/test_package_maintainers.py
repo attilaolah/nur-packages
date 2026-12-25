@@ -7,10 +7,19 @@ SPDX-License-Identifier: MIT
 import json
 import shutil
 from pathlib import Path
+from typing import TypedDict
 
 from tests.process import run
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class MaintainerExport(TypedDict):
+    """Evaluated metadata for a single exported package attribute."""
+
+    attribute: str
+    isDerivation: bool
+    hasAttila: bool
 
 
 def package_names(packages: Path) -> dict[str, str]:
@@ -20,7 +29,7 @@ def package_names(packages: Path) -> dict[str, str]:
         The export name and relative path of each package expression.
     """
     files = sorted(packages.rglob("*.nix"))
-    names = {}
+    names: dict[str, str] = {}
     for path in files:
         name = path.parent.name if path.name == "default.nix" else path.stem.replace("_", "-")
         relative = path.relative_to(packages).as_posix()
@@ -30,13 +39,16 @@ def package_names(packages: Path) -> dict[str, str]:
     return names
 
 
-def maintainer_errors(names: dict[str, str], results: dict) -> list[str]:
+def maintainer_errors(
+    names: dict[str, str],
+    results: dict[str, dict[str, list[MaintainerExport]]],
+) -> list[str]:
     """Report unexported expressions and evaluated packages missing the maintainer.
 
     Returns:
         Descriptions of any package metadata or coverage errors.
     """
-    errors = []
+    errors: list[str] = []
     for name, path in names.items():
         exports = [(system, value) for system, packages in results.items() for value in packages.get(name, [])]
         if not exports:
@@ -99,7 +111,7 @@ def test_package_maintainers() -> None:
 def test_maintainer_errors() -> None:
     """Missing maintainers, exports and non-packages are reported separately."""
     names = {"missing": "missing/default.nix", "absent": "absent/default.nix", "invalid": "invalid/default.nix"}
-    results = {
+    results: dict[str, dict[str, list[MaintainerExport]]] = {
         "x86_64-linux": {
             "missing": [{"attribute": "missing", "isDerivation": True, "hasAttila": False}],
             "invalid": [{"attribute": "invalid", "isDerivation": False, "hasAttila": False}],
