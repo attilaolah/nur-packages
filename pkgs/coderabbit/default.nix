@@ -34,6 +34,7 @@ in
       homepage = "https://www.coderabbit.ai/cli";
       license = lib.licenses.unfreeRedistributable;
       mainProgram = "coderabbit";
+      maintainers = [lib.maintainers.attila];
       platforms = builtins.attrNames sources;
     };
   }
