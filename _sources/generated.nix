@@ -28,17 +28,6 @@
       sha256 = "sha256-vzMVxAX+5Pn/CdgRVgCHAsB7b63Rv+BXctEyXV9UX8c=";
     };
   };
-  gcf-proxy = {
-    pname = "gcf-proxy";
-    version = "v0.11.5";
-    src = fetchFromGitHub {
-      owner = "blackwell-systems";
-      repo = "gcf-proxy";
-      rev = "v0.11.5";
-      fetchSubmodules = false;
-      sha256 = "sha256-BLBl4GtQVBcM7JOy0MKMn2ukFHWBORgpCAgrxD/Igxo=";
-    };
-  };
   bosun = {
     pname = "bosun";
     version = "v2.2.13";
@@ -49,6 +38,18 @@
       fetchSubmodules = false;
       sha256 = "sha256-TKCnNsVWPDrjoOmgDilZk/feov6FpGCLLdPoTSs0qp0=";
     };
+  };
+  catppuccin-fzf = {
+    pname = "catppuccin-fzf";
+    version = "7c2e05606f2e75840b1ba367b1f997cd919809b3";
+    src = fetchFromGitHub {
+      owner = "catppuccin";
+      repo = "fzf";
+      rev = "7c2e05606f2e75840b1ba367b1f997cd919809b3";
+      fetchSubmodules = false;
+      sha256 = "sha256-fs3bOs1vfrtuono0yg1xjTSpzoS5m8ZRMD+CjAp+sDU=";
+    };
+    date = "2025-08-30";
   };
   coderabbit-aarch64-darwin = {
     pname = "coderabbit-aarch64-darwin";
@@ -75,6 +76,17 @@
       rev = "0.6.0";
       fetchSubmodules = false;
       sha256 = "sha256-BSgKu5sjWMGJt2zH2vHnWXGTRLxlX/+Dz2/lBTDJuWM=";
+    };
+  };
+  gcf-proxy = {
+    pname = "gcf-proxy";
+    version = "v0.11.5";
+    src = fetchFromGitHub {
+      owner = "blackwell-systems";
+      repo = "gcf-proxy";
+      rev = "v0.11.5";
+      fetchSubmodules = false;
+      sha256 = "sha256-BLBl4GtQVBcM7JOy0MKMn2ukFHWBORgpCAgrxD/Igxo=";
     };
   };
   gnfinder = {
