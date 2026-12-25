@@ -62,6 +62,27 @@
         },
         "version": "0.6.0"
     },
+    "gcf-proxy": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gcf-proxy",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "blackwell-systems",
+            "repo": "gcf-proxy",
+            "rev": "v0.11.5",
+            "sha256": "sha256-BLBl4GtQVBcM7JOy0MKMn2ukFHWBORgpCAgrxD/Igxo=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.11.5"
+    },
     "gnfinder": {
         "cargoLock": null,
         "date": null,
