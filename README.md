@@ -77,6 +77,12 @@ Build with `nix build path:.#teamcity-mcp` or run with `nix run path:.#teamcity-
 Build the plugin with `nix build path:.#opencode-model-router`.
 The NUR package exposes its plugin directory through `passthru.plugin`.
 
+## Catppuccin for foot
+
+`catppuccin-foot` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.
+Build it with `nix build path:.#catppuccin-foot`.
+The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
+
 ## Catppuccin for fzf
 
 `catppuccin-fzf` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.

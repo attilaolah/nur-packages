@@ -83,6 +83,27 @@
         },
         "version": "abfab12de743aa73cf20ac3fa61e450c4d96380c"
     },
+    "catppuccin-foot": {
+        "cargoLock": null,
+        "date": "2025-07-20",
+        "extract": null,
+        "name": "catppuccin-foot",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "catppuccin",
+            "repo": "foot",
+            "rev": "8d263e0e6b58a6b9ea507f71e4dbf6870aaf8507",
+            "sha256": "sha256-bpGVDESE6Pr7kaFgfAWJ/5KC9mRPlv2ciYwRr6jcIKs=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "8d263e0e6b58a6b9ea507f71e4dbf6870aaf8507"
+    },
     "catppuccin-fzf": {
         "cargoLock": null,
         "date": "2025-08-30",
