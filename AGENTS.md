@@ -9,3 +9,7 @@
 - Format Python files with ruff format, not Black.
 - Obtain user approval before adding any ruff, pyright, ty, lint or type ignore pragmas.
 - Avoid using subprocess directly; prefer pexpect, mirakuru or a similar higher-level wrapper where possible.
+- Avoid use of `typing.Any` unless there is no better option.
+  Often `object` is a narrower and better alternative.
+- Avoid use of `typing.cast` unless absolutely necessary.
+  Prefer a type guard or another kind of type check.

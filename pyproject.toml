@@ -44,3 +44,12 @@ testpaths = ["tests"]
 [tool.ty.environment]
 # The locked ty does not yet support targeting Python 3.16; 3.16-specific syntax and APIs are not checked.
 python-version = "3.15"
+
+[tool.pyright]
+exclude = [
+  "**/__pycache__",
+  "**/.*",
+  "result",
+  "result-*",
+]
+strict = ["."]
