@@ -78,7 +78,6 @@ src.include_regex = '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+'
 fetch.url = "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-$ver.jar"
 
 [catppuccin-fzf]
-
 src.git = "https://github.com/catppuccin/fzf"
 fetch.github = "catppuccin/fzf"
 git.date_format = "%Y-%m-%d"
