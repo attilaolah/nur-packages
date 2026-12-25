@@ -23,14 +23,14 @@ jobs:
         run: |
           # nix-env can skip attributes that throw while discovering packages.
           nix-instantiate --eval --strict \
-            -E 'builtins.mapAttrs (_: value: builtins.seq value true) (import ./. {})' \
+            -E 'builtins.mapAttrs (_: value: builtins.seq value true) (import ./.github/ci.nix)' \
             --allowed-uris https://static.rust-lang.org \
             --option restrict-eval true \
             --option allow-import-from-derivation true \
             --show-trace \
             -I "nixpkgs=$(nix-instantiate --find-file nixpkgs)" \
             -I "$PWD"
-          nix-env -f . -qa \* --meta --xml \
+          nix-env -f .github/ci.nix -qa \* --meta --xml \
             --allowed-uris https://static.rust-lang.org \
             --option restrict-eval true \
             --option allow-import-from-derivation true \
