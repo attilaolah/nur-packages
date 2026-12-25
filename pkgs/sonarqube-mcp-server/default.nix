@@ -30,5 +30,6 @@ stdenvNoCC.mkDerivation {
     homepage = "https://github.com/SonarSource/sonarqube-mcp-server";
     license = lib.licenses.unfreeRedistributable;
     mainProgram = "sonarqube-mcp-server";
+    maintainers = [lib.maintainers.attila];
   };
 }
