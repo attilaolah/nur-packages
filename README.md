@@ -81,8 +81,9 @@ The NUR package exposes its plugin directory through `passthru.plugin`.
 
 `catppuccin-fzf` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.
 Build it with `nix build path:.#catppuccin-fzf`.
-The source updater tracks the latest upstream commit; review theme paths and output contents after updating.
-Run `NUR_TEST_NIX_BUILDS=1 pytest -q tests/test_catppuccin_fzf.py` to compare the built output with the source.
+The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
+Run `pytest -q tests/test_catppuccin_fzf.py` to check the pinned commit and package version.
+When updating the source, refresh `pkgs/catppuccin-fzf/upstream-commit.txt` with the raw Git commit object for the new revision, for example with `git cat-file commit REV > upstream-commit.txt` in an upstream clone.
 
 ## Updating sources
 

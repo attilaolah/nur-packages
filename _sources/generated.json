@@ -64,7 +64,7 @@
     },
     "catppuccin-fzf": {
         "cargoLock": null,
-        "date": null,
+        "date": "2025-08-30",
         "extract": null,
         "name": "catppuccin-fzf",
         "passthru": null,
@@ -82,7 +82,7 @@
             "type": "github"
         },
         "version": "7c2e05606f2e75840b1ba367b1f997cd919809b3"
-  },
+    },
     "coderabbit-aarch64-darwin": {
         "cargoLock": null,
         "date": null,

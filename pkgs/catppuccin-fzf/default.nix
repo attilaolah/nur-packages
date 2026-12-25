@@ -5,7 +5,7 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "catppuccin-fzf";
-  version = "0-${builtins.substring 0 7 source.version}";
+  version = "0-unstable-${source.date}";
 
   inherit (source) src;
 

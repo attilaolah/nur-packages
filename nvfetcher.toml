@@ -81,3 +81,5 @@ fetch.url = "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/
 
 src.git = "https://github.com/catppuccin/fzf"
 fetch.github = "catppuccin/fzf"
+git.date_format = "%Y-%m-%d"
+git.date_tz = "UTC"
