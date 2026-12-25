@@ -61,6 +61,17 @@
       sha256 = "sha256-XT3iWwIxzuzr0BcgaUFy4NiNKrGJd4VdxGSUmBEwS6A=";
     };
   };
+  kubernetes-mcp-server = {
+    pname = "kubernetes-mcp-server";
+    version = "v0.2.0";
+    src = fetchFromGitHub {
+      owner = "containers";
+      repo = "kubernetes-mcp-server";
+      rev = "v0.2.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-e2foz4Gx2kQIvK3hnn0Fn9kOZBwpHnm6kUR6ycGhOiM=";
+    };
+  };
   markdown-to-confluence = {
     pname = "markdown-to-confluence";
     version = "0.6.5";

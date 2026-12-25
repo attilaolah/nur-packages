@@ -4,6 +4,11 @@
 
 [attilaolah]: https://github.com/attilaolah
 
+## Kubernetes MCP server
+
+Build with `nix build path:.#kubernetes-mcp-server`.
+Its tagged sources are tracked by nvfetcher alongside the other packages.
+
 ## Bosun
 
 Build the tmux-native agent orchestrator with `nix build path:.#bosun`.
