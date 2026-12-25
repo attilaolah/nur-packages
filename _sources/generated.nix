@@ -50,6 +50,22 @@
       sha256 = "sha256-TKCnNsVWPDrjoOmgDilZk/feov6FpGCLLdPoTSs0qp0=";
     };
   };
+  coderabbit-aarch64-darwin = {
+    pname = "coderabbit-aarch64-darwin";
+    version = "1.20261221.1";
+    src = fetchurl {
+      url = "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-darwin-arm64.zip";
+      sha256 = "sha256-Umgu5vdWNbguSn9ajwCqSjdQlenzGzW+598WmnsjQBM=";
+    };
+  };
+  coderabbit-x86_64-linux = {
+    pname = "coderabbit-x86_64-linux";
+    version = "1.20261221.1";
+    src = fetchurl {
+      url = "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-linux-x64.zip";
+      sha256 = "sha256-oNyulT7anFVfnOuo/JfyCWtRo7tH16gCHeB7loZ9La0=";
+    };
+  };
   dukpy = {
     pname = "dukpy";
     version = "0.6.0";

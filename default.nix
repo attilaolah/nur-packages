@@ -23,6 +23,12 @@ in
     bitbucket-mcp = pkgs.callPackage ./pkgs/bitbucket-mcp {source = sources.bitbucket-mcp;};
     gcf-proxy = pkgs.callPackage ./pkgs/gcf-proxy {source = sources.gcf-proxy;};
     bosun = pkgs.callPackage ./pkgs/bosun {source = sources.bosun;};
+    coderabbit = pkgs.callPackage ./pkgs/coderabbit {
+      sources = {
+        aarch64-darwin = sources.coderabbit-aarch64-darwin;
+        x86_64-linux = sources.coderabbit-x86_64-linux;
+      };
+    };
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
     gnparser = pkgs.callPackage ./pkgs/gnparser {source = sources.gnparser;};

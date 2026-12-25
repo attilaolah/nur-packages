@@ -62,6 +62,36 @@
         },
         "version": "v2.2.13"
     },
+    "coderabbit-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "coderabbit-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Umgu5vdWNbguSn9ajwCqSjdQlenzGzW+598WmnsjQBM=",
+            "type": "url",
+            "url": "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-darwin-arm64.zip"
+        },
+        "version": "1.20261221.1"
+    },
+    "coderabbit-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "coderabbit-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-oNyulT7anFVfnOuo/JfyCWtRo7tH16gCHeB7loZ9La0=",
+            "type": "url",
+            "url": "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-linux-x64.zip"
+        },
+        "version": "1.20261221.1"
+    },
     "dukpy": {
         "cargoLock": null,
         "date": null,

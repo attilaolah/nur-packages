@@ -31,6 +31,13 @@ Build the unfree binary with `NIXPKGS_ALLOW_UNFREE=1 nix build --impure path:.#s
 The wrapper uses `STORAGE_PATH`, defaulting to `sonarqube-mcp-server` under `XDG_STATE_HOME` or `~/.local/state`.
 The nvfetcher configuration tracks four-component GitHub tags and downloads the corresponding published JAR.
 
+## CodeRabbit CLI
+
+Build the unfree binary with `NIXPKGS_ALLOW_UNFREE=1 nix build --impure path:.#coderabbit`.
+The CLI is available for aarch64-darwin and x86_64-linux.
+The Darwin release uses `darwin-arm64`, because the overlay's `mac-arm64` URL returned HTTP 404 for this version.
+Update both manual CodeRabbit source versions in `nvfetcher.toml` together before regenerating the sources.
+
 ## GNfinder
 
 The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
