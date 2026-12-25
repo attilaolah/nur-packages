@@ -50,5 +50,6 @@ buildPythonPackage {
     homepage = "https://github.com/carsonyl/pypac";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [attila];
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

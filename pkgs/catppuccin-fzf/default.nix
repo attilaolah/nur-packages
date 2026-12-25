@@ -21,5 +21,6 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [attila];
     platforms = lib.platforms.all;
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

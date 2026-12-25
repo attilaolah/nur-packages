@@ -23,5 +23,6 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.mit;
     mainProgram = "bosun";
     maintainers = with lib.maintainers; [attila];
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

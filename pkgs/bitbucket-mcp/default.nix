@@ -22,5 +22,6 @@ buildNpmPackage {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [attila];
     mainProgram = "bitbucket-mcp";
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

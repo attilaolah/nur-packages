@@ -36,5 +36,6 @@ in
       mainProgram = "coderabbit";
       maintainers = [lib.maintainers.attila];
       platforms = builtins.attrNames sources;
+      sourceProvenance = [lib.sourceTypes.binaryNativeCode];
     };
   }

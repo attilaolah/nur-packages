@@ -33,5 +33,6 @@ buildPythonPackage {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [attila];
     mainProgram = "dukpy";
+    sourceProvenance = [lib.sourceTypes.fromSource];
   };
 }

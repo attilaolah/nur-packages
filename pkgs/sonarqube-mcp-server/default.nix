@@ -31,5 +31,6 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.unfreeRedistributable;
     mainProgram = "sonarqube-mcp-server";
     maintainers = [lib.maintainers.attila];
+    sourceProvenance = [lib.sourceTypes.binaryBytecode];
   };
 }
