@@ -83,6 +83,12 @@ The NUR package exposes its plugin directory through `passthru.plugin`.
 Build it with `nix build path:.#catppuccin-fzf`.
 The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
 
+## Catppuccin for atuin
+
+`catppuccin-atuin` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.
+Build it with `nix build path:.#catppuccin-atuin`.
+The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
+
 ## Updating sources
 
 `default.nix` remains the NUR entry point; the flake provides a development shell with `nvfetcher`.

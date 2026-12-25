@@ -30,6 +30,7 @@ in
       };
     };
 
+    catppuccin-atuin = pkgs.callPackage ./pkgs/catppuccin-atuin {source = sources.catppuccin-atuin;};
     catppuccin-fzf = pkgs.callPackage ./pkgs/catppuccin-fzf {source = sources.catppuccin-fzf;};
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
     gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
