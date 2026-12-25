@@ -6,6 +6,17 @@
   dockerTools,
 }:
 {
+  agent-deck = {
+    pname = "agent-deck";
+    version = "v1.16.46";
+    src = fetchFromGitHub {
+      owner = "asheshgoplani";
+      repo = "agent-deck";
+      rev = "v1.16.46";
+      fetchSubmodules = false;
+      sha256 = "sha256-OjxunyXi7+yIzf4NehdImgqJiT+PjV6tBXbx7DbltKk=";
+    };
+  };
   bitbucket-mcp = {
     pname = "bitbucket-mcp";
     version = "v6.0.0";

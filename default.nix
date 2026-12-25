@@ -19,6 +19,7 @@
 in
   {
     inherit (pythonPackages) pypac;
+    agent-deck = pkgs.callPackage ./pkgs/agent-deck {source = sources.agent-deck;};
     bitbucket-mcp = pkgs.callPackage ./pkgs/bitbucket-mcp {source = sources.bitbucket-mcp;};
     gcf-proxy = pkgs.callPackage ./pkgs/gcf-proxy {source = sources.gcf-proxy;};
     bosun = pkgs.callPackage ./pkgs/bosun {source = sources.bosun;};
