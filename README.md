@@ -59,10 +59,15 @@ Build with `nix build path:.#bitbucket-mcp` or run with `nix run path:.#bitbucke
 
 Build with `nix build path:.#teamcity-mcp` or run with `nix run path:.#teamcity-mcp -- --help`.
 
+## OpenCode model router
+
+Build the plugin with `nix build path:.#opencode-model-router`.
+The NUR package exposes its plugin directory through `passthru.plugin`.
+
 ## Updating sources
 
 `default.nix` remains the NUR entry point; the flake provides a development shell with `nvfetcher`.
-The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for bitbucket-mcp, dukpy, gnfinder, gnparser, pypac, markdown-to-confluence and mcp-atlassian, with the version preceded by `v` for bitbucket-mcp, gnfinder, gnparser, pypac and mcp-atlassian.
+The `nvfetcher.toml` configuration filters GitHub tags containing three-component numeric versions for bitbucket-mcp, dukpy, gnfinder, gnparser, pypac, markdown-to-confluence, mcp-atlassian and opencode-model-router, with the version preceded by `v` for bitbucket-mcp, gnfinder, gnparser, pypac, mcp-atlassian and opencode-model-router.
 Prerelease tags can also match these filters.
 TeamCity MCP uses tags prefixed with `teamcity-mcp-v`.
 The generated `_sources/generated.nix` and `_sources/generated.json` must both be checked in.

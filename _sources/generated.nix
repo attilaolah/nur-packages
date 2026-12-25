@@ -116,6 +116,17 @@
       sha256 = "sha256-Ys4suJh9mZ+ezLp2n8tWwb9zFKqb/FKxey5sH9xFPbI=";
     };
   };
+  opencode-model-router = {
+    pname = "opencode-model-router";
+    version = "v2.18.0";
+    src = fetchFromGitHub {
+      owner = "marco-jardim";
+      repo = "opencode-model-router";
+      rev = "v2.18.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-fYjH7GLuNjDFUgDYoSS9AU4+KmzF89alrmytL+ZVo4w=";
+    };
+  };
   pypac = {
     pname = "pypac";
     version = "v0.19.0";

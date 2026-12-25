@@ -58,3 +58,8 @@ fetch.github = "Daghis/teamcity-mcp"
 src.github_tag = "asheshgoplani/agent-deck"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "asheshgoplani/agent-deck"
+
+[opencode-model-router]
+src.github_tag = "marco-jardim/opencode-model-router"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "marco-jardim/opencode-model-router"
