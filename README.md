@@ -4,96 +4,29 @@
 
 [attilaolah]: https://github.com/attilaolah
 
-## Agent Deck
+## Packages
 
-Build with `nix build path:.#agent-deck`.
-Its tagged sources are tracked by nvfetcher alongside the other packages.
-
-## Kubernetes MCP server
-
-Build with `nix build path:.#kubernetes-mcp-server`.
-Its tagged sources are tracked by nvfetcher alongside the other packages.
-
-## GCF proxy
-
-Build with `nix build path:.#gcf-proxy`.
-Its tagged sources are tracked by nvfetcher alongside the other packages.
-
-## Bosun
-
-Build the tmux-native agent orchestrator with `nix build path:.#bosun`.
-After updating its source, check whether its Cargo dependency hash also needs updating.
-The nvfetcher configuration tracks Bosun's three-component `v`-prefixed GitHub tags.
-
-## SonarQube MCP server
-
-Build the unfree binary with `NIXPKGS_ALLOW_UNFREE=1 nix build --impure path:.#sonarqube-mcp-server`.
-The wrapper uses `STORAGE_PATH`, defaulting to `sonarqube-mcp-server` under `XDG_STATE_HOME` or `~/.local/state`.
-The nvfetcher configuration tracks four-component GitHub tags and downloads the corresponding published JAR.
-
-## CodeRabbit CLI
-
-Build the unfree binary with `NIXPKGS_ALLOW_UNFREE=1 nix build --impure path:.#coderabbit`.
-The CLI is available for aarch64-darwin and x86_64-linux.
-The Darwin release uses `darwin-arm64`, because the overlay's `mac-arm64` URL returned HTTP 404 for this version.
-Update both manual CodeRabbit source versions in `nvfetcher.toml` together before regenerating the sources.
-
-## GNfinder
-
-The repository carries GNfinder from [nixpkgs PR 506865](https://github.com/NixOS/nixpkgs/pull/506865), updated to the latest release.
-Build it with `nix build path:.#gnfinder` or run it with `nix run path:.#gnfinder -- --help`.
-
-## Scientific name parser
-
-The `gnparser` package is based on [nixpkgs PR 506869](https://github.com/NixOS/nixpkgs/pull/506869) and is available through NUR and the flake.
-Build it with `nix build path:.#gnparser`, then run `./result/bin/gnparser --help`.
-
-## Atlassian MCP server
-
-The repository carries the package definitions from [nixpkgs PR 567590](https://github.com/NixOS/nixpkgs/pull/567590), together with their Python dependencies in a private Python package scope.
-Build the server with [rom](https://github.com/manic-systems/rom):
-
-```sh
-rom build path:.#mcp-atlassian -- --no-link
-```
-
-The explicit `path:` flake reference also includes untracked local files.
-A Git flake reference such as `.#mcp-atlassian` only includes files known to Git, so add new files first.
-Older Nix versions may not recognise this repository's SHA-256 Git object format; use a recent Nix or the `path:` reference above if Git flake evaluation fails.
-
-The `dukpy` and `markdown-to-confluence` commands are also available as flake packages.
-The Python modules are exposed under `python3Packages` in the NUR expression; the PyObjC framework is available only on Darwin.
-
-## Bitbucket MCP server
-
-Build with `nix build path:.#bitbucket-mcp` or run with `nix run path:.#bitbucket-mcp -- --help`.
-
-## TeamCity MCP server
-
-Build with `nix build path:.#teamcity-mcp` or run with `nix run path:.#teamcity-mcp -- --help`.
-
-## OpenCode model router
-
-Build the plugin with `nix build path:.#opencode-model-router`.
-The NUR package exposes its plugin directory through `passthru.plugin`.
-
-## Catppuccin for foot
-
-`catppuccin-foot` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.
-Build it with `nix build path:.#catppuccin-foot`.
-The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
-
-## Catppuccin for fzf
-
-`catppuccin-fzf` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.
-Build it with `nix build path:.#catppuccin-fzf`.
-The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
-
-## Catppuccin for atuin
-
-`catppuccin-atuin` exposes the upstream Mocha theme directly at its store path, matching the original overlay's output layout.
-Build it with `nix build path:.#catppuccin-atuin`.
-The source updater tracks the latest upstream commit and records its UTC commit date; review theme paths and output contents after updating.
+| Package                                                | nixpkgs PR                                              | Latest release                                                                                       | Repology                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `agent-deck`                                           |                                                         | [asheshgoplani/agent-deck](https://github.com/asheshgoplani/agent-deck/releases)                     | [agent-deck](https://repology.org/project/agent-deck)                                                                   |
+| `bitbucket-mcp`                                        |                                                         | [MatanYemini/bitbucket-mcp (tags)](https://github.com/MatanYemini/bitbucket-mcp/tags)                |                                                                                                                         |
+| `bosun`                                                |                                                         | [yetidevworks/bosun](https://github.com/yetidevworks/bosun/releases)                                 | [bosun](https://repology.org/project/bosun)                                                                             |
+| `catppuccin-atuin`                                     |                                                         | [catppuccin/atuin (commits)](https://github.com/catppuccin/atuin/commits/main)                       |                                                                                                                         |
+| `catppuccin-foot`                                      |                                                         | [catppuccin/foot (commits)](https://github.com/catppuccin/foot/commits/main)                         |                                                                                                                         |
+| `catppuccin-fzf`                                       |                                                         | [catppuccin/fzf (commits)](https://github.com/catppuccin/fzf/commits/main)                           |                                                                                                                         |
+| `coderabbit`                                           |                                                         | [cli.coderabbit.ai](https://cli.coderabbit.ai/releases/latest/VERSION)                               | [coderabbit](https://repology.org/project/coderabbit)                                                                   |
+| `gcf-proxy`                                            |                                                         | [blackwell-systems/gcf-proxy](https://github.com/blackwell-systems/gcf-proxy/releases)               |                                                                                                                         |
+| `gnfinder`                                             | [#506865](https://github.com/NixOS/nixpkgs/pull/506865) | [gnames/gnfinder](https://github.com/gnames/gnfinder/releases)                                       | [gnfinder](https://repology.org/project/gnfinder)                                                                       |
+| `gnparser`                                             | [#506869](https://github.com/NixOS/nixpkgs/pull/506869) | [gnames/gnparser](https://github.com/gnames/gnparser/releases)                                       |                                                                                                                         |
+| `kubernetes-mcp-server`                                |                                                         | [containers/kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server/releases)     | [kubernetes-mcp-server](https://repology.org/project/kubernetes-mcp-server)                                             |
+| `mcp-atlassian`                                        | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) | [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian/releases)                       | [mcp-atlassian](https://repology.org/project/mcp-atlassian)                                                             |
+| `opencode-model-router`                                |                                                         | [marco-jardim/opencode-model-router](https://github.com/marco-jardim/opencode-model-router/releases) |                                                                                                                         |
+| `python3Packages.dukpy`                                | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) | [amol-/dukpy](https://github.com/amol-/dukpy/releases)                                               | [python:dukpy](https://repology.org/project/python:dukpy)                                                               |
+| `python3Packages.markdown-to-confluence`               | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) | [hunyadi/md2conf (tags)](https://github.com/hunyadi/md2conf/tags)                                    | [python:markdown-to-confluence](https://repology.org/project/python:markdown-to-confluence)                             |
+| `python3Packages.pyobjc-framework-SystemConfiguration` | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) | [ronaldoussoren/pyobjc](https://github.com/ronaldoussoren/pyobjc/releases)                           | [python:pyobjc-framework-systemconfiguration](https://repology.org/project/python:pyobjc-framework-systemconfiguration) |
+| `python3Packages.pypac`                                | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) | [carsonyl/pypac](https://github.com/carsonyl/pypac/releases)                                         | [python:pypac](https://repology.org/project/python:pypac)                                                               |
+| `sonarqube-mcp-server`                                 |                                                         | [SonarSource/sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server/releases)     |                                                                                                                         |
+| `teamcity-mcp`                                         |                                                         | [Daghis/teamcity-mcp](https://github.com/Daghis/teamcity-mcp/releases)                               |                                                                                                                         |
 
 ## Updating sources
 
