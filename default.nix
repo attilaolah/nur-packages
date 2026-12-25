@@ -31,6 +31,7 @@ in
       python3Packages = pythonPackages;
       source = sources.mcp-atlassian;
     };
+    teamcity-mcp = pkgs.callPackage ./pkgs/teamcity-mcp {source = sources.teamcity-mcp;};
 
     # Expose the modules without putting the entire customised set into NUR.
     python3Packages =
