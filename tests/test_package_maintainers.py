@@ -1,0 +1,112 @@
+"""Check evaluated package maintainers across the supported platforms.
+
+SPDX-FileCopyrightText: 2026 Attila Oláh
+SPDX-License-Identifier: MIT
+"""
+
+import json
+import shutil
+from pathlib import Path
+
+from tests.process import run
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def package_names(packages: Path) -> dict[str, str]:
+    """Map package files to their exported names, rejecting ambiguous names.
+
+    Returns:
+        The export name and relative path of each package expression.
+    """
+    files = sorted(packages.rglob("*.nix"))
+    names = {}
+    for path in files:
+        name = path.parent.name if path.name == "default.nix" else path.stem.replace("_", "-")
+        relative = path.relative_to(packages).as_posix()
+        assert name not in names, f"{relative}: package name {name} also used by {names.get(name)}"
+        names[name] = relative
+    assert names, "No package expressions found under pkgs/"
+    return names
+
+
+def maintainer_errors(names: dict[str, str], results: dict) -> list[str]:
+    """Report unexported expressions and evaluated packages missing the maintainer.
+
+    Returns:
+        Descriptions of any package metadata or coverage errors.
+    """
+    errors = []
+    for name, path in names.items():
+        exports = [(system, value) for system, packages in results.items() for value in packages.get(name, [])]
+        if not exports:
+            errors.append(f"{path}: no exported package found on any supported system")
+        for system, export in exports:
+            if not export["isDerivation"]:
+                errors.append(f"{path}: {system} {export['attribute']} is not a derivation")
+            elif not export["hasAttila"]:
+                errors.append(f"{path}: {system} {export['attribute']} is missing lib.maintainers.attila")
+    return errors
+
+
+def test_package_maintainers() -> None:
+    """Every local package export includes Attila in its evaluated maintainers."""
+    names = package_names(ROOT / "pkgs")
+    # Evaluate both package scopes: Python applications and their modules may
+    # differ, and the PyObjC package is only exported on Darwin.
+    expression = f"""
+      let
+        root = {json.dumps(str(ROOT))};
+        flake = builtins.getFlake root;
+        systems = builtins.attrNames flake.packages;
+        names = builtins.fromJSON {json.dumps(json.dumps(list(names)))};
+        inspectSystem = system:
+          let
+            pkgs = import flake.inputs.nixpkgs {{ inherit system; }};
+            packages = import (root + "/default.nix") {{ inherit pkgs; }};
+            inspect = attribute: package: {{
+              inherit attribute;
+              isDerivation = pkgs.lib.isDerivation package;
+              hasAttila = pkgs.lib.isDerivation package
+                && builtins.elem pkgs.lib.maintainers.attila (package.meta.maintainers or []);
+            }};
+            inspectName = name:
+              (pkgs.lib.optional (builtins.hasAttr name packages)
+                (inspect name packages.${{name}}))
+              ++ (pkgs.lib.optional (builtins.hasAttr name packages.python3Packages)
+                (inspect ("python3Packages." + name) packages.python3Packages.${{name}}));
+          in builtins.listToAttrs (map (name: {{ inherit name; value = inspectName name; }}) names);
+      in builtins.listToAttrs (map (system: {{ name = system; value = inspectSystem system; }}) systems)
+    """
+    nix = shutil.which("nix")
+    assert nix, "nix is required to evaluate package maintainers"
+    result = run(
+        ROOT,
+        nix,
+        "eval",
+        "--extra-experimental-features",
+        "nix-command flakes",
+        "--impure",
+        "--json",
+        "--expr",
+        expression,
+        separate_stderr=True,
+    )
+    errors = maintainer_errors(names, json.loads(result.output))
+    assert not errors, "\n".join(errors)
+
+
+def test_maintainer_errors() -> None:
+    """Missing maintainers, exports and non-packages are reported separately."""
+    names = {"missing": "missing/default.nix", "absent": "absent/default.nix", "invalid": "invalid/default.nix"}
+    results = {
+        "x86_64-linux": {
+            "missing": [{"attribute": "missing", "isDerivation": True, "hasAttila": False}],
+            "invalid": [{"attribute": "invalid", "isDerivation": False, "hasAttila": False}],
+        },
+    }
+    assert maintainer_errors(names, results) == [
+        "missing/default.nix: x86_64-linux missing is missing lib.maintainers.attila",
+        "absent/default.nix: no exported package found on any supported system",
+        "invalid/default.nix: x86_64-linux invalid is not a derivation",
+    ]

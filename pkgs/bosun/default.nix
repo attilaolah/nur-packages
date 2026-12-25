@@ -22,5 +22,6 @@ rustPlatform.buildRustPackage {
     homepage = "https://github.com/yetidevworks/bosun";
     license = lib.licenses.mit;
     mainProgram = "bosun";
+    maintainers = with lib.maintainers; [attila];
   };
 }

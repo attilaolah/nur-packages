@@ -105,5 +105,6 @@ buildGoLatestModule {
     homepage = "https://github.com/asheshgoplani/agent-deck";
     license = lib.licenses.mit;
     mainProgram = "agent-deck";
+    maintainers = with lib.maintainers; [attila];
   };
 }
