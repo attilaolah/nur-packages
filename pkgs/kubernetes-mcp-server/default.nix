@@ -33,5 +33,6 @@ buildGoLatestModule {
     homepage = "https://github.com/containers/kubernetes-mcp-server";
     license = lib.licenses.asl20;
     mainProgram = "kubernetes-mcp-server";
+    maintainers = with lib.maintainers; [attila];
   };
 }

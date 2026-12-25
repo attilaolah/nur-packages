@@ -15,5 +15,6 @@ buildGoLatestModule {
     homepage = "https://github.com/blackwell-systems/gcf-proxy";
     license = lib.licenses.asl20;
     mainProgram = "gcf-proxy";
+    maintainers = with lib.maintainers; [attila];
   };
 }

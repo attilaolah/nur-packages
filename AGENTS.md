@@ -7,3 +7,5 @@
 - Write Markdown prose with one sentence per line for easier searching and review.
 - All tests must use pytest.
 - Format Python files with ruff format, not Black.
+- Obtain user approval before adding any ruff, pyright, ty, lint or type ignore pragmas.
+- Avoid using subprocess directly; prefer pexpect, mirakuru or a similar higher-level wrapper where possible.
