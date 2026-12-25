@@ -12,13 +12,14 @@
       };
       pypac = final.callPackage ./pkgs/pypac {source = sources.pypac;};
       markdown-to-confluence = final.callPackage ./pkgs/markdown-to-confluence {source = sources.markdown-to-confluence;};
+      types-pexpect = final.callPackage ./pkgs/types-pexpect {source = sources.types-pexpect;};
       mcp = final.mcp_1;
     };
   };
   pythonPackages = python.pkgs;
 in
   {
-    inherit (pythonPackages) pypac;
+    inherit (pythonPackages) pypac types-pexpect;
     agent-deck = pkgs.callPackage ./pkgs/agent-deck {source = sources.agent-deck;};
     bitbucket-mcp = pkgs.callPackage ./pkgs/bitbucket-mcp {source = sources.bitbucket-mcp;};
     gcf-proxy = pkgs.callPackage ./pkgs/gcf-proxy {source = sources.gcf-proxy;};
@@ -50,7 +51,7 @@ in
     # Expose the modules without putting the entire customised set into NUR.
     python3Packages =
       {
-        inherit (pythonPackages) dukpy markdown-to-confluence pypac;
+        inherit (pythonPackages) dukpy markdown-to-confluence pypac types-pexpect;
       }
       // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         inherit (pythonPackages) pyobjc-framework-SystemConfiguration;

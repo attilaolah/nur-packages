@@ -25,21 +25,23 @@
         system,
         ...
       }: let
-        # Flake package outputs must opt in to unfree packages themselves.
-        unfreePkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-        };
         ciTools = with pkgs; [
           # Place the Python environment before tools which propagate another Python.
-          (pkgs.python316.withPackages (ps:
-            with ps; [
-              # keep-sorted start
-              pexpect
-              pytest
-              pyupgrade
-              # keep-sorted end
-            ]))
+          ((python316.override {
+              packageOverrides = final: _: {
+                types-pexpect = final.callPackage ./pkgs/types-pexpect {
+                  source = (pkgs.callPackage ./_sources/generated.nix {}).types-pexpect;
+                };
+              };
+            }).withPackages (ps:
+              with ps; [
+                # keep-sorted start
+                pexpect
+                pytest
+                pyupgrade
+                types-pexpect
+                # keep-sorted end
+              ]))
           # keep-sorted start
           alejandra
           bash
@@ -86,7 +88,13 @@
         packages =
           nixpkgs.lib.filterAttrs
           (_: nixpkgs.lib.isDerivation)
-          (import ./default.nix {pkgs = unfreePkgs;});
+          (import ./default.nix {
+            # Flake package outputs must opt in to unfree packages themselves.
+            pkgs = import nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+            };
+          });
       };
     };
 }

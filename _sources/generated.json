@@ -379,5 +379,20 @@
             "type": "github"
         },
         "version": "teamcity-mcp-v2.16.1"
+    },
+    "types-pexpect": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "types-pexpect",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-LQp8SJ2RwiTezZhM73ZlK1mGcJQ+MJiTeN10aAvRmzc=",
+            "type": "url",
+            "url": "https://pypi.org/packages/source/t/types_pexpect/types_pexpect-4.9.0.20261205.tar.gz"
+        },
+        "version": "4.9.0.20261205"
     }
 }

@@ -8,6 +8,7 @@ dev = [
   # keep-sorted start
   "pexpect>=4.9.0",
   "pytest>=9.1.1",
+  "types-pexpect>=4.9.0",
   # keep-sorted end
 ]
 
