@@ -102,6 +102,14 @@
       sha256 = "sha256-BSgKu5sjWMGJt2zH2vHnWXGTRLxlX/+Dz2/lBTDJuWM=";
     };
   };
+  flask-executor = {
+    pname = "flask-executor";
+    version = "1.0.0";
+    src = fetchurl {
+      url = "https://pypi.org/packages/source/F/Flask-Executor/Flask-Executor-1.0.0.tar.gz";
+      sha256 = "sha256-S8ET3vXZ8cf/Jy/3ugn4Q0aOq4BGm9vSFiWhEbLIrns=";
+    };
+  };
   gcf-proxy = {
     pname = "gcf-proxy";
     version = "v0.11.5";
@@ -111,6 +119,33 @@
       rev = "v0.11.5";
       fetchSubmodules = false;
       sha256 = "sha256-BLBl4GtQVBcM7JOy0MKMn2ukFHWBORgpCAgrxD/Igxo=";
+    };
+  };
+  geojson-pydantic = {
+    pname = "geojson-pydantic";
+    version = "2.1.1";
+    src = fetchFromGitHub {
+      owner = "developmentseed";
+      repo = "geojson-pydantic";
+      rev = "2.1.1";
+      fetchSubmodules = false;
+      sha256 = "sha256-XIhlZhHcBSIPGd+fFCA3CDnEoqoYvbEVmb+VFG22m5Q=";
+    };
+  };
+  geopic-tag-reader = {
+    pname = "geopic-tag-reader";
+    version = "1.10.1";
+    src = fetchurl {
+      url = "https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/1.10.1/geo-picture-tag-reader-1.10.1.tar.gz";
+      sha256 = "sha256-LiqGsN/DsRfiosHWeXOsDR8CK1tIiZJDdLEXdqTF6Do=";
+    };
+  };
+  geovisio = {
+    pname = "geovisio";
+    version = "2.16.0";
+    src = fetchurl {
+      url = "https://gitlab.com/panoramax/server/api/-/archive/2.16.0/api-2.16.0.tar.gz";
+      sha256 = "sha256-3uhRJ7MgIdATcPZ/Wd97Rhm9OcK6rjuNrzSYRvgWWKA=";
     };
   };
   gnfinder = {
@@ -179,6 +214,33 @@
       sha256 = "sha256-fYjH7GLuNjDFUgDYoSS9AU4+KmzF89alrmytL+ZVo4w=";
     };
   };
+  panoramax-website = {
+    pname = "panoramax-website";
+    version = "3.6.2";
+    src = fetchurl {
+      url = "https://gitlab.com/panoramax/server/website/-/archive/3.6.2/website-3.6.2.tar.gz";
+      sha256 = "sha256-AXWcTfDZAYXaKa2C0Ym171l0kkl4bEIkimhPvNiu8GI=";
+    };
+  };
+  pygeofilter = {
+    pname = "pygeofilter";
+    version = "0.3.1";
+    src = fetchurl {
+      url = "https://github.com/geopython/pygeofilter/archive/refs/tags/v0.3.1.tar.gz";
+      sha256 = "sha256-WtEo1J4lWnsy3FbmuqOuXQbiYRNTsV3IdaFghbwPQis=";
+    };
+  };
+  pygeoif = {
+    pname = "pygeoif";
+    version = "1.5.1";
+    src = fetchFromGitHub {
+      owner = "cleder";
+      repo = "pygeoif";
+      rev = "1.5.1";
+      fetchSubmodules = false;
+      sha256 = "sha256-gJH82oJ+JXCXTSNhRV3zdESF9YheGX6oLv/8z6pgpGw=";
+    };
+  };
   pypac = {
     pname = "pypac";
     version = "v0.19.0";
@@ -188,6 +250,14 @@
       rev = "v0.19.0";
       fetchSubmodules = false;
       sha256 = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
+    };
+  };
+  rfeed = {
+    pname = "rfeed";
+    version = "1.1.1";
+    src = fetchurl {
+      url = "https://pypi.org/packages/source/r/rfeed/rfeed-1.1.1.tar.gz";
+      sha256 = "sha256-qpUG8oZrdPWjItOUoUpjwZpoJcLZR1X/GdRt0eJDSBk=";
     };
   };
   sonarqube-mcp-server = {
