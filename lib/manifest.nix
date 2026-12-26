@@ -28,6 +28,11 @@
   ];
 
   python = {
+    applicationModules = [
+      # keep-sorted start
+      "geopic-tag-reader"
+      # keep-sorted end
+    ];
     libraries = [
       # keep-sorted start
       "flask-executor"
