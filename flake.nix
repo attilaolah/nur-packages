@@ -21,7 +21,7 @@
         "aarch64-darwin"
       ];
 
-      flake.overlays.default = (import ./lib/packages.nix).mkOverlay (import ./lib/manifest.nix);
+      flake.overlays.default = (import ./lib/packages.nix).overlay;
 
       perSystem = {
         pkgs,

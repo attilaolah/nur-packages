@@ -1,11 +1,20 @@
 let
-  mkHelpers = {
-    byNameDir,
-    sourcesFile,
-    packages ? [],
-    platformPackages ? {},
-    python ? {},
-  }: pkgs: let
+  manifest = import ./manifest.nix;
+  inherit
+    (manifest)
+    byNameDir
+    sourcesFile
+    ;
+  packages = manifest.packages or [];
+  platformPackages = manifest.platformPackages or {};
+  python = manifest.python or {};
+  pythonApplicationModuleNames = python.applicationModules or [];
+  pythonApplicationNames = python.applications or [];
+  darwinNixpkgsPythonLibraryNames = python.darwinNixpkgsLibraries or [];
+  pythonLibraryNames = python.libraries or [];
+  pythonModuleNames = pythonApplicationModuleNames ++ pythonLibraryNames;
+
+  mkHelpers = pkgs: let
     inherit (pkgs) lib;
     sources = pkgs.callPackage sourcesFile {};
 
@@ -15,12 +24,6 @@ let
       callPackage (packagePath name);
     callByNameWithSource = callPackage: name:
       callByName callPackage name {source = sources.${name};};
-
-    pythonApplicationModuleNames = python.applicationModules or [];
-    pythonApplicationNames = python.applications or [];
-    darwinNixpkgsPythonLibraryNames = python.darwinNixpkgsLibraries or [];
-    pythonLibraryNames = python.libraries or [];
-    pythonModuleNames = pythonApplicationModuleNames ++ pythonLibraryNames;
 
     pythonPackageOverrides = pyFinal: _pyPrev:
       lib.genAttrs pythonModuleNames (callByNameWithSource pyFinal.callPackage)
@@ -43,17 +46,11 @@ let
           source = sources.${name};
         });
   in {
-    inherit
-      darwinNixpkgsPythonLibraryNames
-      lib
-      mkTopLevel
-      pythonModuleNames
-      pythonPackageOverrides
-      ;
+    inherit lib mkTopLevel pythonPackageOverrides;
   };
 in {
-  mkOverlay = manifest: final: prev: let
-    helpers = mkHelpers manifest prev;
+  overlay = final: prev: let
+    helpers = mkHelpers prev;
   in
     helpers.mkTopLevel final.callPackage final.python3Packages
     // {
@@ -62,8 +59,8 @@ in {
         ++ [helpers.pythonPackageOverrides];
     };
 
-  mkPackages = manifest: pkgs: let
-    helpers = mkHelpers manifest pkgs;
+  mkPackages = pkgs: let
+    helpers = mkHelpers pkgs;
     inherit (helpers) lib;
 
     # Keep the new modules in one Python interpreter so they share a single scope.
@@ -73,14 +70,14 @@ in {
     pythonPackages = customPython.pkgs;
 
     darwinPythonPackages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin (
-      lib.getAttrs helpers.darwinNixpkgsPythonLibraryNames pythonPackages
+      lib.getAttrs darwinNixpkgsPythonLibraryNames pythonPackages
     );
   in
     helpers.mkTopLevel pkgs.callPackage pythonPackages
     // {
       # Expose the modules without putting the entire customised set into NUR.
       python3Packages = lib.recurseIntoAttrs (
-        lib.getAttrs helpers.pythonModuleNames pythonPackages // darwinPythonPackages
+        lib.getAttrs pythonModuleNames pythonPackages // darwinPythonPackages
       );
     };
 }
