@@ -64,6 +64,11 @@ src.webpage = "https://gitlab.com/api/v4/projects/panoramax%2Fserver%2Fgeo-pictu
 src.regex = '"name":"([0-9]+\.[0-9]+\.[0-9]+)"'
 fetch.url = "https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/$ver/geo-picture-tag-reader-$ver.tar.gz"
 
+[geovisio]
+src.webpage = "https://gitlab.com/api/v4/projects/panoramax%2Fserver%2Fapi/repository/tags?per_page=100"
+src.regex = '"name":"([0-9]+\.[0-9]+\.[0-9]+)"'
+fetch.url = "https://gitlab.com/panoramax/server/api/-/archive/$ver/api-$ver.tar.gz"
+
 [gnfinder]
 src.github_tag = "gnames/gnfinder"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'

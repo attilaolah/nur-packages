@@ -248,6 +248,21 @@
         },
         "version": "1.10.1"
     },
+    "geovisio": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "geovisio",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-3uhRJ7MgIdATcPZ/Wd97Rhm9OcK6rjuNrzSYRvgWWKA=",
+            "type": "url",
+            "url": "https://gitlab.com/panoramax/server/api/-/archive/2.16.0/api-2.16.0.tar.gz"
+        },
+        "version": "2.16.0"
+    },
     "gnfinder": {
         "cargoLock": null,
         "date": null,

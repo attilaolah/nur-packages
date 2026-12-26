@@ -32,6 +32,7 @@
       # keep-sorted start
       "dukpy"
       "geopic-tag-reader"
+      "geovisio"
       "markdown-to-confluence"
       # keep-sorted end
     ];
