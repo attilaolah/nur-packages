@@ -29,7 +29,7 @@
           # Place the Python environment before tools which propagate another Python.
           ((python316.override {
               packageOverrides = final: _: {
-                types-pexpect = final.callPackage ./pkgs/types-pexpect {
+                types-pexpect = final.callPackage ./pkgs/by-name/ty/types-pexpect/package.nix {
                   source = (pkgs.callPackage ./_sources/generated.nix {}).types-pexpect;
                 };
               };

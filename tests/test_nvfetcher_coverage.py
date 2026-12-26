@@ -11,7 +11,7 @@ from typing import TypeIs
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = {
-    "pyobjc-framework-SystemConfiguration/default.nix": "Shares nixpkgs pyobjc-core's version and source.",
+    "by-name/py/pyobjc-framework-SystemConfiguration/package.nix": "Shares nixpkgs pyobjc-core's version and source.",
 }
 
 
@@ -85,7 +85,7 @@ def coverage_errors(root: Path) -> list[str]:
             if path in mappings:
                 errors.append(f"{path}: exception must not have a source mapping")
             continue
-        name = package_file.parent.name if package_file.name == "default.nix" else package_file.stem.replace("_", "-")
+        name = package_file.parent.name if package_file.name == "package.nix" else package_file.stem.replace("_", "-")
         for source in mappings.get(path, [name]):
             if source not in config:
                 errors.append(f"{path}: missing nvfetcher configuration for {source}")
@@ -111,9 +111,12 @@ def test_coverage_failures_and_local_mappings(tmp_path: Path) -> None:
         json.dumps({"shared": {"name": "shared", "version": "1", "src": {"type": "url"}}}),
         encoding="utf-8",
     )
-    exception = packages / "pyobjc-framework-SystemConfiguration/default.nix"
-    exception.parent.mkdir()
+    exception = packages / "by-name/py/pyobjc-framework-SystemConfiguration/package.nix"
+    exception.parent.mkdir(parents=True)
     exception.touch()
+    by_name = packages / "by-name/sh/shared/package.nix"
+    by_name.parent.mkdir(parents=True)
+    by_name.touch()
     group = packages / "group"
     group.mkdir()
     (group / "first.nix").touch()
@@ -139,7 +142,7 @@ def test_coverage_failures_and_local_mappings(tmp_path: Path) -> None:
     exception.unlink()
     errors = coverage_errors(tmp_path)
     assert "missing _sources/generated.nix" in errors
-    assert "pyobjc-framework-SystemConfiguration/default.nix: stale package exception" in errors
+    assert "by-name/py/pyobjc-framework-SystemConfiguration/package.nix: stale package exception" in errors
     (group / "nvfetcher_sources.toml").write_text('[packages]\n"missing.nix" = []\n', encoding="utf-8")
     errors = coverage_errors(tmp_path)
     assert "group/missing.nix: mapping does not name a package file" in errors

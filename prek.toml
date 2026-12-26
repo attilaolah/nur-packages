@@ -31,6 +31,15 @@ types = []
 stages = ["pre-commit"]
 
 [[repos.hooks]]
+id = "no-by-name-default-nix"
+name = "packages under pkgs/by-name use package.nix"
+entry = "Packages under pkgs/by-name/??/*/ must use package.nix instead of default.nix."
+language = "fail"
+files = '^pkgs/by-name/[^/]{2}/[^/]+/default\.nix$'
+types = []
+stages = ["pre-commit"]
+
+[[repos.hooks]]
 id = "pyupgrade"
 name = "pyupgrade check"
 entry = "bash scripts/pyupgrade_check.sh"

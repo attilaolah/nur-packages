@@ -31,7 +31,7 @@ def package_names(packages: Path) -> dict[str, str]:
     files = sorted(packages.rglob("*.nix"))
     names: dict[str, str] = {}
     for path in files:
-        name = path.parent.name if path.name == "default.nix" else path.stem.replace("_", "-")
+        name = path.parent.name if path.name == "package.nix" else path.stem.replace("_", "-")
         relative = path.relative_to(packages).as_posix()
         assert name not in names, f"{relative}: package name {name} also used by {names.get(name)}"
         names[name] = relative
@@ -110,7 +110,11 @@ def test_package_maintainers() -> None:
 
 def test_maintainer_errors() -> None:
     """Missing maintainers, exports and non-packages are reported separately."""
-    names = {"missing": "missing/default.nix", "absent": "absent/default.nix", "invalid": "invalid/default.nix"}
+    names = {
+        "missing": "by-name/mi/missing/package.nix",
+        "absent": "by-name/ab/absent/package.nix",
+        "invalid": "by-name/in/invalid/package.nix",
+    }
     results: dict[str, dict[str, list[MaintainerExport]]] = {
         "x86_64-linux": {
             "missing": [{"attribute": "missing", "isDerivation": True, "hasAttila": False}],
@@ -118,7 +122,7 @@ def test_maintainer_errors() -> None:
         },
     }
     assert maintainer_errors(names, results) == [
-        "missing/default.nix: x86_64-linux missing is missing lib.maintainers.attila",
-        "absent/default.nix: no exported package found on any supported system",
-        "invalid/default.nix: x86_64-linux invalid is not a derivation",
+        "by-name/mi/missing/package.nix: x86_64-linux missing is missing lib.maintainers.attila",
+        "by-name/ab/absent/package.nix: no exported package found on any supported system",
+        "by-name/in/invalid/package.nix: x86_64-linux invalid is not a derivation",
     ]
