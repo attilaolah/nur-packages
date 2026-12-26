@@ -30,6 +30,7 @@
   python = {
     libraries = [
       # keep-sorted start
+      "flask-executor"
       "pygeofilter"
       "pygeoif"
       "sgblur"
