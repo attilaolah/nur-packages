@@ -22,11 +22,11 @@ repo = "local"
 
 [[repos.hooks]]
 id = "tests-python-only"
-name = "tests contain only Python files"
-entry = "Files under tests/ must have a .py extension."
+name = "tests contain only Python files and Nix helpers"
+entry = "Files under tests/ must have a .py extension (or .nix under tests/nix/)."
 language = "fail"
 files = '^tests/'
-exclude = '\.py$'
+exclude = '(\.py$|^tests/nix/.*\.nix$)'
 types = []
 stages = ["pre-commit"]
 

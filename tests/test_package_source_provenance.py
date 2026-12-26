@@ -47,36 +47,6 @@ def source_provenance_errors(
 def test_package_source_provenance(nix: str) -> None:
     """Every local package export declares a non-empty list of valid source types."""
     names = package_names(ROOT / "pkgs")
-    expression = f"""
-      let
-        root = {json.dumps(str(ROOT))};
-        flake = builtins.getFlake root;
-        systems = builtins.attrNames flake.devShells;
-        names = builtins.fromJSON {json.dumps(json.dumps(list(names)))};
-        inspectSystem = system:
-          let
-            pkgs = import flake.inputs.nixpkgs {{ inherit system; }};
-            packages = import (root + "/default.nix") {{ inherit pkgs; }};
-            validTypes = builtins.attrValues pkgs.lib.sourceTypes;
-            inspect = attribute: package:
-              let
-                provenance = package.meta.sourceProvenance or null;
-              in {{
-                inherit attribute;
-                isDerivation = pkgs.lib.isDerivation package;
-                hasSourceProvenance = pkgs.lib.isDerivation package
-                  && builtins.isList provenance
-                  && provenance != []
-                  && builtins.all (sourceType: builtins.elem sourceType validTypes) provenance;
-              }};
-            inspectName = name:
-              (pkgs.lib.optional (builtins.hasAttr name packages)
-                (inspect name packages.${{name}}))
-              ++ (pkgs.lib.optional (builtins.hasAttr name packages.python3Packages)
-                (inspect ("python3Packages." + name) packages.python3Packages.${{name}}));
-          in builtins.listToAttrs (map (name: {{ inherit name; value = inspectName name; }}) names);
-      in builtins.listToAttrs (map (system: {{ name = system; value = inspectSystem system; }}) systems)
-    """
     result = run(
         ROOT,
         nix,
@@ -85,8 +55,15 @@ def test_package_source_provenance(nix: str) -> None:
         "nix-command flakes",
         "--impure",
         "--json",
-        "--expr",
-        expression,
+        "--file",
+        str(ROOT / "tests/nix/eval.nix"),
+        "packageSourceProvenance",
+        "--argstr",
+        "root",
+        str(ROOT),
+        "--argstr",
+        "namesJson",
+        json.dumps(list(names)),
         separate_stderr=True,
     )
     errors = source_provenance_errors(names, json.loads(result.output))

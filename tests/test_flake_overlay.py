@@ -10,50 +10,11 @@ from pathlib import Path
 from tests.process import run
 
 ROOT = Path(__file__).resolve().parents[1]
+NIX_EVAL = ROOT / "tests/nix/eval.nix"
 
 
 def test_flake_overlay_matches_nur_exports(nix: str) -> None:
     """Flake exports overlays.default without packages, matching default.nix derivations."""
-    expression = f"""
-      let
-        root = {json.dumps(str(ROOT))};
-        flake = builtins.getFlake ("path:" + root);
-        systems = builtins.attrNames flake.devShells;
-        inspectSystem = system:
-          let
-            basePkgs = import flake.inputs.nixpkgs {{
-              inherit system;
-              config.allowUnfree = true;
-            }};
-            overlaidPkgs = import flake.inputs.nixpkgs {{
-              inherit system;
-              config.allowUnfree = true;
-              overlays = [flake.overlays.default];
-            }};
-            nur = import (root + "/default.nix") {{ pkgs = basePkgs; }};
-            topLevelNames = builtins.attrNames (
-              basePkgs.lib.filterAttrs (_: basePkgs.lib.isDerivation) nur
-            );
-            pythonModuleNames = builtins.attrNames (
-              basePkgs.lib.filterAttrs (_: basePkgs.lib.isDerivation) nur.python3Packages
-            );
-          in {{
-            topLevelMatch = builtins.all
-              (name: overlaidPkgs.${{name}}.drvPath == nur.${{name}}.drvPath)
-              topLevelNames;
-            pythonModulesMatch = builtins.all
-              (name: overlaidPkgs.python3Packages.${{name}}.drvPath == nur.python3Packages.${{name}}.drvPath)
-              pythonModuleNames;
-            preservesPytest = basePkgs.lib.isDerivation overlaidPkgs.python3Packages.pytest;
-            extendsPython316 = basePkgs.lib.isDerivation overlaidPkgs.python316Packages.types-pexpect;
-          }};
-      in {{
-        packagesBySystem = builtins.mapAttrs (_: builtins.attrNames) (flake.packages or {{}});
-        systems = builtins.listToAttrs (
-          map (system: {{ name = system; value = inspectSystem system; }}) systems
-        );
-      }}
-    """
     result = run(
         ROOT,
         nix,
@@ -62,8 +23,12 @@ def test_flake_overlay_matches_nur_exports(nix: str) -> None:
         "nix-command flakes",
         "--impure",
         "--json",
-        "--expr",
-        expression,
+        "--file",
+        str(NIX_EVAL),
+        "flakeOverlay",
+        "--argstr",
+        "root",
+        str(ROOT),
         separate_stderr=True,
     )
     payload = json.loads(result.output)
@@ -78,28 +43,6 @@ def test_flake_overlay_matches_nur_exports(nix: str) -> None:
 
 def test_nur_no_pkgs_exposes_default_overlay(nix: str) -> None:
     """Importing default.nix with pkgs = null exposes overlays.default for nurNoPkgs."""
-    expression = f"""
-      let
-        root = {json.dumps(str(ROOT))};
-        flake = builtins.getFlake ("path:" + root);
-        nurNoPkgs = import (root + "/default.nix") {{ pkgs = null; }};
-        system = builtins.head (builtins.attrNames flake.devShells);
-        overlaidPkgs = import flake.inputs.nixpkgs {{
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [nurNoPkgs.overlays.default];
-        }};
-        flakeOverlaidPkgs = import flake.inputs.nixpkgs {{
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [flake.overlays.default];
-        }};
-      in {{
-        onlyOverlays = builtins.attrNames nurNoPkgs == ["overlays"];
-        matchesFlakeOverlay = overlaidPkgs.mcp-atlassian.drvPath == flakeOverlaidPkgs.mcp-atlassian.drvPath
-          && overlaidPkgs.python3Packages.pypac.drvPath == flakeOverlaidPkgs.python3Packages.pypac.drvPath;
-      }}
-    """
     result = run(
         ROOT,
         nix,
@@ -108,8 +51,12 @@ def test_nur_no_pkgs_exposes_default_overlay(nix: str) -> None:
         "nix-command flakes",
         "--impure",
         "--json",
-        "--expr",
-        expression,
+        "--file",
+        str(NIX_EVAL),
+        "nurNoPkgsOverlay",
+        "--argstr",
+        "root",
+        str(ROOT),
         separate_stderr=True,
     )
     payload = json.loads(result.output)
