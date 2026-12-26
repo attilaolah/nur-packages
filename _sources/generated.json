@@ -431,6 +431,21 @@
         },
         "version": "v0.19.0"
     },
+    "rfeed": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "rfeed",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-qpUG8oZrdPWjItOUoUpjwZpoJcLZR1X/GdRt0eJDSBk=",
+            "type": "url",
+            "url": "https://pypi.org/packages/source/r/rfeed/rfeed-1.1.1.tar.gz"
+        },
+        "version": "1.1.1"
+    },
     "sonarqube-mcp-server": {
         "cargoLock": null,
         "date": null,

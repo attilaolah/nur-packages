@@ -236,6 +236,14 @@
       sha256 = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
     };
   };
+  rfeed = {
+    pname = "rfeed";
+    version = "1.1.1";
+    src = fetchurl {
+      url = "https://pypi.org/packages/source/r/rfeed/rfeed-1.1.1.tar.gz";
+      sha256 = "sha256-qpUG8oZrdPWjItOUoUpjwZpoJcLZR1X/GdRt0eJDSBk=";
+    };
+  };
   sonarqube-mcp-server = {
     pname = "sonarqube-mcp-server";
     version = "1.18.1.2664";

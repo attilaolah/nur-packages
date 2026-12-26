@@ -52,6 +52,7 @@
       "pygeofilter"
       "pygeoif"
       "pypac"
+      "rfeed"
       "types-pexpect"
       # keep-sorted end
     ];
