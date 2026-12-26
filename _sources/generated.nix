@@ -17,6 +17,17 @@
       sha256 = "sha256-OjxunyXi7+yIzf4NehdImgqJiT+PjV6tBXbx7DbltKk=";
     };
   };
+  bitbucket-cli = {
+    pname = "bitbucket-cli";
+    version = "v1.1.0";
+    src = fetchFromGitHub {
+      owner = "swisscom";
+      repo = "bitbucket-cli";
+      rev = "v1.1.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-hcfvVmqdnCaTdazN1Jq0+K8U9zdSATTm4ui8x2abZhM=";
+    };
+  };
   bitbucket-mcp = {
     pname = "bitbucket-mcp";
     version = "v6.0.0";
@@ -135,6 +146,17 @@
       sha256 = "sha256-XT3iWwIxzuzr0BcgaUFy4NiNKrGJd4VdxGSUmBEwS6A=";
     };
   };
+  headroom = {
+    pname = "headroom";
+    version = "v0.46.0";
+    src = fetchFromGitHub {
+      owner = "headroomlabs-ai";
+      repo = "headroom";
+      rev = "v0.46.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-qECM4aUQc9BS2hzwt5oXf9nyNccXfd9y3UmNSD64Z2g=";
+    };
+  };
   kubernetes-mcp-server = {
     pname = "kubernetes-mcp-server";
     version = "v0.2.0";
@@ -188,6 +210,17 @@
       rev = "v0.19.0";
       fetchSubmodules = false;
       sha256 = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
+    };
+  };
+  qrcode = {
+    pname = "qrcode";
+    version = "v8.3.1";
+    src = fetchFromGitHub {
+      owner = "lincolnloop";
+      repo = "python-qrcode";
+      rev = "v8.3.1";
+      fetchSubmodules = false;
+      sha256 = "sha256-dOudAY0Pe1QweSansQgRAUEcTDXAg32NPW0q+MVWQiI=";
     };
   };
   sonarqube-mcp-server = {
