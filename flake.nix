@@ -28,7 +28,7 @@
         ciTools = with pkgs; [
           # Place the Python environment before tools which propagate another Python.
           ((python316.override {
-              packageOverrides = final: _: {
+              packageOverrides = final: _prev: {
                 types-pexpect = final.callPackage ./pkgs/by-name/ty/types-pexpect/package.nix {
                   source = (pkgs.callPackage ./_sources/generated.nix {}).types-pexpect;
                 };
