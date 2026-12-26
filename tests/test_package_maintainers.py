@@ -5,7 +5,6 @@ SPDX-License-Identifier: MIT
 """
 
 import json
-import shutil
 from pathlib import Path
 from typing import TypedDict
 
@@ -61,37 +60,11 @@ def maintainer_errors(
     return errors
 
 
-def test_package_maintainers() -> None:
+def test_package_maintainers(nix: str) -> None:
     """Every local package export includes Attila in its evaluated maintainers."""
     names = package_names(ROOT / "pkgs")
     # Evaluate both package scopes: Python applications and their modules may
     # differ, and the PyObjC package is only exported on Darwin.
-    expression = f"""
-      let
-        root = {json.dumps(str(ROOT))};
-        flake = builtins.getFlake root;
-        systems = builtins.attrNames flake.packages;
-        names = builtins.fromJSON {json.dumps(json.dumps(list(names)))};
-        inspectSystem = system:
-          let
-            pkgs = import flake.inputs.nixpkgs {{ inherit system; }};
-            packages = import (root + "/default.nix") {{ inherit pkgs; }};
-            inspect = attribute: package: {{
-              inherit attribute;
-              isDerivation = pkgs.lib.isDerivation package;
-              hasAttila = pkgs.lib.isDerivation package
-                && builtins.elem pkgs.lib.maintainers.attila (package.meta.maintainers or []);
-            }};
-            inspectName = name:
-              (pkgs.lib.optional (builtins.hasAttr name packages)
-                (inspect name packages.${{name}}))
-              ++ (pkgs.lib.optional (builtins.hasAttr name packages.python3Packages)
-                (inspect ("python3Packages." + name) packages.python3Packages.${{name}}));
-          in builtins.listToAttrs (map (name: {{ inherit name; value = inspectName name; }}) names);
-      in builtins.listToAttrs (map (system: {{ name = system; value = inspectSystem system; }}) systems)
-    """
-    nix = shutil.which("nix")
-    assert nix, "nix is required to evaluate package maintainers"
     result = run(
         ROOT,
         nix,
@@ -100,8 +73,15 @@ def test_package_maintainers() -> None:
         "nix-command flakes",
         "--impure",
         "--json",
-        "--expr",
-        expression,
+        "--file",
+        str(ROOT / "tests/nix/eval.nix"),
+        "packageMaintainers",
+        "--argstr",
+        "root",
+        str(ROOT),
+        "--argstr",
+        "namesJson",
+        json.dumps(list(names)),
         separate_stderr=True,
     )
     errors = maintainer_errors(names, json.loads(result.output))

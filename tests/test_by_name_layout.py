@@ -75,13 +75,8 @@ def test_layout_error_reporting(tmp_path: Path) -> None:
     ]
 
 
-def test_prek_rejects_by_name_default_nix(tmp_path: Path) -> None:
+def test_prek_rejects_by_name_default_nix(tmp_path: Path, git: str, prek: str) -> None:
     """Prek fails when a default.nix appears under pkgs/by-name/??/*/."""
-    git = shutil.which("git")
-    prek = shutil.which("prek")
-    assert git, "git is required to test prek hooks"
-    assert prek, "prek is required to test prek hooks"
-
     shutil.copyfile(ROOT / "prek.toml", tmp_path / "prek.toml")
     run(tmp_path, git, "init")
 
