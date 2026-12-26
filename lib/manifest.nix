@@ -55,13 +55,13 @@
   upstream = {
     packages = [
       # keep-sorted start
-      "bitbucket-cli" # https://github.com/NixOS/nixpkgs/pull/343292
-      "headroom" # https://github.com/NixOS/nixpkgs/pull/569784
+      "bitbucket-cli" # PR #343292
+      "headroom" # PR #569784
       # keep-sorted end
     ];
     python.libraries = [
       # keep-sorted start
-      "qrcode" # https://github.com/NixOS/nixpkgs/pull/6789
+      "qrcode" # PR #6789
       # keep-sorted end
     ];
   };
