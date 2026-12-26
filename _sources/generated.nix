@@ -179,6 +179,14 @@
       sha256 = "sha256-fYjH7GLuNjDFUgDYoSS9AU4+KmzF89alrmytL+ZVo4w=";
     };
   };
+  pygeofilter = {
+    pname = "pygeofilter";
+    version = "0.3.1";
+    src = fetchurl {
+      url = "https://github.com/geopython/pygeofilter/archive/refs/tags/v0.3.1.tar.gz";
+      sha256 = "sha256-WtEo1J4lWnsy3FbmuqOuXQbiYRNTsV3IdaFghbwPQis=";
+    };
+  };
   pygeoif = {
     pname = "pygeoif";
     version = "1.5.1";

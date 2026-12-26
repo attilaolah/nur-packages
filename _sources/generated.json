@@ -323,6 +323,21 @@
         },
         "version": "v2.18.0"
     },
+    "pygeofilter": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "pygeofilter",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-WtEo1J4lWnsy3FbmuqOuXQbiYRNTsV3IdaFghbwPQis=",
+            "type": "url",
+            "url": "https://github.com/geopython/pygeofilter/archive/refs/tags/v0.3.1.tar.gz"
+        },
+        "version": "0.3.1"
+    },
     "pygeoif": {
         "cargoLock": null,
         "date": null,

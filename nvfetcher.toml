@@ -79,6 +79,12 @@ src.github_tag = "marco-jardim/opencode-model-router"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "marco-jardim/opencode-model-router"
 
+[pygeofilter]
+src.github_tag = "geopython/pygeofilter"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+src.prefix = "v"
+fetch.url = "https://github.com/geopython/pygeofilter/archive/refs/tags/v$ver.tar.gz"
+
 [pygeoif]
 src.github_tag = "cleder/pygeoif"
 src.include_regex = '[0-9]+\.[0-9]+\.[0-9]+'
