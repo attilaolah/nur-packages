@@ -1,62 +1,79 @@
 {
   pkgs ? import <nixpkgs> {},
 }: let
+  inherit (pkgs) lib;
   sources = pkgs.callPackage ./_sources/generated.nix {};
+  callByName = callPackage: name:
+    callPackage ./pkgs/by-name/${lib.toLower (builtins.substring 0 2 name)}/${name}/package.nix;
+  callByNameWithSource = callPackage: name:
+    callByName callPackage name {source = sources.${name};};
+
+  pythonApplicationNames = [
+    # keep-sorted start
+    "dukpy"
+    "markdown-to-confluence"
+    # keep-sorted end
+  ];
+  pythonLibraryNames = [
+    # keep-sorted start
+    "pypac"
+    "types-pexpect"
+    # keep-sorted end
+  ];
+  pythonModuleNames = pythonApplicationNames ++ pythonLibraryNames;
+
   # Keep the new modules and the MCP v1 compatibility override in one
   # Python interpreter, so all transitive Python dependencies use the same scope.
   python = pkgs.python3.override {
-    packageOverrides = final: _prev: {
-      dukpy = final.callPackage ./pkgs/by-name/du/dukpy/package.nix {source = sources.dukpy;};
-      pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/by-name/py/pyobjc-framework-SystemConfiguration/package.nix {
-        nixpkgsPath = pkgs.path;
+    packageOverrides = final: _prev:
+      lib.genAttrs pythonModuleNames (callByNameWithSource final.callPackage)
+      // {
+        mcp = final.mcp_1;
+        pyobjc-framework-SystemConfiguration = callByName final.callPackage "pyobjc-framework-SystemConfiguration" {
+          nixpkgsPath = pkgs.path;
+        };
       };
-      pypac = final.callPackage ./pkgs/by-name/py/pypac/package.nix {source = sources.pypac;};
-      markdown-to-confluence = final.callPackage ./pkgs/by-name/ma/markdown-to-confluence/package.nix {source = sources.markdown-to-confluence;};
-      types-pexpect = final.callPackage ./pkgs/by-name/ty/types-pexpect/package.nix {source = sources.types-pexpect;};
-      mcp = final.mcp_1;
-    };
   };
   pythonPackages = python.pkgs;
+
+  darwinPythonPackages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+    inherit (pythonPackages) pyobjc-framework-SystemConfiguration;
+  };
+
+  topLevelPackageNames = [
+    # keep-sorted start
+    "agent-deck"
+    "bitbucket-mcp"
+    "bosun"
+    "catppuccin-atuin"
+    "catppuccin-foot"
+    "catppuccin-fzf"
+    "gcf-proxy"
+    "gnfinder"
+    "gnparser"
+    "kubernetes-mcp-server"
+    "opencode-model-router"
+    "sonarqube-mcp-server"
+    "teamcity-mcp"
+    # keep-sorted end
+  ];
 in
-  {
-    inherit (pythonPackages) pypac types-pexpect;
-    agent-deck = pkgs.callPackage ./pkgs/by-name/ag/agent-deck/package.nix {source = sources.agent-deck;};
-    bitbucket-mcp = pkgs.callPackage ./pkgs/by-name/bi/bitbucket-mcp/package.nix {source = sources.bitbucket-mcp;};
-    gcf-proxy = pkgs.callPackage ./pkgs/by-name/gc/gcf-proxy/package.nix {source = sources.gcf-proxy;};
-    bosun = pkgs.callPackage ./pkgs/by-name/bo/bosun/package.nix {source = sources.bosun;};
-    coderabbit = pkgs.callPackage ./pkgs/by-name/co/coderabbit/package.nix {
+  lib.genAttrs topLevelPackageNames (callByNameWithSource pkgs.callPackage)
+  // lib.genAttrs pythonApplicationNames (name: pythonPackages.toPythonApplication pythonPackages.${name})
+  // lib.getAttrs pythonLibraryNames pythonPackages
+  // {
+    coderabbit = callByName pkgs.callPackage "coderabbit" {
       sources = {
         aarch64-darwin = sources.coderabbit-aarch64-darwin;
         x86_64-linux = sources.coderabbit-x86_64-linux;
       };
     };
-
-    catppuccin-atuin = pkgs.callPackage ./pkgs/by-name/ca/catppuccin-atuin/package.nix {source = sources.catppuccin-atuin;};
-    catppuccin-foot = pkgs.callPackage ./pkgs/by-name/ca/catppuccin-foot/package.nix {source = sources.catppuccin-foot;};
-    catppuccin-fzf = pkgs.callPackage ./pkgs/by-name/ca/catppuccin-fzf/package.nix {source = sources.catppuccin-fzf;};
-    dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
-    gnfinder = pkgs.callPackage ./pkgs/by-name/gn/gnfinder/package.nix {source = sources.gnfinder;};
-    gnparser = pkgs.callPackage ./pkgs/by-name/gn/gnparser/package.nix {source = sources.gnparser;};
-    kubernetes-mcp-server = pkgs.callPackage ./pkgs/by-name/ku/kubernetes-mcp-server/package.nix {source = sources.kubernetes-mcp-server;};
-    markdown-to-confluence = pythonPackages.toPythonApplication pythonPackages.markdown-to-confluence;
-    mcp-atlassian = pkgs.callPackage ./pkgs/by-name/mc/mcp-atlassian/package.nix {
+    mcp-atlassian = callByName pkgs.callPackage "mcp-atlassian" {
       python3Packages = pythonPackages;
       source = sources.mcp-atlassian;
     };
-    teamcity-mcp = pkgs.callPackage ./pkgs/by-name/te/teamcity-mcp/package.nix {source = sources.teamcity-mcp;};
-    opencode-model-router = pkgs.callPackage ./pkgs/by-name/op/opencode-model-router/package.nix {source = sources.opencode-model-router;};
-
-    sonarqube-mcp-server = pkgs.callPackage ./pkgs/by-name/so/sonarqube-mcp-server/package.nix {source = sources.sonarqube-mcp-server;};
 
     # Expose the modules without putting the entire customised set into NUR.
-    python3Packages =
-      {
-        inherit (pythonPackages) dukpy markdown-to-confluence pypac types-pexpect;
-      }
-      // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-        inherit (pythonPackages) pyobjc-framework-SystemConfiguration;
-      };
+    python3Packages = lib.getAttrs pythonModuleNames pythonPackages // darwinPythonPackages;
   }
-  // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-    inherit (pythonPackages) pyobjc-framework-SystemConfiguration;
-  }
+  // darwinPythonPackages
