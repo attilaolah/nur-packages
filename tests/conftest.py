@@ -49,3 +49,33 @@ def prek() -> str:
         Absolute path to prek.
     """
     return _require_executable("prek")
+
+
+@pytest.fixture(scope="session")
+def pyright() -> str:
+    """Return the path to the pyright executable.
+
+    Returns:
+        Absolute path to pyright.
+    """
+    return _require_executable("pyright")
+
+
+@pytest.fixture(scope="session")
+def ruff() -> str:
+    """Return the path to the ruff executable.
+
+    Returns:
+        Absolute path to ruff.
+    """
+    return _require_executable("ruff")
+
+
+@pytest.fixture(scope="session")
+def ty() -> str:
+    """Return the path to the ty executable.
+
+    Returns:
+        Absolute path to ty.
+    """
+    return _require_executable("ty")

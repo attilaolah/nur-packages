@@ -51,4 +51,18 @@
       # keep-sorted end
     ];
   };
+
+  upstream = {
+    packages = [
+      # keep-sorted start
+      "bitbucket-cli" # PR #343292
+      "headroom" # PR #569784
+      # keep-sorted end
+    ];
+    python.libraries = [
+      # keep-sorted start
+      "qrcode" # PR #6789
+      # keep-sorted end
+    ];
+  };
 }
