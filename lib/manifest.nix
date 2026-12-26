@@ -15,6 +15,7 @@
     "gnparser"
     "kubernetes-mcp-server"
     "opencode-model-router"
+    "panoramax-website"
     "sonarqube-mcp-server"
     "teamcity-mcp"
     # keep-sorted end
