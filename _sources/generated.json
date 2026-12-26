@@ -389,6 +389,21 @@
         },
         "version": "v2.18.0"
     },
+    "panoramax-website": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "panoramax-website",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-AXWcTfDZAYXaKa2C0Ym171l0kkl4bEIkimhPvNiu8GI=",
+            "type": "url",
+            "url": "https://gitlab.com/panoramax/server/website/-/archive/3.6.2/website-3.6.2.tar.gz"
+        },
+        "version": "3.6.2"
+    },
     "pygeofilter": {
         "cargoLock": null,
         "date": null,

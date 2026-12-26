@@ -214,6 +214,14 @@
       sha256 = "sha256-fYjH7GLuNjDFUgDYoSS9AU4+KmzF89alrmytL+ZVo4w=";
     };
   };
+  panoramax-website = {
+    pname = "panoramax-website";
+    version = "3.6.2";
+    src = fetchurl {
+      url = "https://gitlab.com/panoramax/server/website/-/archive/3.6.2/website-3.6.2.tar.gz";
+      sha256 = "sha256-AXWcTfDZAYXaKa2C0Ym171l0kkl4bEIkimhPvNiu8GI=";
+    };
+  };
   pygeofilter = {
     pname = "pygeofilter";
     version = "0.3.1";

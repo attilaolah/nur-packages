@@ -99,6 +99,11 @@ src.github_tag = "marco-jardim/opencode-model-router"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "marco-jardim/opencode-model-router"
 
+[panoramax-website]
+src.webpage = "https://gitlab.com/api/v4/projects/panoramax%2Fserver%2Fwebsite/repository/tags?per_page=100"
+src.regex = '"name":"([0-9]+\.[0-9]+\.[0-9]+)"'
+fetch.url = "https://gitlab.com/panoramax/server/website/-/archive/$ver/website-$ver.tar.gz"
+
 [pygeofilter]
 src.github_tag = "geopython/pygeofilter"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
