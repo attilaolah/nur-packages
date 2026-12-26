@@ -5,7 +5,6 @@ SPDX-License-Identifier: MIT
 """
 
 import json
-import shutil
 from pathlib import Path
 
 from tests.process import run
@@ -13,7 +12,7 @@ from tests.process import run
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_flake_overlay_matches_nur_exports() -> None:
+def test_flake_overlay_matches_nur_exports(nix: str) -> None:
     """Flake exports overlays.default without packages, matching default.nix derivations."""
     expression = f"""
       let
@@ -55,8 +54,6 @@ def test_flake_overlay_matches_nur_exports() -> None:
         );
       }}
     """
-    nix = shutil.which("nix")
-    assert nix, "nix is required to evaluate flake overlays"
     result = run(
         ROOT,
         nix,
@@ -79,7 +76,7 @@ def test_flake_overlay_matches_nur_exports() -> None:
         assert checks["extendsPython316"], f"{system}: overlay did not extend python316Packages"
 
 
-def test_nur_no_pkgs_exposes_default_overlay() -> None:
+def test_nur_no_pkgs_exposes_default_overlay(nix: str) -> None:
     """Importing default.nix with pkgs = null exposes overlays.default for nurNoPkgs."""
     expression = f"""
       let
@@ -103,8 +100,6 @@ def test_nur_no_pkgs_exposes_default_overlay() -> None:
           && overlaidPkgs.python3Packages.pypac.drvPath == flakeOverlaidPkgs.python3Packages.pypac.drvPath;
       }}
     """
-    nix = shutil.which("nix")
-    assert nix, "nix is required to evaluate default.nix without pkgs"
     result = run(
         ROOT,
         nix,

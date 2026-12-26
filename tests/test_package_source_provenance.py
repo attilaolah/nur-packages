@@ -5,7 +5,6 @@ SPDX-License-Identifier: MIT
 """
 
 import json
-import shutil
 from pathlib import Path
 from typing import TypedDict
 
@@ -45,7 +44,7 @@ def source_provenance_errors(
     return errors
 
 
-def test_package_source_provenance() -> None:
+def test_package_source_provenance(nix: str) -> None:
     """Every local package export declares a non-empty list of valid source types."""
     names = package_names(ROOT / "pkgs")
     expression = f"""
@@ -78,8 +77,6 @@ def test_package_source_provenance() -> None:
           in builtins.listToAttrs (map (name: {{ inherit name; value = inspectName name; }}) names);
       in builtins.listToAttrs (map (system: {{ name = system; value = inspectSystem system; }}) systems)
     """
-    nix = shutil.which("nix")
-    assert nix, "nix is required to evaluate package source provenance"
     result = run(
         ROOT,
         nix,

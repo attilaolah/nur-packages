@@ -5,7 +5,6 @@ SPDX-License-Identifier: MIT
 """
 
 import json
-import shutil
 from pathlib import Path
 from typing import TypedDict
 
@@ -61,7 +60,7 @@ def maintainer_errors(
     return errors
 
 
-def test_package_maintainers() -> None:
+def test_package_maintainers(nix: str) -> None:
     """Every local package export includes Attila in its evaluated maintainers."""
     names = package_names(ROOT / "pkgs")
     # Evaluate both package scopes: Python applications and their modules may
@@ -90,8 +89,6 @@ def test_package_maintainers() -> None:
           in builtins.listToAttrs (map (name: {{ inherit name; value = inspectName name; }}) names);
       in builtins.listToAttrs (map (system: {{ name = system; value = inspectSystem system; }}) systems)
     """
-    nix = shutil.which("nix")
-    assert nix, "nix is required to evaluate package maintainers"
     result = run(
         ROOT,
         nix,
