@@ -3,14 +3,50 @@
   lib,
   python3Packages,
   source,
+  stdenv,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }: let
+  disableTestsIfVersion = pkg: version: tests: let
+    existing = pkg.disabledTests or [];
+    missing = builtins.filter (test: !builtins.elem test existing) tests;
+  in
+    if lib.getVersion pkg == version && missing != []
+    then
+      pkg.overridePythonAttrs (old: {
+        disabledTests = (old.disabledTests or []) ++ missing;
+      })
+    else pkg;
+
   # Pin mcp to v1 within mcp-atlassian's Python scope so fastmcp and other
   # transitive dependencies stay consistent without overriding the shared scope.
-  pythonPackages = python3Packages.overrideScope (final: _prev: {
-    mcp = final.mcp_1;
-  });
+  pythonPackages = python3Packages.overrideScope (
+    final: prev:
+      {
+        mcp = final.mcp_1;
+        fastmcp = disableTestsIfVersion prev.fastmcp "3.4.7" [
+          # https://github.com/NixOS/nixpkgs/issues/607352
+          # mcp 1.30 adds an optional issuer field to OAuthClientInformationFull.
+          "test_storage_data_structure"
+        ];
+      }
+      // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+        # Work around upstream nixpkgs test failures on Darwin.
+        anthropic = disableTestsIfVersion prev.anthropic "2.10.0" [
+          # https://github.com/NixOS/nixpkgs/pull/607791
+          # Connecting to a bound non-listening loopback socket times out on Darwin.
+          "test_aiohttp_refused_connection_is_not_a_timeout"
+        ];
+        fakeredis = disableTestsIfVersion prev.fakeredis "2.41.0" [
+          # https://github.com/NixOS/nixpkgs/issues/607050
+          # https://github.com/NixOS/nixpkgs/pull/607794
+          # Timing-sensitive expiry test on loaded Darwin builders.
+          "test_hash_fields_expire_in_order_and_once"
+          # Floating-point rounding mismatch with valkey 9.2 on aarch64-darwin.
+          "test_increx_byfloat_bounds[Strict"
+        ];
+      }
+  );
 in
   pythonPackages.buildPythonApplication {
     pname = "mcp-atlassian";
@@ -55,7 +91,6 @@ in
 
     pythonRelaxDeps = [
       "fakeredis" # nixpkgs version too new
-      "mcp" # nixpkgs version too old
       "pymdown-extensions" # https://github.com/NixOS/nixpkgs/pull/571450
     ];
 
