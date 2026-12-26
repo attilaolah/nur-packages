@@ -4,7 +4,11 @@
   manifest = import ./lib/manifest.nix;
   packages = import ./lib/packages.nix;
 in
-  packages.mkPackages manifest pkgs
+  (
+    if pkgs == null
+    then {}
+    else packages.mkPackages manifest pkgs
+  )
   // {
     overlays.default = packages.mkOverlay manifest;
   }

@@ -77,3 +77,46 @@ def test_flake_overlay_matches_nur_exports() -> None:
         assert checks["pythonModulesMatch"], f"{system}: overlaid python3Packages derivations differ from default.nix"
         assert checks["preservesPytest"], f"{system}: overlay clobbered nixpkgs python3Packages"
         assert checks["extendsPython316"], f"{system}: overlay did not extend python316Packages"
+
+
+def test_nur_no_pkgs_exposes_default_overlay() -> None:
+    """Importing default.nix with pkgs = null exposes overlays.default for nurNoPkgs."""
+    expression = f"""
+      let
+        root = {json.dumps(str(ROOT))};
+        flake = builtins.getFlake ("path:" + root);
+        nurNoPkgs = import (root + "/default.nix") {{ pkgs = null; }};
+        system = builtins.head (builtins.attrNames flake.devShells);
+        overlaidPkgs = import flake.inputs.nixpkgs {{
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [nurNoPkgs.overlays.default];
+        }};
+        flakeOverlaidPkgs = import flake.inputs.nixpkgs {{
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [flake.overlays.default];
+        }};
+      in {{
+        onlyOverlays = builtins.attrNames nurNoPkgs == ["overlays"];
+        matchesFlakeOverlay = overlaidPkgs.mcp-atlassian.drvPath == flakeOverlaidPkgs.mcp-atlassian.drvPath
+          && overlaidPkgs.python3Packages.pypac.drvPath == flakeOverlaidPkgs.python3Packages.pypac.drvPath;
+      }}
+    """
+    nix = shutil.which("nix")
+    assert nix, "nix is required to evaluate default.nix without pkgs"
+    result = run(
+        ROOT,
+        nix,
+        "eval",
+        "--extra-experimental-features",
+        "nix-command flakes",
+        "--impure",
+        "--json",
+        "--expr",
+        expression,
+        separate_stderr=True,
+    )
+    payload = json.loads(result.output)
+    assert payload["onlyOverlays"] is True
+    assert payload["matchesFlakeOverlay"] is True
