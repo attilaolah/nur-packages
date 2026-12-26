@@ -31,6 +31,7 @@
     applicationModules = [
       # keep-sorted start
       "dukpy"
+      "geopic-tag-reader"
       "markdown-to-confluence"
       # keep-sorted end
     ];

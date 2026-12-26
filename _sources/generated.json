@@ -233,6 +233,21 @@
         },
         "version": "2.1.1"
     },
+    "geopic-tag-reader": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "geopic-tag-reader",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-LiqGsN/DsRfiosHWeXOsDR8CK1tIiZJDdLEXdqTF6Do=",
+            "type": "url",
+            "url": "https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/1.10.1/geo-picture-tag-reader-1.10.1.tar.gz"
+        },
+        "version": "1.10.1"
+    },
     "gnfinder": {
         "cargoLock": null,
         "date": null,
