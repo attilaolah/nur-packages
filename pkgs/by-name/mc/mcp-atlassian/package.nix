@@ -6,8 +6,11 @@
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }: let
-  # The NUR interpreter already overrides mcp for the entire Python scope.
-  pythonPackages = python3Packages;
+  # Pin mcp to v1 within mcp-atlassian's Python scope so fastmcp and other
+  # transitive dependencies stay consistent without overriding the shared scope.
+  pythonPackages = python3Packages.overrideScope (final: _prev: {
+    mcp = final.mcp_1;
+  });
 in
   pythonPackages.buildPythonApplication {
     pname = "mcp-atlassian";
@@ -15,7 +18,10 @@ in
     inherit (source) src;
     pyproject = true;
 
-    build-system = with pythonPackages; [hatchling uv-dynamic-versioning];
+    build-system = with pythonPackages; [
+      hatchling
+      uv-dynamic-versioning
+    ];
 
     dependencies = with pythonPackages;
       [
