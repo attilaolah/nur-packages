@@ -47,9 +47,9 @@ in
       python3Packages = pythonPackages;
       source = sources.${name};
     })
-  // lib.getAttrs pythonLibraryNames pythonPackages
   // {
     # Expose the modules without putting the entire customised set into NUR.
-    python3Packages = lib.getAttrs pythonModuleNames pythonPackages // darwinPythonPackages;
+    python3Packages = lib.recurseIntoAttrs (
+      lib.getAttrs pythonModuleNames pythonPackages // darwinPythonPackages
+    );
   }
-  // darwinPythonPackages
