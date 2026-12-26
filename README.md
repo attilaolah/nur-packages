@@ -22,6 +22,7 @@
 | `opencode-model-router` | [marco-jardim/opencode-model-router](https://github.com/marco-jardim/opencode-model-router/releases) | | |
 | `python3Packages.dukpy` | [amol-/dukpy](https://github.com/amol-/dukpy/releases) | [python:dukpy](https://repology.org/project/python:dukpy) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
 | `python3Packages.markdown-to-confluence` | [hunyadi/md2conf (tags)](https://github.com/hunyadi/md2conf/tags) | [python:markdown-to-confluence](https://repology.org/project/python:markdown-to-confluence) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
+| `python3Packages.pygeoif` | [cleder/pygeoif](https://github.com/cleder/pygeoif/releases) | [python:pygeoif](https://repology.org/project/python:pygeoif) | |
 | `python3Packages.pyobjc-framework-SystemConfiguration` | [ronaldoussoren/pyobjc](https://github.com/ronaldoussoren/pyobjc/releases) | [python:pyobjc-framework-systemconfiguration](https://repology.org/project/python:pyobjc-framework-systemconfiguration) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
 | `python3Packages.pypac` | [carsonyl/pypac](https://github.com/carsonyl/pypac/releases) | [python:pypac](https://repology.org/project/python:pypac) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
 | `python3Packages.qrcode` | [lincolnloop/python-qrcode](https://github.com/lincolnloop/python-qrcode/releases) | [python:qrcode](https://repology.org/project/python:qrcode) | [#6789](https://github.com/NixOS/nixpkgs/pull/6789) |

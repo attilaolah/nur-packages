@@ -30,6 +30,7 @@
   python = {
     libraries = [
       # keep-sorted start
+      "pygeoif"
       "sgblur"
       "types-pexpect"
       # keep-sorted end

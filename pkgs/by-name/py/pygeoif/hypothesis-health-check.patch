@@ -1,0 +1,8 @@
+--- /dev/null
++++ b/conftest.py
+@@ -0,0 +1,5 @@
++from hypothesis import HealthCheck, settings
++
++# Upstream's polygon strategy rejects many generated inputs.
++settings.register_profile("nix", suppress_health_check=[HealthCheck.filter_too_much])
++settings.load_profile("nix")
