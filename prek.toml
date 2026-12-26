@@ -155,7 +155,7 @@ stages = ["pre-commit"]
 [[repos.hooks]]
 id = "markdownlint-cli2"
 name = "markdownlint-cli2"
-entry = "markdownlint-cli2 --"
+entry = "markdownlint-cli2 --fix --"
 language = "system"
 files = '\.md$'
 stages = ["pre-commit"]
