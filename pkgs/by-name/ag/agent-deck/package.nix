@@ -18,7 +18,7 @@ buildGoLatestModule {
   inherit (source) src;
 
   patches = [./tests.patch];
-  vendorHash = "sha256-4/rlOh8+4XE/hCdAJp5BBWCH1w3bvD49LmcE2AiIKwk=";
+  vendorHash = "sha256-L+RZ9yCC8Bmhk82jErhaaa7gp4ZQNymfadEOn03hU7g=";
   subPackages = ["cmd/agent-deck"];
   doCheck = true;
   doInstallCheck = true;
@@ -42,6 +42,8 @@ buildGoLatestModule {
         "TestEngineRetriesFollowLater"
         "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
         "TestSpoolAppendMedianUnderOneMillisecond"
+        # Mocks docker exec on the host, where /proc/self does not exist on Darwin.
+        "TestVerifyHomeSeeds_ClosedHomeFolder"
       ])})$"
   ];
   checkPhase = ''

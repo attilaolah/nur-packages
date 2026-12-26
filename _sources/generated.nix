@@ -8,13 +8,13 @@
 {
   agent-deck = {
     pname = "agent-deck";
-    version = "v1.16.46";
+    version = "v1.16.48";
     src = fetchFromGitHub {
       owner = "asheshgoplani";
       repo = "agent-deck";
-      rev = "v1.16.46";
+      rev = "v1.16.48";
       fetchSubmodules = false;
-      sha256 = "sha256-OjxunyXi7+yIzf4NehdImgqJiT+PjV6tBXbx7DbltKk=";
+      sha256 = "sha256-j13/N5LOU6Dmu8Jrlgi3B9yA9epkNl0VoIKNKjIF47U=";
     };
   };
   bitbucket-cli = {
