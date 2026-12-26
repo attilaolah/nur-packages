@@ -170,13 +170,13 @@
   };
   markdown-to-confluence = {
     pname = "markdown-to-confluence";
-    version = "0.6.5";
+    version = "0.6.7";
     src = fetchFromGitHub {
       owner = "hunyadi";
       repo = "md2conf";
-      rev = "0.6.5";
+      rev = "0.6.7";
       fetchSubmodules = false;
-      sha256 = "sha256-uDO72KcjG/O89qD0204t0SVkeF8uZsUa3bu9dLeqLCM=";
+      sha256 = "sha256-XVmy9In/f10ng9Cv18F0HlGkqk7zbq+UP0U+JSKxcZk=";
     };
   };
   mcp-atlassian = {
