@@ -323,6 +323,27 @@
         },
         "version": "v2.18.0"
     },
+    "pygeoif": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "pygeoif",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "cleder",
+            "repo": "pygeoif",
+            "rev": "1.5.1",
+            "sha256": "sha256-gJH82oJ+JXCXTSNhRV3zdESF9YheGX6oLv/8z6pgpGw=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "1.5.1"
+    },
     "pypac": {
         "cargoLock": null,
         "date": null,

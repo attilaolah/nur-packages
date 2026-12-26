@@ -46,6 +46,7 @@
     ];
     libraries = [
       # keep-sorted start
+      "pygeoif"
       "pypac"
       "types-pexpect"
       # keep-sorted end

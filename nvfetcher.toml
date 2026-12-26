@@ -79,6 +79,11 @@ src.github_tag = "marco-jardim/opencode-model-router"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "marco-jardim/opencode-model-router"
 
+[pygeoif]
+src.github_tag = "cleder/pygeoif"
+src.include_regex = '[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "cleder/pygeoif"
+
 [pypac]
 src.github_tag = "carsonyl/pypac"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'

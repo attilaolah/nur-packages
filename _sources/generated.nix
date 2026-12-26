@@ -179,6 +179,17 @@
       sha256 = "sha256-fYjH7GLuNjDFUgDYoSS9AU4+KmzF89alrmytL+ZVo4w=";
     };
   };
+  pygeoif = {
+    pname = "pygeoif";
+    version = "1.5.1";
+    src = fetchFromGitHub {
+      owner = "cleder";
+      repo = "pygeoif";
+      rev = "1.5.1";
+      fetchSubmodules = false;
+      sha256 = "sha256-gJH82oJ+JXCXTSNhRV3zdESF9YheGX6oLv/8z6pgpGw=";
+    };
+  };
   pypac = {
     pname = "pypac";
     version = "v0.19.0";
