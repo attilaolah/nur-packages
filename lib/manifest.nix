@@ -31,6 +31,7 @@
     libraries = [
       # keep-sorted start
       "flask-executor"
+      "geojson-pydantic"
       "pygeofilter"
       "pygeoif"
       "sgblur"
