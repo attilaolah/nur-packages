@@ -176,6 +176,21 @@
         },
         "version": "0.6.0"
     },
+    "flask-executor": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flask-executor",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-S8ET3vXZ8cf/Jy/3ugn4Q0aOq4BGm9vSFiWhEbLIrns=",
+            "type": "url",
+            "url": "https://pypi.org/packages/source/F/Flask-Executor/Flask-Executor-1.0.0.tar.gz"
+        },
+        "version": "1.0.0"
+    },
     "gcf-proxy": {
         "cargoLock": null,
         "date": null,

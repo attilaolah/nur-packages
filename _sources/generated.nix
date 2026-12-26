@@ -102,6 +102,14 @@
       sha256 = "sha256-BSgKu5sjWMGJt2zH2vHnWXGTRLxlX/+Dz2/lBTDJuWM=";
     };
   };
+  flask-executor = {
+    pname = "flask-executor";
+    version = "1.0.0";
+    src = fetchurl {
+      url = "https://pypi.org/packages/source/F/Flask-Executor/Flask-Executor-1.0.0.tar.gz";
+      sha256 = "sha256-S8ET3vXZ8cf/Jy/3ugn4Q0aOq4BGm9vSFiWhEbLIrns=";
+    };
+  };
   gcf-proxy = {
     pname = "gcf-proxy";
     version = "v0.11.5";
