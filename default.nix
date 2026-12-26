@@ -6,13 +6,13 @@
   # Python interpreter, so all transitive Python dependencies use the same scope.
   python = pkgs.python3.override {
     packageOverrides = final: _prev: {
-      dukpy = final.callPackage ./pkgs/dukpy {source = sources.dukpy;};
-      pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/pyobjc-framework-SystemConfiguration {
+      dukpy = final.callPackage ./pkgs/by-name/du/dukpy/package.nix {source = sources.dukpy;};
+      pyobjc-framework-SystemConfiguration = final.callPackage ./pkgs/by-name/py/pyobjc-framework-SystemConfiguration/package.nix {
         nixpkgsPath = pkgs.path;
       };
-      pypac = final.callPackage ./pkgs/pypac {source = sources.pypac;};
-      markdown-to-confluence = final.callPackage ./pkgs/markdown-to-confluence {source = sources.markdown-to-confluence;};
-      types-pexpect = final.callPackage ./pkgs/types-pexpect {source = sources.types-pexpect;};
+      pypac = final.callPackage ./pkgs/by-name/py/pypac/package.nix {source = sources.pypac;};
+      markdown-to-confluence = final.callPackage ./pkgs/by-name/ma/markdown-to-confluence/package.nix {source = sources.markdown-to-confluence;};
+      types-pexpect = final.callPackage ./pkgs/by-name/ty/types-pexpect/package.nix {source = sources.types-pexpect;};
       mcp = final.mcp_1;
     };
   };
@@ -20,33 +20,33 @@
 in
   {
     inherit (pythonPackages) pypac types-pexpect;
-    agent-deck = pkgs.callPackage ./pkgs/agent-deck {source = sources.agent-deck;};
-    bitbucket-mcp = pkgs.callPackage ./pkgs/bitbucket-mcp {source = sources.bitbucket-mcp;};
-    gcf-proxy = pkgs.callPackage ./pkgs/gcf-proxy {source = sources.gcf-proxy;};
-    bosun = pkgs.callPackage ./pkgs/bosun {source = sources.bosun;};
-    coderabbit = pkgs.callPackage ./pkgs/coderabbit {
+    agent-deck = pkgs.callPackage ./pkgs/by-name/ag/agent-deck/package.nix {source = sources.agent-deck;};
+    bitbucket-mcp = pkgs.callPackage ./pkgs/by-name/bi/bitbucket-mcp/package.nix {source = sources.bitbucket-mcp;};
+    gcf-proxy = pkgs.callPackage ./pkgs/by-name/gc/gcf-proxy/package.nix {source = sources.gcf-proxy;};
+    bosun = pkgs.callPackage ./pkgs/by-name/bo/bosun/package.nix {source = sources.bosun;};
+    coderabbit = pkgs.callPackage ./pkgs/by-name/co/coderabbit/package.nix {
       sources = {
         aarch64-darwin = sources.coderabbit-aarch64-darwin;
         x86_64-linux = sources.coderabbit-x86_64-linux;
       };
     };
 
-    catppuccin-atuin = pkgs.callPackage ./pkgs/catppuccin-atuin {source = sources.catppuccin-atuin;};
-    catppuccin-foot = pkgs.callPackage ./pkgs/catppuccin-foot {source = sources.catppuccin-foot;};
-    catppuccin-fzf = pkgs.callPackage ./pkgs/catppuccin-fzf {source = sources.catppuccin-fzf;};
+    catppuccin-atuin = pkgs.callPackage ./pkgs/by-name/ca/catppuccin-atuin/package.nix {source = sources.catppuccin-atuin;};
+    catppuccin-foot = pkgs.callPackage ./pkgs/by-name/ca/catppuccin-foot/package.nix {source = sources.catppuccin-foot;};
+    catppuccin-fzf = pkgs.callPackage ./pkgs/by-name/ca/catppuccin-fzf/package.nix {source = sources.catppuccin-fzf;};
     dukpy = pythonPackages.toPythonApplication pythonPackages.dukpy;
-    gnfinder = pkgs.callPackage ./pkgs/gnfinder {source = sources.gnfinder;};
-    gnparser = pkgs.callPackage ./pkgs/gnparser {source = sources.gnparser;};
-    kubernetes-mcp-server = pkgs.callPackage ./pkgs/kubernetes-mcp-server {source = sources.kubernetes-mcp-server;};
+    gnfinder = pkgs.callPackage ./pkgs/by-name/gn/gnfinder/package.nix {source = sources.gnfinder;};
+    gnparser = pkgs.callPackage ./pkgs/by-name/gn/gnparser/package.nix {source = sources.gnparser;};
+    kubernetes-mcp-server = pkgs.callPackage ./pkgs/by-name/ku/kubernetes-mcp-server/package.nix {source = sources.kubernetes-mcp-server;};
     markdown-to-confluence = pythonPackages.toPythonApplication pythonPackages.markdown-to-confluence;
-    mcp-atlassian = pkgs.callPackage ./pkgs/mcp-atlassian {
+    mcp-atlassian = pkgs.callPackage ./pkgs/by-name/mc/mcp-atlassian/package.nix {
       python3Packages = pythonPackages;
       source = sources.mcp-atlassian;
     };
-    teamcity-mcp = pkgs.callPackage ./pkgs/teamcity-mcp {source = sources.teamcity-mcp;};
-    opencode-model-router = pkgs.callPackage ./pkgs/opencode-model-router {source = sources.opencode-model-router;};
+    teamcity-mcp = pkgs.callPackage ./pkgs/by-name/te/teamcity-mcp/package.nix {source = sources.teamcity-mcp;};
+    opencode-model-router = pkgs.callPackage ./pkgs/by-name/op/opencode-model-router/package.nix {source = sources.opencode-model-router;};
 
-    sonarqube-mcp-server = pkgs.callPackage ./pkgs/sonarqube-mcp-server {source = sources.sonarqube-mcp-server;};
+    sonarqube-mcp-server = pkgs.callPackage ./pkgs/by-name/so/sonarqube-mcp-server/package.nix {source = sources.sonarqube-mcp-server;};
 
     # Expose the modules without putting the entire customised set into NUR.
     python3Packages =

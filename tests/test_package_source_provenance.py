@@ -98,7 +98,11 @@ def test_package_source_provenance() -> None:
 
 def test_source_provenance_errors() -> None:
     """Missing provenance, exports and non-packages are reported separately."""
-    names = {"missing": "missing/default.nix", "absent": "absent/default.nix", "invalid": "invalid/default.nix"}
+    names = {
+        "missing": "by-name/mi/missing/package.nix",
+        "absent": "by-name/ab/absent/package.nix",
+        "invalid": "by-name/in/invalid/package.nix",
+    }
     results: dict[str, dict[str, list[SourceProvenanceExport]]] = {
         "x86_64-linux": {
             "missing": [{"attribute": "missing", "isDerivation": True, "hasSourceProvenance": False}],
@@ -106,7 +110,7 @@ def test_source_provenance_errors() -> None:
         },
     }
     assert source_provenance_errors(names, results) == [
-        "missing/default.nix: x86_64-linux missing is missing valid meta.sourceProvenance",
-        "absent/default.nix: no exported package found on any supported system",
-        "invalid/default.nix: x86_64-linux invalid is not a derivation",
+        "by-name/mi/missing/package.nix: x86_64-linux missing is missing valid meta.sourceProvenance",
+        "by-name/ab/absent/package.nix: no exported package found on any supported system",
+        "by-name/in/invalid/package.nix: x86_64-linux invalid is not a derivation",
     ]
