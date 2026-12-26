@@ -1,10 +1,6 @@
 let
   manifest = import ./manifest.nix;
-  inherit
-    (manifest)
-    byNameDir
-    sourcesFile
-    ;
+  inherit (manifest) byNameDir sourcesFile;
   packages = manifest.packages or [];
   platformPackages = manifest.platformPackages or {};
   python = manifest.python or {};
