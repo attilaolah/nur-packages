@@ -42,52 +42,28 @@
         yarnBuildHook
       ];
 
-      # Cypress is a dev dependency that downloads a ~200MB browser bundle on
-      # install. It is only needed for the e2e tests, which we do not run.
+      # Skip Cypress's ~200MB browser download (only used for e2e tests).
       CYPRESS_INSTALL_BINARY = "0";
 
-      # The footer shown instead of the "Powered by Casdoor" line. It is an
-      # HTML fragment, so it can contain markup. An empty string keeps the
-      # upstream default. It is passed through the environment, so that quotes
-      # and dollar signs in the markup do not break the shell.
-      inherit customFooter;
-
-      # Whether the console advertises the hosted Casdoor Cloud offering. The
-      # backend can override this at runtime through the "jsonWebConfig" cookie,
-      # so this only sets the default that is used until the backend answers.
-      inherit showCloudPromotion;
+      inherit customFooter showCloudPromotion;
 
       patchPhase = ''
         runHook prePatch
 
         if [ -n "$customFooter" ]; then
-          # "CustomFooter" is rendered as a React node, but "Conf.ts" is a plain
-          # TypeScript file and cannot contain JSX. The footer is therefore
-          # built with "React.createElement" from the HTML fragment. The
-          # upstream default is "null", which keeps the built-in footer.
+          # Conf.ts is plain TypeScript (no JSX), so build the HTML fragment via React.createElement.
           substituteInPlace src/Conf.ts \
             --replace-fail "export const CustomFooter = null;" \
             "export const CustomFooter = React.createElement(\"div\", { dangerouslySetInnerHTML: { __html: \`$customFooter\` } });"
 
-          # The React import is only needed for the custom footer. It is
-          # appended, because "import" declarations are hoisted and may appear
-          # anywhere in the file.
           if ! grep -q "from \"react\"" src/Conf.ts; then
             printf '\nimport * as React from "react";\n' >> src/Conf.ts
           fi
         fi
 
-        # "ShowCloudPromotion" only exists in newer upstream releases. Adding it
-        # here keeps the setting working when the package is updated, and is a
-        # no-op for releases that do not have it yet.
-        if grep -q "ShowCloudPromotion" src/Conf.ts; then
-          substituteInPlace src/Conf.ts \
-            --replace-fail "export let ShowCloudPromotion = true;" \
-            "export let ShowCloudPromotion = ${lib.boolToString showCloudPromotion};"
-        else
-          printf '\nexport let ShowCloudPromotion = %s;\n' "${lib.boolToString showCloudPromotion}" \
-            >> src/Conf.ts
-        fi
+        substituteInPlace src/Conf.ts \
+          --replace-fail "export let ShowCloudPromotion = true;" \
+          "export let ShowCloudPromotion = ${lib.boolToString showCloudPromotion};"
 
         runHook postPatch
       '';
@@ -96,8 +72,7 @@
         runHook preInstall
 
         mkdir -p $out
-        # "yarn build" runs "vite build" (outDir: build-temp) and then "postbuild"
-        # (node mv.js), which renames build-temp to build.
+        # "yarn build" compiles into build-temp and renames it to build via postbuild.
         cp -r build $out/build
 
         runHook postInstall
@@ -121,8 +96,7 @@ in
 
     vendorHash = "sha256-3kroD8Mt3md9w3wllI6EvtN8LX/rbCyGaB5IWpUQmDI=";
 
-    # Upstream tests need a running database server and network access, neither
-    # of which is available in the build sandbox.
+    # Upstream tests require a running database server and network access.
     doCheck = false;
 
     ldflags = [
@@ -132,28 +106,19 @@ in
       "-X github.com/casdoor/casdoor/util.CommitId=${finalAttrs.src.rev}"
     ];
 
-    # All database drivers Casdoor uses, including the SQLite one, are pure Go,
-    # so the binary links statically. Upstream's own build.sh and Dockerfile do
-    # the same.
+    # All database drivers are pure Go; link statically like upstream.
     env.CGO_ENABLED = 0;
 
-    # A statically linked binary has no dynamic section, so there is no RPATH for
-    # patchelf to shrink. Skipping the hook keeps the build log free of
-    # "cannot find section '.dynamic'" errors.
+    # Statically linked binaries have no dynamic section for patchelf.
     dontPatchELF = true;
 
-    # The footer of the web console, shown instead of the "Powered by Casdoor"
-    # line. It is a snippet of HTML, so it can contain markup. An empty string
-    # keeps the upstream default.
+    # Optional HTML fragment replacing the default web console footer.
     customFooter = "";
 
-    # Whether the web console advertises the hosted Casdoor Cloud offering. The
-    # backend can override this at runtime through the "jsonWebConfig" cookie,
-    # so this only sets the default that is used until the backend answers.
+    # Default visibility of Casdoor Cloud promotions before runtime cookies apply.
     showCloudPromotion = true;
 
-    # The web console is served from disk relative to the working directory, so it
-    # has to be in place before the binary is linked.
+    # Place the built web console in web/build before building and installing.
     preBuild = ''
       cp -r ${
         frontend {
@@ -171,42 +136,25 @@ in
       mkdir -p $out/share/casdoor/web
       cp -r ./web/build $out/share/casdoor/web/build
       cp -r ./swagger $out/share/casdoor/swagger
-      # The upstream "conf" directory is a Go source package. Only the sample
-      # configuration file is read at runtime, the WAF configuration is embedded
-      # into the binary.
+      # Only app.conf is read at runtime; WAF config is embedded in the binary.
       mkdir -p $out/share/casdoor/conf
       cp ./conf/app.conf $out/share/casdoor/conf/app.conf
       cp -r ./init_data.json.template $out/share/casdoor/init_data.json.template
 
-      # The upstream sample configuration points at a MySQL server on localhost
-      # and enables the development mode. SQLite needs no server at all, so make
-      # that the default.
+      # Default to production mode with SQLite instead of a local MySQL server.
       substituteInPlace $out/share/casdoor/conf/app.conf \
         --replace-fail "driverName = mysql" "driverName = sqlite" \
         --replace-fail 'dataSourceName = root:123456@tcp(localhost:3306)/' "dataSourceName = casdoor.db" \
         --replace-fail "runmode = dev" "runmode = prod" \
         --replace-fail 'frontendBaseDir = "../cc_0"' ""
 
-      # The quota is read from the configuration file when the server starts, so
-      # it cannot be set with an environment variable of the same name. The
-      # configuration file refers to the variable "CASDOOR_QUOTA" instead, which
-      # Beego expands when it reads the file and which falls back to the
-      # upstream default when it is not set.
+      # Allow overriding quota and httpport via environment variables (expanded by Beego).
       sed -i 's@^quota = .*@quota = ''${CASDOOR_QUOTA||{"organization": -1, "user": -1, "application": -1, "provider": -1}}@' \
         $out/share/casdoor/conf/app.conf
-
-      # The port of the server is read from the configuration file as well, and
-      # the file replaces the configuration that Beego built from the
-      # environment, so the variable that carries the port is expanded there
-      # too.
       sed -i 's@^httpport = .*@httpport = ''${CASDOOR_HTTP_PORT||8000}@' \
         $out/share/casdoor/conf/app.conf
 
-      # Casdoor resolves the frontend ("web/build"), the Swagger UI ("swagger")
-      # and its own configuration ("conf/app.conf") relative to the working
-      # directory, and it writes to "logs/", "files/" and "tmp/" there as well.
-      # The store is read-only, so the wrapper assembles a writable runtime
-      # directory that symlinks the read-only parts back into the store.
+      # Wrap the binary to run from a writable directory with read-only store symlinks.
       mv $out/bin/casdoor $out/bin/.casdoor-unwrapped
       cat > $out/bin/casdoor <<EOF
       #!${runtimeShell}
@@ -218,9 +166,7 @@ in
       mkdir -p "\$runtimeDir"
 
       for d in conf web swagger; do
-        # Refresh symlinks so an upgraded package does not keep serving the
-        # previous store path. A dangling symlink (for example after garbage
-        # collection) must be replaced as well.
+        # Refresh existing or dangling symlinks so upgrades serve the new store path.
         if [ -L "\$runtimeDir/\$d" ] || [ ! -e "\$runtimeDir/\$d" ]; then
           ln -sfn "$out/share/casdoor/\$d" "\$runtimeDir/\$d"
         fi
