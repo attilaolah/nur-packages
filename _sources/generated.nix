@@ -269,6 +269,14 @@
       sha256 = "sha256-dOudAY0Pe1QweSansQgRAUEcTDXAg32NPW0q+MVWQiI=";
     };
   };
+  rfeed = {
+    pname = "rfeed";
+    version = "1.1.1";
+    src = fetchurl {
+      url = "https://pypi.org/packages/source/r/rfeed/rfeed-1.1.1.tar.gz";
+      sha256 = "sha256-qpUG8oZrdPWjItOUoUpjwZpoJcLZR1X/GdRt0eJDSBk=";
+    };
+  };
   sgblur = {
     pname = "sgblur";
     version = "483f269fd4be5eac9440cca58d081af6913fa525";

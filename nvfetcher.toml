@@ -125,6 +125,11 @@ src.github_tag = "lincolnloop/python-qrcode"
 src.include_regex = '^v[0-9]+\.[0-9]+(\.[0-9]+)?$'
 fetch.github = "lincolnloop/python-qrcode"
 
+[rfeed]
+# Upstream Git tags do not cover the releases published on PyPI.
+src.pypi = "rfeed"
+fetch.pypi = "rfeed"
+
 [sgblur]
 src.git = "https://gitlab.com/panoramax/server/sgblur"
 fetch.git = "https://gitlab.com/panoramax/server/sgblur"

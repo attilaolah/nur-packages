@@ -39,6 +39,7 @@
       "geojson-pydantic"
       "pygeofilter"
       "pygeoif"
+      "rfeed"
       "sgblur"
       "types-pexpect"
       # keep-sorted end

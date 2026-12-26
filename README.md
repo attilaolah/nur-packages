@@ -30,6 +30,7 @@
 | `python3Packages.pyobjc-framework-SystemConfiguration` | [ronaldoussoren/pyobjc](https://github.com/ronaldoussoren/pyobjc/releases) | [python:pyobjc-framework-systemconfiguration](https://repology.org/project/python:pyobjc-framework-systemconfiguration) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
 | `python3Packages.pypac` | [carsonyl/pypac](https://github.com/carsonyl/pypac/releases) | [python:pypac](https://repology.org/project/python:pypac) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
 | `python3Packages.qrcode` | [lincolnloop/python-qrcode](https://github.com/lincolnloop/python-qrcode/releases) | [python:qrcode](https://repology.org/project/python:qrcode) | [#6789](https://github.com/NixOS/nixpkgs/pull/6789) |
+| `python3Packages.rfeed` | [rfeed (PyPI)](https://pypi.org/project/rfeed/) | | |
 | `python3Packages.sgblur` | [panoramax/server/sgblur (commits)](https://gitlab.com/panoramax/server/sgblur/-/commits/master) | | |
 | `python3Packages.types-pexpect` | [types-pexpect (PyPI)](https://pypi.org/project/types-pexpect/) | | |
 | `sonarqube-mcp-server` | [SonarSource/sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server/releases) | | |
