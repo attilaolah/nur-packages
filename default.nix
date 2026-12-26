@@ -32,7 +32,6 @@ import ./lib/packages.nix {
   ];
 
   python = {
-    aliases.mcp = "mcp_1";
     applicationModules = [
       # keep-sorted start
       "dukpy"

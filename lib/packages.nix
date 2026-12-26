@@ -16,21 +16,18 @@
   callByNameWithSource = callPackage: name:
     callByName callPackage name {source = sources.${name};};
 
-  pythonAliases = python.aliases or {};
   pythonApplicationModuleNames = python.applicationModules or [];
   pythonApplicationNames = python.applications or [];
   darwinNixpkgsPythonLibraryNames = python.darwinNixpkgsLibraries or [];
   pythonLibraryNames = python.libraries or [];
   pythonModuleNames = pythonApplicationModuleNames ++ pythonLibraryNames;
 
-  # Keep the new modules and any compatibility aliases in one Python
-  # interpreter, so all transitive Python dependencies use the same scope.
+  # Keep the new modules in one Python interpreter so they share a single scope.
   customPython = pkgs.python3.override {
     packageOverrides = final: _prev:
       lib.genAttrs pythonModuleNames (callByNameWithSource final.callPackage)
       // lib.genAttrs darwinNixpkgsPythonLibraryNames (name:
-        callByName final.callPackage name {nixpkgsPath = pkgs.path;})
-      // lib.mapAttrs (_: target: final.${target}) pythonAliases;
+        callByName final.callPackage name {nixpkgsPath = pkgs.path;});
   };
   pythonPackages = customPython.pkgs;
 
