@@ -47,6 +47,7 @@
     libraries = [
       # keep-sorted start
       "flask-executor"
+      "geojson-pydantic"
       "pygeofilter"
       "pygeoif"
       "pypac"

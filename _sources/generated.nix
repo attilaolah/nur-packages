@@ -121,6 +121,17 @@
       sha256 = "sha256-BLBl4GtQVBcM7JOy0MKMn2ukFHWBORgpCAgrxD/Igxo=";
     };
   };
+  geojson-pydantic = {
+    pname = "geojson-pydantic";
+    version = "2.1.1";
+    src = fetchFromGitHub {
+      owner = "developmentseed";
+      repo = "geojson-pydantic";
+      rev = "2.1.1";
+      fetchSubmodules = false;
+      sha256 = "sha256-XIhlZhHcBSIPGd+fFCA3CDnEoqoYvbEVmb+VFG22m5Q=";
+    };
+  };
   gnfinder = {
     pname = "gnfinder";
     version = "v1.5.0";
