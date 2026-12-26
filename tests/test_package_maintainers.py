@@ -70,7 +70,7 @@ def test_package_maintainers() -> None:
       let
         root = {json.dumps(str(ROOT))};
         flake = builtins.getFlake root;
-        systems = builtins.attrNames flake.packages;
+        systems = builtins.attrNames flake.devShells;
         names = builtins.fromJSON {json.dumps(json.dumps(list(names)))};
         inspectSystem = system:
           let
