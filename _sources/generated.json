@@ -416,11 +416,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-IfNnxJWjumoyzQfOnemKK7S49nZZwNlH3qkoZkEMHbM=",
+            "sha256": "sha256-0HsEEGyJZD1/NUFa9mkQgBdxN1OwecQjx/yyhk4EugY=",
             "type": "url",
-            "url": "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-1.18.1.2664.jar"
+            "url": "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-1.35.0.6306.jar"
         },
-        "version": "1.18.1.2664"
+        "version": "1.35.0.6306"
     },
     "teamcity-mcp": {
         "cargoLock": null,
