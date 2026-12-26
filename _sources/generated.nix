@@ -39,6 +39,28 @@
       sha256 = "sha256-TKCnNsVWPDrjoOmgDilZk/feov6FpGCLLdPoTSs0qp0=";
     };
   };
+  casdoor = {
+    pname = "casdoor";
+    version = "v4.38.0";
+    src = fetchFromGitHub {
+      owner = "casdoor";
+      repo = "casdoor";
+      rev = "v4.38.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-phod4mYwWReffRLBZfjYUXgP8D+5eZr50yT85B60CD4=";
+    };
+  };
+  casdoor-cli = {
+    pname = "casdoor-cli";
+    version = "v1.1.0";
+    src = fetchFromGitHub {
+      owner = "casdoor";
+      repo = "casdoor-cli";
+      rev = "v1.1.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-73vA2bGbnk6FPZWUzgT2IroXfwTvv49MLvLzvkbCriI=";
+    };
+  };
   catppuccin-atuin = {
     pname = "catppuccin-atuin";
     version = "abfab12de743aa73cf20ac3fa61e450c4d96380c";

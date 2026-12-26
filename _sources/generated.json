@@ -62,6 +62,48 @@
         },
         "version": "v2.2.13"
     },
+    "casdoor": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "casdoor",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "casdoor",
+            "repo": "casdoor",
+            "rev": "v4.38.0",
+            "sha256": "sha256-phod4mYwWReffRLBZfjYUXgP8D+5eZr50yT85B60CD4=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v4.38.0"
+    },
+    "casdoor-cli": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "casdoor-cli",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "casdoor",
+            "repo": "casdoor-cli",
+            "rev": "v1.1.0",
+            "sha256": "sha256-73vA2bGbnk6FPZWUzgT2IroXfwTvv49MLvLzvkbCriI=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v1.1.0"
+    },
     "catppuccin-atuin": {
         "cargoLock": null,
         "date": "2025-04-22",

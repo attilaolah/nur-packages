@@ -7,6 +7,8 @@
     "agent-deck"
     "bitbucket-mcp"
     "bosun"
+    "casdoor"
+    "casdoor-cli"
     "catppuccin-atuin"
     "catppuccin-foot"
     "catppuccin-fzf"

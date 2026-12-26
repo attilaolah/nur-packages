@@ -13,6 +13,16 @@ src.github_tag = "yetidevworks/bosun"
 src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
 fetch.github = "yetidevworks/bosun"
 
+[casdoor]
+src.github_tag = "casdoor/casdoor"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "casdoor/casdoor"
+
+[casdoor-cli]
+src.github_tag = "casdoor/casdoor-cli"
+src.include_regex = 'v[0-9]+\.[0-9]+\.[0-9]+'
+fetch.github = "casdoor/casdoor-cli"
+
 [catppuccin-atuin]
 src.git = "https://github.com/catppuccin/atuin"
 fetch.github = "catppuccin/atuin"
