@@ -31,6 +31,7 @@
     applicationModules = [
       # keep-sorted start
       "geopic-tag-reader"
+      "geovisio"
       # keep-sorted end
     ];
     libraries = [
