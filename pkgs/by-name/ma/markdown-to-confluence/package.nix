@@ -5,7 +5,6 @@
   lib,
   lxml,
   markdown,
-  orjson,
   pathspec,
   pymdown-extensions,
   pytestCheckHook,
@@ -27,7 +26,6 @@ buildPythonPackage {
     cattrs
     lxml
     markdown
-    orjson
     pathspec
     pymdown-extensions
     pyyaml
@@ -36,15 +34,18 @@ buildPythonPackage {
   ];
 
   pythonRelaxDeps = [
-    "cattrs" # https://github.com/NixOS/nixpkgs/pull/571488
+    "lxml" # nixpkgs has 6.1.3; upstream requires >=6.2
     "pymdown-extensions" # https://github.com/NixOS/nixpkgs/pull/571450
   ];
 
   nativeCheckInputs = [pytestCheckHook versionCheckHook];
 
-  disabledTestPaths = [
-    # Requires credentials and a live Confluence instance.
-    "integration_tests"
+  # Integration tests require credentials and a live Confluence instance.
+  enabledTestPaths = ["tests"];
+
+  disabledTests = [
+    # Timing-sensitive benchmark test.
+    "test_many_paragraphs_processing_time"
   ];
 
   pythonImportsCheck = ["md2conf"];
