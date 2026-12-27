@@ -22,15 +22,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst"
+        "lastModified": 1798369257,
+        "narHash": "sha256-4hYpwUM/nWIXAbHID0HAX7NappBXiNIIKMu54l8dTcc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "cba71570f78e684beb5e9a99cb5a51814756a497",
+        "type": "github"
       },
       "original": {
         "id": "nixpkgs",
-        "ref": "nixos-unstable",
+        "ref": "master",
         "type": "indirect"
       }
     },
