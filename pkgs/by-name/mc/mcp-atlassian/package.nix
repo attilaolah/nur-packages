@@ -33,15 +33,13 @@
       // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
         # Work around upstream nixpkgs test failures on Darwin.
         anthropic = disableTestsIfVersion prev.anthropic "2.10.0" [
-          # https://github.com/NixOS/nixpkgs/pull/607791
+          # https://github.com/NixOS/nixpkgs/pull/607860 (merged: master)
           # Connecting to a bound non-listening loopback socket times out on Darwin.
           "test_aiohttp_refused_connection_is_not_a_timeout"
         ];
         fakeredis = disableTestsIfVersion prev.fakeredis "2.41.0" [
           # https://github.com/NixOS/nixpkgs/issues/607050
-          # https://github.com/NixOS/nixpkgs/pull/607794
-          # Timing-sensitive expiry test on loaded Darwin builders.
-          "test_hash_fields_expire_in_order_and_once"
+          # https://github.com/NixOS/nixpkgs/pull/607826 (merged: master)
           # Floating-point rounding mismatch with valkey 9.2 on aarch64-darwin.
           "test_increx_byfloat_bounds[Strict"
         ];
