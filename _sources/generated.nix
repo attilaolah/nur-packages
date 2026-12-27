@@ -76,15 +76,15 @@
   };
   catppuccin-fzf = {
     pname = "catppuccin-fzf";
-    version = "7c2e05606f2e75840b1ba367b1f997cd919809b3";
+    version = "7508f8141286fb95249100a2b5325960320dcf32";
     src = fetchFromGitHub {
       owner = "catppuccin";
       repo = "fzf";
-      rev = "7c2e05606f2e75840b1ba367b1f997cd919809b3";
+      rev = "7508f8141286fb95249100a2b5325960320dcf32";
       fetchSubmodules = false;
-      sha256 = "sha256-fs3bOs1vfrtuono0yg1xjTSpzoS5m8ZRMD+CjAp+sDU=";
+      sha256 = "sha256-A6X0TyzET1HbcCv4tlUvhMr6IguRYA9GYqWDKY7XeMg=";
     };
-    date = "2025-08-30";
+    date = "2026-06-28";
   };
   coderabbit-aarch64-darwin = {
     pname = "coderabbit-aarch64-darwin";
