@@ -244,10 +244,10 @@
   };
   types-pexpect = {
     pname = "types-pexpect";
-    version = "4.9.0.20261205";
+    version = "4.9.0.20261226";
     src = fetchurl {
-      url = "https://pypi.org/packages/source/t/types_pexpect/types_pexpect-4.9.0.20261205.tar.gz";
-      sha256 = "sha256-LQp8SJ2RwiTezZhM73ZlK1mGcJQ+MJiTeN10aAvRmzc=";
+      url = "https://pypi.org/packages/source/t/types_pexpect/types_pexpect-4.9.0.20261226.tar.gz";
+      sha256 = "sha256-sO+al2L3Ewl6MqmTi63JBjWzLDlRxL1vObP5xyzMP7U=";
     };
   };
 }
