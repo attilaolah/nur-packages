@@ -64,15 +64,15 @@
   };
   catppuccin-foot = {
     pname = "catppuccin-foot";
-    version = "8d263e0e6b58a6b9ea507f71e4dbf6870aaf8507";
+    version = "99384a83ee9246cd0a38aeee07d8300367724602";
     src = fetchFromGitHub {
       owner = "catppuccin";
       repo = "foot";
-      rev = "8d263e0e6b58a6b9ea507f71e4dbf6870aaf8507";
+      rev = "99384a83ee9246cd0a38aeee07d8300367724602";
       fetchSubmodules = false;
-      sha256 = "sha256-bpGVDESE6Pr7kaFgfAWJ/5KC9mRPlv2ciYwRr6jcIKs=";
+      sha256 = "sha256-lFa5EpoLkrZcC80YDHyVOTnwYOCNybznlD80NkgVLYs=";
     };
-    date = "2025-07-20";
+    date = "2026-04-25";
   };
   catppuccin-fzf = {
     pname = "catppuccin-fzf";
