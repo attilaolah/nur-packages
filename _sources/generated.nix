@@ -225,10 +225,10 @@
   };
   sonarqube-mcp-server = {
     pname = "sonarqube-mcp-server";
-    version = "1.18.1.2664";
+    version = "1.35.0.6306";
     src = fetchurl {
-      url = "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-1.18.1.2664.jar";
-      sha256 = "sha256-IfNnxJWjumoyzQfOnemKK7S49nZZwNlH3qkoZkEMHbM=";
+      url = "https://binaries.sonarsource.com/Distribution/sonarqube-mcp-server/sonarqube-mcp-server-1.35.0.6306.jar";
+      sha256 = "sha256-0HsEEGyJZD1/NUFa9mkQgBdxN1OwecQjx/yyhk4EugY=";
     };
   };
   teamcity-mcp = {
