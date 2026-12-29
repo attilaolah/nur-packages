@@ -181,13 +181,13 @@
   };
   mcp-atlassian = {
     pname = "mcp-atlassian";
-    version = "v0.24.11";
+    version = "v0.25.2";
     src = fetchFromGitHub {
       owner = "sooperset";
       repo = "mcp-atlassian";
-      rev = "v0.24.11";
+      rev = "v0.25.2";
       fetchSubmodules = false;
-      sha256 = "sha256-oNlLbq6GxqZoOKswNB5FXJPmSwTH9wbIS8D2fnp5AME=";
+      sha256 = "sha256-fhLcIQlX762h15gEUJPVtEeFRiLaqu15vIlHx7YoWNM=";
     };
   };
   opencode-model-router = {

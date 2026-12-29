@@ -337,12 +337,12 @@
             "name": null,
             "owner": "sooperset",
             "repo": "mcp-atlassian",
-            "rev": "v0.24.11",
-            "sha256": "sha256-oNlLbq6GxqZoOKswNB5FXJPmSwTH9wbIS8D2fnp5AME=",
+            "rev": "v0.25.2",
+            "sha256": "sha256-fhLcIQlX762h15gEUJPVtEeFRiLaqu15vIlHx7YoWNM=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.24.11"
+        "version": "v0.25.2"
     },
     "opencode-model-router": {
         "cargoLock": null,

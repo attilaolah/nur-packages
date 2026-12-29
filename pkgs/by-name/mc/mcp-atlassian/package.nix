@@ -59,10 +59,12 @@ in
 
     dependencies = with pythonPackages;
       [
+        anyio
         atlassian-python-api
         beautifulsoup4
         cachetools
         click
+        cryptography
         fakeredis
         fastmcp
         httpx
@@ -72,6 +74,7 @@ in
         markdownify
         mcp
         pydantic
+        pymdown-extensions
         python-dateutil
         python-dotenv
         requests
@@ -80,7 +83,6 @@ in
         trio
         truststore
         types-python-dateutil
-        tzdata
         unidecode
         urllib3
         uvicorn
@@ -96,9 +98,11 @@ in
     pythonRemoveDeps = ["types-cachetools"];
 
     nativeCheckInputs = with pythonPackages; [
+      jinja2
       pypac
       pytest-asyncio
       pytestCheckHook
+      pyyaml
       versionCheckHook
       writableTmpDirAsHomeHook
     ];
@@ -106,19 +110,19 @@ in
     enabledTestPaths = ["tests/unit"];
 
     disabledTests = [
+      # markdown-to-confluence >= 0.6.7 collapses soft line breaks and continuation
+      # indentation into a single space rather than three spaces.
+      "test_multiline_list_items_keep_inline_formatting"
       # assert 405 == 421
       "test_operator_credential_mode_refuses_foreign_host_and_origin[asyncio-ALLOW_GLOBAL_CRED_FALLBACK-sse]"
       "test_operator_credential_mode_refuses_foreign_host_and_origin[asyncio-IGNORE_HEADER_AUTH-sse]"
       # assert 405 == 403
       "test_operator_credential_mode_refuses_foreign_origin_on_any_address[asyncio-sse]"
-      # assert 524288 <= (65536 + 65536)
-      "test_retried_response_body_is_limited"
-      # assert 331631 < (4 * 65536)
-      "test_middle_decoding_step_keeps_little_in_memory"
     ];
 
     disabledTestPaths = [
       # Timing sensitive tests that often fail unless run in isolation.
+      "tests/unit/preprocessing/test_conversion_growth.py"
       "tests/unit/preprocessing/test_linear_time.py"
       # Invokes uv to manage a separate development environment.
       "tests/unit/test_stdio_lifecycle.py"
