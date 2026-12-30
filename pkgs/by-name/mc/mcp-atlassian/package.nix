@@ -21,29 +21,15 @@
   # Pin mcp to v1 within mcp-atlassian's Python scope so fastmcp and other
   # transitive dependencies stay consistent without overriding the shared scope.
   pythonPackages = python3Packages.overrideScope (
-    final: prev:
-      {
-        mcp = final.mcp_1;
-        fastmcp = disableTestsIfVersion prev.fastmcp "3.4.7" [
-          # https://github.com/NixOS/nixpkgs/issues/607352
-          # mcp 1.30 adds an optional issuer field to OAuthClientInformationFull.
-          "test_storage_data_structure"
-        ];
-      }
-      // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-        # Work around upstream nixpkgs test failures on Darwin.
-        anthropic = disableTestsIfVersion prev.anthropic "2.10.0" [
-          # https://github.com/NixOS/nixpkgs/pull/607860 (merged: master)
-          # Connecting to a bound non-listening loopback socket times out on Darwin.
-          "test_aiohttp_refused_connection_is_not_a_timeout"
-        ];
-        fakeredis = disableTestsIfVersion prev.fakeredis "2.41.0" [
-          # https://github.com/NixOS/nixpkgs/issues/607050
-          # https://github.com/NixOS/nixpkgs/pull/607826 (merged: master)
-          # Floating-point rounding mismatch with valkey 9.2 on aarch64-darwin.
-          "test_increx_byfloat_bounds[Strict"
-        ];
-      }
+    final: prev: {
+      mcp = final.mcp_1;
+      # https://github.com/NixOS/nixpkgs/issues/607352
+      # mcp 1.30 adds an optional issuer field to OAuthClientInformationFull.
+      # TODO: remove when it hits nixos-unstable: https://nixpk.gs/pr-tracker.html?pr=609134
+      fastmcp = disableTestsIfVersion prev.fastmcp "3.4.7" [
+        "test_storage_data_structure"
+      ];
+    }
   );
 in
   pythonPackages.buildPythonApplication {
