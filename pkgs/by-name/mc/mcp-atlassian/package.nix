@@ -3,32 +3,14 @@
   lib,
   python3Packages,
   source,
-  stdenv,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }: let
-  disableTestsIfVersion = pkg: version: tests: let
-    existing = pkg.disabledTests or [];
-    missing = builtins.filter (test: !builtins.elem test existing) tests;
-  in
-    if lib.getVersion pkg == version && missing != []
-    then
-      pkg.overridePythonAttrs (old: {
-        disabledTests = (old.disabledTests or []) ++ missing;
-      })
-    else pkg;
-
   # Pin mcp to v1 within mcp-atlassian's Python scope so fastmcp and other
   # transitive dependencies stay consistent without overriding the shared scope.
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
       mcp = final.mcp_1;
-      # https://github.com/NixOS/nixpkgs/issues/607352
-      # mcp 1.30 adds an optional issuer field to OAuthClientInformationFull.
-      # TODO: remove when it hits nixos-unstable: https://nixpk.gs/pr-tracker.html?pr=609134
-      fastmcp = disableTestsIfVersion prev.fastmcp "3.4.7" [
-        "test_storage_data_structure"
-      ];
     }
   );
 in
