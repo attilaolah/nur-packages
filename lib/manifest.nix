@@ -37,6 +37,7 @@
     applications = [
       # keep-sorted start
       "mcp-atlassian"
+      "sgblur"
       # keep-sorted end
     ];
     darwinNixpkgsLibraries = [
@@ -48,6 +49,7 @@
       # keep-sorted start
       "pypac"
       "types-pexpect"
+      "ultralytics-platform"
       # keep-sorted end
     ];
   };
@@ -62,6 +64,8 @@
     python.libraries = [
       # keep-sorted start
       "qrcode" # PR #6789
+      "ultralytics"
+      "ultralytics-thop"
       # keep-sorted end
     ];
   };

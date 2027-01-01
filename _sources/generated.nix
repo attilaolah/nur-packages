@@ -223,6 +223,20 @@
       sha256 = "sha256-dOudAY0Pe1QweSansQgRAUEcTDXAg32NPW0q+MVWQiI=";
     };
   };
+  sgblur = {
+    pname = "sgblur";
+    version = "483f269fd4be5eac9440cca58d081af6913fa525";
+    src = fetchgit {
+      url = "https://gitlab.com/panoramax/server/sgblur";
+      rev = "483f269fd4be5eac9440cca58d081af6913fa525";
+      fetchSubmodules = false;
+      deepClone = false;
+      leaveDotGit = false;
+      sparseCheckout = [ ];
+      sha256 = "sha256-DARcZR1zAM5hCrYPcAJev8BE8lBsDqIs1ryLY6Yd/hU=";
+    };
+    date = "2026-12-28";
+  };
   sonarqube-mcp-server = {
     pname = "sonarqube-mcp-server";
     version = "1.35.0.6306";
@@ -248,6 +262,39 @@
     src = fetchurl {
       url = "https://pypi.org/packages/source/t/types_pexpect/types_pexpect-4.9.0.20261226.tar.gz";
       sha256 = "sha256-sO+al2L3Ewl6MqmTi63JBjWzLDlRxL1vObP5xyzMP7U=";
+    };
+  };
+  ultralytics = {
+    pname = "ultralytics";
+    version = "v8.4.271";
+    src = fetchFromGitHub {
+      owner = "ultralytics";
+      repo = "ultralytics";
+      rev = "v8.4.271";
+      fetchSubmodules = false;
+      sha256 = "sha256-UonRFfaaGqu9kOwJO7VvvKQvdR2/ec2iOAnP0PIODoI=";
+    };
+  };
+  ultralytics-platform = {
+    pname = "ultralytics-platform";
+    version = "v0.2.28";
+    src = fetchFromGitHub {
+      owner = "ultralytics";
+      repo = "sdk";
+      rev = "v0.2.28";
+      fetchSubmodules = false;
+      sha256 = "sha256-gMvq8RQMCvPw7LP7M9/+8Q3cxt/AWsD9gmwIiPw/vcs=";
+    };
+  };
+  ultralytics-thop = {
+    pname = "ultralytics-thop";
+    version = "v2.2.7";
+    src = fetchFromGitHub {
+      owner = "ultralytics";
+      repo = "thop";
+      rev = "v2.2.7";
+      fetchSubmodules = false;
+      sha256 = "sha256-7zJHprqARG9hV+V+i1bkVxGvh7U7sKLgCcdLQoAzWRE=";
     };
   };
 }

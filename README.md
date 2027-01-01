@@ -26,6 +26,10 @@
 | `python3Packages.pypac` | [carsonyl/pypac](https://github.com/carsonyl/pypac/releases) | [python:pypac](https://repology.org/project/python:pypac) | [#567590](https://github.com/NixOS/nixpkgs/pull/567590) |
 | `python3Packages.qrcode` | [lincolnloop/python-qrcode](https://github.com/lincolnloop/python-qrcode/releases) | [python:qrcode](https://repology.org/project/python:qrcode) | [#6789](https://github.com/NixOS/nixpkgs/pull/6789) |
 | `python3Packages.types-pexpect` | [types-pexpect (PyPI)](https://pypi.org/project/types-pexpect/) | | |
+| `python3Packages.ultralytics` | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/releases) | [python:ultralytics](https://repology.org/project/python:ultralytics) | |
+| `python3Packages.ultralytics-platform` | [ultralytics/sdk](https://github.com/ultralytics/sdk/releases) | | |
+| `python3Packages.ultralytics-thop` | [ultralytics/thop](https://github.com/ultralytics/thop/releases) | [python:ultralytics-thop](https://repology.org/project/python:ultralytics-thop) | |
+| `sgblur` | [panoramax/server/sgblur (commits)](https://gitlab.com/panoramax/server/sgblur/-/commits/master) | | |
 | `sonarqube-mcp-server` | [SonarSource/sonarqube-mcp-server](https://github.com/SonarSource/sonarqube-mcp-server/releases) | | |
 | `teamcity-mcp` | [Daghis/teamcity-mcp](https://github.com/Daghis/teamcity-mcp/releases) | | |
 
