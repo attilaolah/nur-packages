@@ -46,12 +46,11 @@ buildPythonPackage {
     xmltodict
   ];
 
+  # nixpkgs versions differ from upstream's pins, including the write-exif extra.
   pythonRelaxDeps = [
     "pyexiv2"
-    "pytz"
+    "python-dateutil"
     "timezonefinder"
-    "xmltodict"
-    "types-pytz"
   ];
 
   nativeCheckInputs = [

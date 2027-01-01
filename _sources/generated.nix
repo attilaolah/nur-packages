@@ -145,10 +145,10 @@
   };
   geopic-tag-reader = {
     pname = "geopic-tag-reader";
-    version = "1.10.1";
+    version = "1.11.1";
     src = fetchurl {
-      url = "https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/1.10.1/geo-picture-tag-reader-1.10.1.tar.gz";
-      sha256 = "sha256-LiqGsN/DsRfiosHWeXOsDR8CK1tIiZJDdLEXdqTF6Do=";
+      url = "https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/1.11.1/geo-picture-tag-reader-1.11.1.tar.gz";
+      sha256 = "sha256-92Vvj0QqOQHdP6J8cFsj3Znk9D2udfHNPaDgaWE3KQ0=";
     };
   };
   geovisio = {
