@@ -34,6 +34,7 @@
   sentry-sdk,
   source,
   tzdata,
+  writableTmpDirAsHomeHook,
   yoyo-migrations,
 }:
 buildPythonPackage {
@@ -80,10 +81,12 @@ buildPythonPackage {
     yoyo-migrations
   ];
 
-  nativeCheckInputs = [pytestCheckHook];
+  nativeCheckInputs = [
+    pytestCheckHook
+    writableTmpDirAsHomeHook
+  ];
   checkInputs = [pytest];
   pytestFlags = ["geovisio/web/params.py"];
-  preCheck = ''export HOME="$TMPDIR"'';
 
   postPatch = ''
     substituteInPlace pyproject.toml \
