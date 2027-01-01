@@ -134,13 +134,13 @@
   };
   geojson-pydantic = {
     pname = "geojson-pydantic";
-    version = "2.1.1";
+    version = "2.2.0";
     src = fetchFromGitHub {
       owner = "developmentseed";
       repo = "geojson-pydantic";
-      rev = "2.1.1";
+      rev = "2.2.0";
       fetchSubmodules = false;
-      sha256 = "sha256-XIhlZhHcBSIPGd+fFCA3CDnEoqoYvbEVmb+VFG22m5Q=";
+      sha256 = "sha256-XNSD54gNOVY7aXuw1cO0FGG3zTtecgZaWxC9KndyV9k=";
     };
   };
   geopic-tag-reader = {

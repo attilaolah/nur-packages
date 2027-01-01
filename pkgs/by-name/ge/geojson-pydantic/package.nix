@@ -3,6 +3,8 @@
   hatchling,
   lib,
   pydantic,
+  pytestCheckHook,
+  shapely,
   source,
 }:
 buildPythonPackage {
@@ -13,6 +15,11 @@ buildPythonPackage {
   build-system = [hatchling];
 
   dependencies = [pydantic];
+
+  nativeCheckInputs = [
+    pytestCheckHook
+    shapely
+  ];
 
   pythonImportsCheck = ["geojson_pydantic"];
 

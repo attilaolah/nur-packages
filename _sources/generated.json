@@ -247,12 +247,12 @@
             "name": null,
             "owner": "developmentseed",
             "repo": "geojson-pydantic",
-            "rev": "2.1.1",
-            "sha256": "sha256-XIhlZhHcBSIPGd+fFCA3CDnEoqoYvbEVmb+VFG22m5Q=",
+            "rev": "2.2.0",
+            "sha256": "sha256-XNSD54gNOVY7aXuw1cO0FGG3zTtecgZaWxC9KndyV9k=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "2.1.1"
+        "version": "2.2.0"
     },
     "geopic-tag-reader": {
         "cargoLock": null,
