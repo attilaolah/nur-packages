@@ -9,6 +9,12 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    # python3Packages.fastmcp: disable broken test on darwin
+    nixpkgs-patch-pr-609804 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/1ecfaea2ac08f45409842e0ef978e79943bc255d.patch?full_index=1";
+      flake = false;
+    };
+
     # python3Packages.ultralytics: 8.4.51 -> 8.4.271
     nixpkgs-patch-pr-609992-1 = {
       url = "https://github.com/NixOS/nixpkgs/commit/5d2b7aac54b1fa95f69cf0e4914afbb7496c0cf0.patch?full_index=1";
