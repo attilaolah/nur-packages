@@ -86,7 +86,10 @@ buildPythonPackage {
   preCheck = ''export HOME="$TMPDIR"'';
 
   postPatch = ''
-    substituteInPlace pyproject.toml       --replace-fail '"psycopg-binary ~= 3.3"' '"psycopg ~= 3.3"'       --replace-fail '"opendal_panoramax_fork ~= 0.47.3"' '"opendal ~= 0.47.3"'
+    substituteInPlace pyproject.toml \
+      --replace-fail '"flit_core >=3.2,<4"' '"flit_core >=3.2"' \
+      --replace-fail '"psycopg-binary ~= 3.3"' '"psycopg ~= 3.3"' \
+      --replace-fail '"opendal_panoramax_fork ~= 0.47.3"' '"opendal ~= 0.47.3"'
   '';
 
   postInstall = ''
@@ -99,8 +102,11 @@ buildPythonPackage {
     "flask-compress"
     "gunicorn"
     "joserfc"
+    "opendal"
     "pillow"
+    "pydantic"
     "pydantic-extra-types"
+    "python-dateutil"
     "requests"
     "tzdata"
   ];

@@ -26,6 +26,9 @@ buildPythonPackage {
   nativeBuildInputs = [gettext];
 
   postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"flit_core ~= 3.8,<4"' '"flit_core >= 3.8"'
+
     for po in geopic_tag_reader/translations/*/LC_MESSAGES/*.po; do
       msgfmt "$po" -o "''${po%.po}.mo"
     done
