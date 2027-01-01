@@ -8,6 +8,7 @@
   jpegoptim,
   lib,
   libjpeg_turbo,
+  makeWrapper,
   python3Packages,
   source,
   stdenv,
@@ -53,6 +54,23 @@
       fbida
     ];
 
+  pythonDeps = with pythonPackages; [
+    exifread
+    fastapi
+    gunicorn
+    piexif
+    pillow
+    pydantic
+    pydantic-settings
+    python-multipart
+    pyturbojpeg
+    requests
+    torch
+    ultralytics
+    urllib3
+    uvicorn-worker
+  ];
+
   ultralyticsFloor = {
     ultralytics = "8.4.271";
     ultralytics-platform = "0.2.28";
@@ -95,21 +113,9 @@ in
         ./resolve-bundled-assets.patch
       ];
 
-      dependencies = with pythonPackages; [
-        exifread
-        fastapi
-        piexif
-        pillow
-        pydantic
-        pydantic-settings
-        python-multipart
-        pyturbojpeg
-        requests
-        torch
-        ultralytics
-        urllib3
-        uvicorn
-      ];
+      nativeBuildInputs = [makeWrapper];
+
+      dependencies = pythonDeps;
 
       nativeCheckInputs = with pythonPackages; [
         httpx
@@ -132,41 +138,26 @@ in
         mkdir -p "$out/share/sgblur" "$out/bin"
         cp -r src models demo.html "$out/share/sgblur/"
 
-        cat > "$out/bin/sgblur-blur" <<'EOF'
-        #!${pythonPackages.python.interpreter}
-        import sys
-        import uvicorn
+        makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-blur" \
+          --add-flags "-k" \
+          --add-flags "uvicorn_worker.UvicornWorker" \
+          --append-flags "src.blur.blur_api:app" \
+          --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
+          --prefix PATH : "${lib.makeBinPath runtimePath}"
 
-        sys.argv[1:1] = ["src.blur.blur_api:app"]
-        sys.exit(uvicorn.main())
-        EOF
-        chmod +x "$out/bin/sgblur-blur"
-
-        cat > "$out/bin/sgblur-detect" <<'EOF'
-        #!${pythonPackages.python.interpreter}
-        import sys
-        import uvicorn
-
-        sys.argv[1:1] = ["src.detect.detect_api:app"]
-        sys.exit(uvicorn.main())
-        EOF
-        chmod +x "$out/bin/sgblur-detect"
+        makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-detect" \
+          --add-flags "-k" \
+          --add-flags "uvicorn_worker.UvicornWorker" \
+          --append-flags "src.detect.detect_api:app" \
+          --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
+          --prefix PATH : "${lib.makeBinPath runtimePath}"
 
         ln -s sgblur-blur "$out/bin/sgblur"
 
         runHook postInstall
       '';
 
-      makeWrapperArgs = [
-        "--prefix"
-        "PYTHONPATH"
-        ":"
-        "${placeholder "out"}/share/sgblur"
-        "--prefix"
-        "PATH"
-        ":"
-        (lib.makeBinPath runtimePath)
-      ];
+      dontWrapPythonPrograms = true;
 
       passthru = {
         inherit cudaSupport;
