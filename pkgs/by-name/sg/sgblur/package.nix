@@ -1,9 +1,4 @@
 {
-  config,
-  cudaCapabilities ? null,
-  cudaForwardCompat ? null,
-  cudaPackages,
-  cudaSupport ? config.cudaSupport,
   fbida,
   jpegoptim,
   lib,
@@ -13,38 +8,6 @@
   source,
   stdenv,
 }: let
-  customCudaPackages = cudaCapabilities != null || cudaForwardCompat != null;
-  effectiveCudaPackages =
-    if customCudaPackages
-    then
-      cudaPackages.override {
-        config =
-          config
-          // lib.optionalAttrs (cudaCapabilities != null) {inherit cudaCapabilities;}
-          // lib.optionalAttrs (cudaForwardCompat != null) {inherit cudaForwardCompat;};
-      }
-    else cudaPackages;
-
-  # Only inspect cudaPackages when CUDA is enabled so Darwin and unfree-disabled
-  # CPU evaluations do not force CUDA derivations.
-  overrideCudaPackages =
-    cudaSupport
-    && (
-      customCudaPackages
-      || (python3Packages.torch.cudaSupport && cudaPackages != python3Packages.torch.cudaPackages)
-    );
-
-  pythonPackages =
-    if cudaSupport != python3Packages.torch.cudaSupport || overrideCudaPackages
-    then
-      python3Packages.overrideScope (_final: prev: {
-        torch = prev.torch.override (
-          {inherit cudaSupport;}
-          // lib.optionalAttrs cudaSupport {cudaPackages = effectiveCudaPackages;}
-        );
-      })
-    else python3Packages;
-
   runtimePath =
     [
       jpegoptim
@@ -54,7 +17,7 @@
       fbida
     ];
 
-  pythonDeps = with pythonPackages; [
+  pythonDeps = with python3Packages; [
     exifread
     fastapi
     gunicorn
@@ -72,7 +35,7 @@
     uvicorn-worker
   ];
 in
-  pythonPackages.buildPythonApplication {
+  python3Packages.buildPythonApplication {
     pname = "sgblur";
     version = "0-unstable-${source.date}";
     inherit (source) src;
@@ -87,7 +50,7 @@ in
 
     dependencies = pythonDeps;
 
-    nativeCheckInputs = with pythonPackages; [
+    nativeCheckInputs = with python3Packages; [
       httpx
       multipart
       pytestCheckHook
@@ -108,18 +71,18 @@ in
       mkdir -p "$out/share/sgblur" "$out/bin"
       cp -r src models demo.html "$out/share/sgblur/"
 
-      makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-blur" \
+      makeWrapper "${lib.getExe python3Packages.gunicorn}" "$out/bin/sgblur-blur" \
         --add-flags "-k" \
         --add-flags "uvicorn_worker.UvicornWorker" \
         --append-flags "src.blur.blur_api:app" \
-        --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
+        --prefix PYTHONPATH : "$out/share/sgblur:${python3Packages.makePythonPath pythonDeps}" \
         --prefix PATH : "${lib.makeBinPath runtimePath}"
 
-      makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-detect" \
+      makeWrapper "${lib.getExe python3Packages.gunicorn}" "$out/bin/sgblur-detect" \
         --add-flags "-k" \
         --add-flags "uvicorn_worker.UvicornWorker" \
         --append-flags "src.detect.detect_api:app" \
-        --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
+        --prefix PYTHONPATH : "$out/share/sgblur:${python3Packages.makePythonPath pythonDeps}" \
         --prefix PATH : "${lib.makeBinPath runtimePath}"
 
       ln -s sgblur-blur "$out/bin/sgblur"
@@ -130,11 +93,7 @@ in
     dontWrapPythonPrograms = true;
 
     passthru = {
-      inherit cudaSupport;
-      cudaCapabilities =
-        if cudaSupport
-        then pythonPackages.torch.cudaCapabilities
-        else [];
+      inherit (python3Packages.torch) cudaSupport cudaCapabilities;
     };
 
     meta = {
@@ -143,7 +102,7 @@ in
       license = lib.licenses.mit;
       mainProgram = "sgblur";
       maintainers = with lib.maintainers; [attila];
-      platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport) darwin;
+      platforms = with lib.platforms; linux ++ lib.optionals (!python3Packages.torch.cudaSupport) darwin;
       sourceProvenance = [lib.sourceTypes.fromSource];
     };
   }
