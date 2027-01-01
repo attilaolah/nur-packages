@@ -10,7 +10,6 @@
     };
 
     # python3Packages.ultralytics: 8.4.51 -> 8.4.271
-    # https://github.com/NixOS/nixpkgs/pull/609992
     nixpkgs-patch-pr-609992-1 = {
       url = "https://github.com/NixOS/nixpkgs/commit/5d2b7aac54b1fa95f69cf0e4914afbb7496c0cf0.patch?full_index=1";
       flake = false;

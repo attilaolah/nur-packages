@@ -1,26 +1,62 @@
 {
+  buildPythonPackage,
+  exifread,
+  fastapi,
   fbida,
+  httpx,
   jpegoptim,
   lib,
   libjpeg_turbo,
-  makeWrapper,
-  python3Packages,
+  multipart,
+  piexif,
+  pillow,
+  pydantic,
+  pydantic-settings,
+  pytestCheckHook,
+  python,
+  python-multipart,
+  pyturbojpeg,
+  replaceVars,
+  requests,
+  requests-mock,
   source,
   stdenv,
-}: let
-  runtimePath =
-    [
-      jpegoptim
-      (lib.getBin libjpeg_turbo)
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [
-      fbida
-    ];
+  torch,
+  ultralytics,
+  urllib3,
+}:
+buildPythonPackage {
+  pname = "sgblur";
+  version = "0-unstable-${source.date}";
+  inherit (source) src;
+  pyproject = false;
 
-  pythonDeps = with python3Packages; [
+  patches = [
+    ./cpu-only-pytorch-cuda-probe.patch
+    ./resolve-bundled-assets.patch
+    ./sgblur-package-namespace.patch
+    (replaceVars ./use-store-jpeg-tools.patch {
+      cjpeg = lib.getExe' libjpeg_turbo "cjpeg";
+      djpeg = lib.getExe' libjpeg_turbo "djpeg";
+      exiftran =
+        if stdenv.hostPlatform.isLinux
+        then lib.getExe' fbida "exiftran"
+        else "exiftran";
+      jpegoptim = lib.getExe jpegoptim;
+      jpegtran = lib.getExe' libjpeg_turbo "jpegtran";
+      rdjpgcom = lib.getExe' libjpeg_turbo "rdjpgcom";
+    })
+  ];
+
+  postPatch = ''
+    mv src sgblur
+    touch sgblur/__init__.py sgblur/detect/__init__.py
+    mv models demo.html sgblur/
+  '';
+
+  dependencies = [
     exifread
     fastapi
-    gunicorn
     piexif
     pillow
     pydantic
@@ -32,77 +68,45 @@
     # Requires ultralytics >= 8.4.260 (https://github.com/NixOS/nixpkgs/pull/609992).
     ultralytics
     urllib3
-    uvicorn-worker
   ];
-in
-  python3Packages.buildPythonApplication {
-    pname = "sgblur";
-    version = "0-unstable-${source.date}";
-    inherit (source) src;
-    pyproject = false;
 
-    patches = [
-      ./cpu-only-pytorch-cuda-probe.patch
-      ./resolve-bundled-assets.patch
-    ];
+  installPhase = ''
+    runHook preInstall
 
-    nativeBuildInputs = [makeWrapper];
+    mkdir -p "$out/${python.sitePackages}"
+    cp -r sgblur "$out/${python.sitePackages}/"
 
-    dependencies = pythonDeps;
+    runHook postInstall
+  '';
 
-    nativeCheckInputs = with python3Packages; [
-      httpx
-      multipart
-      pytestCheckHook
-      requests-mock
-    ];
+  nativeCheckInputs = [
+    httpx
+    multipart
+    pytestCheckHook
+    requests-mock
+  ];
 
-    preCheck = ''
-      mkdir -p "$TMPDIR/matplotlib" "$TMPDIR/ultralytics"
-      export HOME="$TMPDIR"
-      export MPLCONFIGDIR="$TMPDIR/matplotlib"
-      export YOLO_CONFIG_DIR="$TMPDIR/ultralytics"
-      export PATH="${lib.makeBinPath runtimePath}:$PATH"
-    '';
+  preCheck = ''
+    # Ensure pytest imports the installed module rather than the source tree.
+    rm -rf sgblur
+    mkdir -p "$TMPDIR/matplotlib" "$TMPDIR/ultralytics"
+    export HOME="$TMPDIR"
+    export MPLCONFIGDIR="$TMPDIR/matplotlib"
+    export YOLO_CONFIG_DIR="$TMPDIR/ultralytics"
+  '';
 
-    installPhase = ''
-      runHook preInstall
+  pythonImportsCheck = ["sgblur.blur.blur_api"];
 
-      mkdir -p "$out/share/sgblur" "$out/bin"
-      cp -r src models demo.html "$out/share/sgblur/"
+  passthru = {
+    inherit (torch) cudaSupport cudaCapabilities;
+  };
 
-      makeWrapper "${lib.getExe python3Packages.gunicorn}" "$out/bin/sgblur-blur" \
-        --add-flags "-k" \
-        --add-flags "uvicorn_worker.UvicornWorker" \
-        --append-flags "src.blur.blur_api:app" \
-        --prefix PYTHONPATH : "$out/share/sgblur:${python3Packages.makePythonPath pythonDeps}" \
-        --prefix PATH : "${lib.makeBinPath runtimePath}"
-
-      makeWrapper "${lib.getExe python3Packages.gunicorn}" "$out/bin/sgblur-detect" \
-        --add-flags "-k" \
-        --add-flags "uvicorn_worker.UvicornWorker" \
-        --append-flags "src.detect.detect_api:app" \
-        --prefix PYTHONPATH : "$out/share/sgblur:${python3Packages.makePythonPath pythonDeps}" \
-        --prefix PATH : "${lib.makeBinPath runtimePath}"
-
-      ln -s sgblur-blur "$out/bin/sgblur"
-
-      runHook postInstall
-    '';
-
-    dontWrapPythonPrograms = true;
-
-    passthru = {
-      inherit (python3Packages.torch) cudaSupport cudaCapabilities;
-    };
-
-    meta = {
-      description = "Panoramax Speedy Gonzales blurring and detection API";
-      homepage = "https://gitlab.com/panoramax/server/sgblur";
-      license = lib.licenses.mit;
-      mainProgram = "sgblur";
-      maintainers = with lib.maintainers; [attila];
-      platforms = with lib.platforms; linux ++ lib.optionals (!python3Packages.torch.cudaSupport) darwin;
-      sourceProvenance = [lib.sourceTypes.fromSource];
-    };
-  }
+  meta = {
+    description = "Panoramax Speedy Gonzales blurring and detection API";
+    homepage = "https://gitlab.com/panoramax/server/sgblur";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [attila];
+    platforms = with lib.platforms; linux ++ lib.optionals (!torch.cudaSupport) darwin;
+    sourceProvenance = [lib.sourceTypes.fromSource];
+  };
+}

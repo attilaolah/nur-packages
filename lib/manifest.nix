@@ -37,7 +37,6 @@
     applications = [
       # keep-sorted start
       "mcp-atlassian"
-      "sgblur"
       # keep-sorted end
     ];
     darwinNixpkgsLibraries = [
@@ -48,6 +47,7 @@
     libraries = [
       # keep-sorted start
       "pypac"
+      "sgblur"
       "types-pexpect"
       # keep-sorted end
     ];
