@@ -14,7 +14,19 @@ in
     pname = "panoramax-website";
     inherit version src;
 
-    patches = [./website-header-offline-tests.patch];
+    patches = [
+      ./website-header-offline-tests.patch
+      ./website-same-origin-api.patch
+    ];
+
+    # Vite embeds these settings in the browser bundle at build time. Override
+    # env via overrideAttrs to use a different API, map style or site metadata.
+    env = {
+      VITE_API_URL = "/";
+      VITE_TITLE = "Panoramax";
+      VITE_META_TITLE = "Panoramax";
+      VITE_META_DESCRIPTION = "Panoramax is a collaborative platform for capturing and sharing street-level imagery.";
+    };
 
     pnpmDeps = fetchPnpmDeps {
       pname = "panoramax-website";
