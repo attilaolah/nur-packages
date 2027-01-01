@@ -475,12 +475,12 @@
             "name": null,
             "owner": "cleder",
             "repo": "pygeoif",
-            "rev": "1.5.1",
-            "sha256": "sha256-gJH82oJ+JXCXTSNhRV3zdESF9YheGX6oLv/8z6pgpGw=",
+            "rev": "1.8.0",
+            "sha256": "sha256-SNuI31nJiXdyeHC7F0SibyFeTMRgo1Sx0sVkfRqUNGQ=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "1.5.1"
+        "version": "1.8.0"
     },
     "pypac": {
         "cargoLock": null,

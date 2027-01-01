@@ -254,13 +254,13 @@
   };
   pygeoif = {
     pname = "pygeoif";
-    version = "1.5.1";
+    version = "1.8.0";
     src = fetchFromGitHub {
       owner = "cleder";
       repo = "pygeoif";
-      rev = "1.5.1";
+      rev = "1.8.0";
       fetchSubmodules = false;
-      sha256 = "sha256-gJH82oJ+JXCXTSNhRV3zdESF9YheGX6oLv/8z6pgpGw=";
+      sha256 = "sha256-SNuI31nJiXdyeHC7F0SibyFeTMRgo1Sx0sVkfRqUNGQ=";
     };
   };
   pypac = {
