@@ -52,106 +52,138 @@
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       fbida
     ];
+
+  ultralyticsFloor = {
+    ultralytics = "8.4.271";
+    ultralytics-platform = "0.2.28";
+    ultralytics-thop = "2.2.7";
+  };
+
+  outdatedUltralytics =
+    lib.filterAttrs (
+      name: minVersion:
+        !(pythonPackages ? ${name})
+        || lib.versionOlder (lib.getVersion pythonPackages.${name}) minVersion
+    )
+    ultralyticsFloor;
+
+  warnOutdatedUltralytics = lib.warnIf (outdatedUltralytics != {}) (
+    "sgblur requires patched nixpkgs (https://github.com/NixOS/nixpkgs/pull/609992); "
+    + "missing or older python3Packages: "
+    + lib.concatStringsSep ", " (
+      lib.mapAttrsToList (
+        name: minVersion: let
+          actual =
+            if pythonPackages ? ${name}
+            then lib.getVersion pythonPackages.${name}
+            else "missing";
+        in "${name} (${actual} < ${minVersion})"
+      )
+      outdatedUltralytics
+    )
+  );
 in
-  pythonPackages.buildPythonApplication {
-    pname = "sgblur";
-    version = "0-unstable-${source.date}";
-    inherit (source) src;
-    pyproject = false;
+  warnOutdatedUltralytics (
+    pythonPackages.buildPythonApplication {
+      pname = "sgblur";
+      version = "0-unstable-${source.date}";
+      inherit (source) src;
+      pyproject = false;
 
-    patches = [
-      ./cpu-only-pytorch-cuda-probe.patch
-      ./resolve-bundled-assets.patch
-    ];
+      patches = [
+        ./cpu-only-pytorch-cuda-probe.patch
+        ./resolve-bundled-assets.patch
+      ];
 
-    dependencies = with pythonPackages; [
-      exifread
-      fastapi
-      piexif
-      pillow
-      pydantic
-      pydantic-settings
-      python-multipart
-      pyturbojpeg
-      requests
-      torch
-      ultralytics
-      urllib3
-      uvicorn
-    ];
+      dependencies = with pythonPackages; [
+        exifread
+        fastapi
+        piexif
+        pillow
+        pydantic
+        pydantic-settings
+        python-multipart
+        pyturbojpeg
+        requests
+        torch
+        ultralytics
+        urllib3
+        uvicorn
+      ];
 
-    nativeCheckInputs = with pythonPackages; [
-      httpx
-      multipart
-      pytestCheckHook
-      requests-mock
-    ];
+      nativeCheckInputs = with pythonPackages; [
+        httpx
+        multipart
+        pytestCheckHook
+        requests-mock
+      ];
 
-    preCheck = ''
-      mkdir -p "$TMPDIR/matplotlib" "$TMPDIR/ultralytics"
-      export HOME="$TMPDIR"
-      export MPLCONFIGDIR="$TMPDIR/matplotlib"
-      export YOLO_CONFIG_DIR="$TMPDIR/ultralytics"
-      export PATH="${lib.makeBinPath runtimePath}:$PATH"
-    '';
+      preCheck = ''
+        mkdir -p "$TMPDIR/matplotlib" "$TMPDIR/ultralytics"
+        export HOME="$TMPDIR"
+        export MPLCONFIGDIR="$TMPDIR/matplotlib"
+        export YOLO_CONFIG_DIR="$TMPDIR/ultralytics"
+        export PATH="${lib.makeBinPath runtimePath}:$PATH"
+      '';
 
-    installPhase = ''
-      runHook preInstall
+      installPhase = ''
+        runHook preInstall
 
-      mkdir -p "$out/share/sgblur" "$out/bin"
-      cp -r src models demo.html "$out/share/sgblur/"
+        mkdir -p "$out/share/sgblur" "$out/bin"
+        cp -r src models demo.html "$out/share/sgblur/"
 
-      cat > "$out/bin/sgblur-blur" <<'EOF'
-      #!${pythonPackages.python.interpreter}
-      import sys
-      import uvicorn
+        cat > "$out/bin/sgblur-blur" <<'EOF'
+        #!${pythonPackages.python.interpreter}
+        import sys
+        import uvicorn
 
-      sys.argv[1:1] = ["src.blur.blur_api:app"]
-      sys.exit(uvicorn.main())
-      EOF
-      chmod +x "$out/bin/sgblur-blur"
+        sys.argv[1:1] = ["src.blur.blur_api:app"]
+        sys.exit(uvicorn.main())
+        EOF
+        chmod +x "$out/bin/sgblur-blur"
 
-      cat > "$out/bin/sgblur-detect" <<'EOF'
-      #!${pythonPackages.python.interpreter}
-      import sys
-      import uvicorn
+        cat > "$out/bin/sgblur-detect" <<'EOF'
+        #!${pythonPackages.python.interpreter}
+        import sys
+        import uvicorn
 
-      sys.argv[1:1] = ["src.detect.detect_api:app"]
-      sys.exit(uvicorn.main())
-      EOF
-      chmod +x "$out/bin/sgblur-detect"
+        sys.argv[1:1] = ["src.detect.detect_api:app"]
+        sys.exit(uvicorn.main())
+        EOF
+        chmod +x "$out/bin/sgblur-detect"
 
-      ln -s sgblur-blur "$out/bin/sgblur"
+        ln -s sgblur-blur "$out/bin/sgblur"
 
-      runHook postInstall
-    '';
+        runHook postInstall
+      '';
 
-    makeWrapperArgs = [
-      "--prefix"
-      "PYTHONPATH"
-      ":"
-      "${placeholder "out"}/share/sgblur"
-      "--prefix"
-      "PATH"
-      ":"
-      (lib.makeBinPath runtimePath)
-    ];
+      makeWrapperArgs = [
+        "--prefix"
+        "PYTHONPATH"
+        ":"
+        "${placeholder "out"}/share/sgblur"
+        "--prefix"
+        "PATH"
+        ":"
+        (lib.makeBinPath runtimePath)
+      ];
 
-    passthru = {
-      inherit cudaSupport;
-      cudaCapabilities =
-        if cudaSupport
-        then pythonPackages.torch.cudaCapabilities
-        else [];
-    };
+      passthru = {
+        inherit cudaSupport;
+        cudaCapabilities =
+          if cudaSupport
+          then pythonPackages.torch.cudaCapabilities
+          else [];
+      };
 
-    meta = {
-      description = "Panoramax Speedy Gonzales blurring and detection API";
-      homepage = "https://gitlab.com/panoramax/server/sgblur";
-      license = lib.licenses.mit;
-      mainProgram = "sgblur";
-      maintainers = with lib.maintainers; [attila];
-      platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport) darwin;
-      sourceProvenance = [lib.sourceTypes.fromSource];
-    };
-  }
+      meta = {
+        description = "Panoramax Speedy Gonzales blurring and detection API";
+        homepage = "https://gitlab.com/panoramax/server/sgblur";
+        license = lib.licenses.mit;
+        mainProgram = "sgblur";
+        maintainers = with lib.maintainers; [attila];
+        platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport) darwin;
+        sourceProvenance = [lib.sourceTypes.fromSource];
+      };
+    }
+  )
