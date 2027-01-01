@@ -21,7 +21,7 @@ in
       inherit version src;
       pnpm = pnpm_10;
       fetcherVersion = 4;
-      hash = "sha256-o8zrWeQLrJtqk8gG8II2FEuuLw+6UMBsKvGtFfkNT5w=";
+      hash = "sha256-PHWnb9ETxi23ixWGb2zAOXUk72rkq5nzTs8kB0JFyWs=";
     };
 
     nativeBuildInputs = [
