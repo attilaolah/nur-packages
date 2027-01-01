@@ -278,11 +278,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-3uhRJ7MgIdATcPZ/Wd97Rhm9OcK6rjuNrzSYRvgWWKA=",
+            "sha256": "sha256-i1PiK+2A8Mx2ASD55xfXKz078CsybTTJIZLScy0/t+A=",
             "type": "url",
-            "url": "https://gitlab.com/panoramax/server/api/-/archive/2.16.0/api-2.16.0.tar.gz"
+            "url": "https://gitlab.com/panoramax/server/api/-/archive/2.17.1/api-2.17.1.tar.gz"
         },
-        "version": "2.16.0"
+        "version": "2.17.1"
     },
     "gnfinder": {
         "cargoLock": null,

@@ -153,10 +153,10 @@
   };
   geovisio = {
     pname = "geovisio";
-    version = "2.16.0";
+    version = "2.17.1";
     src = fetchurl {
-      url = "https://gitlab.com/panoramax/server/api/-/archive/2.16.0/api-2.16.0.tar.gz";
-      sha256 = "sha256-3uhRJ7MgIdATcPZ/Wd97Rhm9OcK6rjuNrzSYRvgWWKA=";
+      url = "https://gitlab.com/panoramax/server/api/-/archive/2.17.1/api-2.17.1.tar.gz";
+      sha256 = "sha256-i1PiK+2A8Mx2ASD55xfXKz078CsybTTJIZLScy0/t+A=";
     };
   };
   gnfinder = {

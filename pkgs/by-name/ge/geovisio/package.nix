@@ -86,32 +86,28 @@ buildPythonPackage {
     writableTmpDirAsHomeHook
   ];
   checkInputs = [pytest];
-  pytestFlags = ["geovisio/web/params.py"];
+  # The upstream integration tests require a PostgreSQL/PostGIS database and
+  # additional external services; exercise the self-contained doctests instead.
+  pytestFlags = [
+    "geovisio/utils/cql2.py"
+    "geovisio/utils/reports.py"
+    "geovisio/web/params.py"
+  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail '"flit_core >=3.2,<4"' '"flit_core >=3.2"' \
-      --replace-fail '"psycopg-binary ~= 3.3"' '"psycopg ~= 3.3"' \
-      --replace-fail '"opendal_panoramax_fork ~= 0.47.3"' '"opendal ~= 0.47.3"'
+      --replace-fail '"psycopg-binary ~= 3.3"' '"psycopg ~= 3.3"'
   '';
 
   postInstall = ''
     install -Dm644 images/* -t "$out/${python.sitePackages}/images"
   '';
 
-  # Nixpkgs provides newer compatible releases of these dependencies.
+  # Nixpkgs provides newer releases than the upstream constraints allow.
   pythonRelaxDeps = [
     "flask-babel"
     "flask-compress"
-    "gunicorn"
-    "joserfc"
-    "opendal"
-    "pillow"
-    "pydantic"
-    "pydantic-extra-types"
     "python-dateutil"
-    "requests"
-    "tzdata"
   ];
 
   pythonImportsCheck = ["geovisio"];
