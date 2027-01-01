@@ -66,115 +66,84 @@
     pyturbojpeg
     requests
     torch
+    # Requires ultralytics >= 8.4.260 (https://github.com/NixOS/nixpkgs/pull/609992).
     ultralytics
     urllib3
     uvicorn-worker
   ];
-
-  ultralyticsFloor = {
-    ultralytics = "8.4.271";
-    ultralytics-platform = "0.2.28";
-    ultralytics-thop = "2.2.7";
-  };
-
-  outdatedUltralytics =
-    lib.filterAttrs (
-      name: minVersion:
-        !(pythonPackages ? ${name})
-        || lib.versionOlder (lib.getVersion pythonPackages.${name}) minVersion
-    )
-    ultralyticsFloor;
-
-  warnOutdatedUltralytics = lib.warnIf (outdatedUltralytics != {}) (
-    "sgblur requires patched nixpkgs (https://github.com/NixOS/nixpkgs/pull/609992); "
-    + "missing or older python3Packages: "
-    + lib.concatStringsSep ", " (
-      lib.mapAttrsToList (
-        name: minVersion: let
-          actual =
-            if pythonPackages ? ${name}
-            then lib.getVersion pythonPackages.${name}
-            else "missing";
-        in "${name} (${actual} < ${minVersion})"
-      )
-      outdatedUltralytics
-    )
-  );
 in
-  warnOutdatedUltralytics (
-    pythonPackages.buildPythonApplication {
-      pname = "sgblur";
-      version = "0-unstable-${source.date}";
-      inherit (source) src;
-      pyproject = false;
+  pythonPackages.buildPythonApplication {
+    pname = "sgblur";
+    version = "0-unstable-${source.date}";
+    inherit (source) src;
+    pyproject = false;
 
-      patches = [
-        ./cpu-only-pytorch-cuda-probe.patch
-        ./resolve-bundled-assets.patch
-      ];
+    patches = [
+      ./cpu-only-pytorch-cuda-probe.patch
+      ./resolve-bundled-assets.patch
+    ];
 
-      nativeBuildInputs = [makeWrapper];
+    nativeBuildInputs = [makeWrapper];
 
-      dependencies = pythonDeps;
+    dependencies = pythonDeps;
 
-      nativeCheckInputs = with pythonPackages; [
-        httpx
-        multipart
-        pytestCheckHook
-        requests-mock
-      ];
+    nativeCheckInputs = with pythonPackages; [
+      httpx
+      multipart
+      pytestCheckHook
+      requests-mock
+    ];
 
-      preCheck = ''
-        mkdir -p "$TMPDIR/matplotlib" "$TMPDIR/ultralytics"
-        export HOME="$TMPDIR"
-        export MPLCONFIGDIR="$TMPDIR/matplotlib"
-        export YOLO_CONFIG_DIR="$TMPDIR/ultralytics"
-        export PATH="${lib.makeBinPath runtimePath}:$PATH"
-      '';
+    preCheck = ''
+      mkdir -p "$TMPDIR/matplotlib" "$TMPDIR/ultralytics"
+      export HOME="$TMPDIR"
+      export MPLCONFIGDIR="$TMPDIR/matplotlib"
+      export YOLO_CONFIG_DIR="$TMPDIR/ultralytics"
+      export PATH="${lib.makeBinPath runtimePath}:$PATH"
+    '';
 
-      installPhase = ''
-        runHook preInstall
+    installPhase = ''
+      runHook preInstall
 
-        mkdir -p "$out/share/sgblur" "$out/bin"
-        cp -r src models demo.html "$out/share/sgblur/"
+      mkdir -p "$out/share/sgblur" "$out/bin"
+      cp -r src models demo.html "$out/share/sgblur/"
 
-        makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-blur" \
-          --add-flags "-k" \
-          --add-flags "uvicorn_worker.UvicornWorker" \
-          --append-flags "src.blur.blur_api:app" \
-          --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
-          --prefix PATH : "${lib.makeBinPath runtimePath}"
+      makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-blur" \
+        --add-flags "-k" \
+        --add-flags "uvicorn_worker.UvicornWorker" \
+        --append-flags "src.blur.blur_api:app" \
+        --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
+        --prefix PATH : "${lib.makeBinPath runtimePath}"
 
-        makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-detect" \
-          --add-flags "-k" \
-          --add-flags "uvicorn_worker.UvicornWorker" \
-          --append-flags "src.detect.detect_api:app" \
-          --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
-          --prefix PATH : "${lib.makeBinPath runtimePath}"
+      makeWrapper "${lib.getExe pythonPackages.gunicorn}" "$out/bin/sgblur-detect" \
+        --add-flags "-k" \
+        --add-flags "uvicorn_worker.UvicornWorker" \
+        --append-flags "src.detect.detect_api:app" \
+        --prefix PYTHONPATH : "$out/share/sgblur:${pythonPackages.makePythonPath pythonDeps}" \
+        --prefix PATH : "${lib.makeBinPath runtimePath}"
 
-        ln -s sgblur-blur "$out/bin/sgblur"
+      ln -s sgblur-blur "$out/bin/sgblur"
 
-        runHook postInstall
-      '';
+      runHook postInstall
+    '';
 
-      dontWrapPythonPrograms = true;
+    dontWrapPythonPrograms = true;
 
-      passthru = {
-        inherit cudaSupport;
-        cudaCapabilities =
-          if cudaSupport
-          then pythonPackages.torch.cudaCapabilities
-          else [];
-      };
+    passthru = {
+      inherit cudaSupport;
+      cudaCapabilities =
+        if cudaSupport
+        then pythonPackages.torch.cudaCapabilities
+        else [];
+    };
 
-      meta = {
-        description = "Panoramax Speedy Gonzales blurring and detection API";
-        homepage = "https://gitlab.com/panoramax/server/sgblur";
-        license = lib.licenses.mit;
-        mainProgram = "sgblur";
-        maintainers = with lib.maintainers; [attila];
-        platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport) darwin;
-        sourceProvenance = [lib.sourceTypes.fromSource];
-      };
-    }
-  )
+    meta = {
+      description = "Panoramax Speedy Gonzales blurring and detection API";
+      homepage = "https://gitlab.com/panoramax/server/sgblur";
+      license = lib.licenses.mit;
+      mainProgram = "sgblur";
+      maintainers = with lib.maintainers; [attila];
+      platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport) darwin;
+      sourceProvenance = [lib.sourceTypes.fromSource];
+    };
+  }
